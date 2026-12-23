@@ -1,78 +1,79 @@
 # Branches, pull requests and previews
 
-Production remains GitHub Pages, publishing the existing site from `main`.
-Changes go through a branch and a pull request. Merging `main` publishes them;
-opening a PR does not change the production website.
+Production remains GitHub Pages from `main`. Every source change goes through
+a branch and a pull request. The Cloudflare Worker `lv` was deployed separately
+through the dashboard; its availability alone does not prove deployment from
+GitHub Actions.
 
-## Automatic checks
+## Two independent Actions workflows
 
-GitHub Actions runs the preview tests and builds a static preview bundle for
-every PR targeting `main`. The bundle is a downloadable Actions artifact, not
-an automatically hosted URL. No deployment credentials are required by this job.
+| Workflow | Purpose | Cloudflare credentials |
+|---|---|---|
+| Static site checks | Five tests, preview build and downloadable artifact | None |
+| Cloudflare PR deployment | Publish and verify the exact PR commit | Required |
 
-## Browser previews with Cloudflare Pages
+## Cloudflare deployment from Actions
 
-Connect a **separate preview-only** Cloudflare Pages project to `alrocar/lv`:
+`.github/workflows/cloudflare-preview.yml` runs for same-repository PRs into
+`main`. It does not deploy untrusted fork PRs with repository credentials.
 
-| Setting | Value |
-|---|---|
-| Framework | None |
-| Production branch | `main` |
-| Build command | `python3 tools/build_preview.py` |
-| Build output | `_preview` |
-| Root directory | Repository root |
-| Preview branches | Enabled for branches in this repository |
-| Custom domain | None; do not attach `logopedavalencia.com` |
+1. Check that the runner received the required credential names, without
+   printing their values. Fail explicitly if either is missing.
+2. Check out the exact PR head commit, run tests and build `_preview`.
+3. Generate `__deployment.json` with the commit, workflow run and PR number.
+4. Deploy a separate static Worker named `lv-pr-<PR number>`, using
+   `wrangler.preview.jsonc` and pinned Wrangler 4.177.0.
+5. Fetch the marker from the returned HTTPS URL and require an exact match.
+6. Require the homepage to return HTML and both responses to carry `noindex`.
+7. Publish the verified URL in the Actions job summary and deployment environment.
 
-First deployment must select a branch containing this build script; if the
-setup UI permits only `main`, wait until the infrastructure PR is merged.
-After setup, each same-repository PR gets a preview link through the Cloudflare
-GitHub integration. Open its deployment details from the PR to view it on mobile.
+This never overwrites `lv`, attaches a custom domain, or deploys to GitHub Pages.
+Each PR has its own Worker; subsequent commits update that PR's Worker.
+These URLs are public, with `noindex`; noindex is not access control.
 
-The build deliberately adds `noindex, nofollow` to every HTML page and an
-`X-Robots-Tag` header to all responses, including the preview project's main
-copy. It excludes the production CNAME and sitemap. This is for preview use
-only: **never deploy `_preview` to the production GitHub Pages website**.
-Noindex discourages indexing; it does not make the URL private.
+## One-time CI credentials
 
-The generated copy excludes repository tooling, documentation, dotfiles and
-untracked files. Internal root-relative site links remain on the preview host.
-Existing absolute links to production need separate review before using the
-preview to validate all navigation.
+Configure the repository's Actions secrets at:
+https://github.com/alrocar/lv/settings/secrets/actions
 
-## Acceptance before considering previews configured
+| Name | Location | Meaning |
+|---|---|---|
+| `CLOUDFLARE_API_TOKEN` | Actions secret | Token allowed to edit Workers in the intended account |
+| `CLOUDFLARE_ACCOUNT_ID` | Actions secret or repository variable | Cloudflare account ID, not user ID or build ID |
 
-- Confirm the Actions check passes on an actual PR.
-- Confirm a hosted preview URL exists and displays the expected commit.
-- Confirm navigation and assets work from the preview host.
-- Confirm all preview responses include `X-Robots-Tag: noindex, nofollow`.
-- Confirm production retains its normal indexing and custom domain.
-- Once analytics is installed, exclude preview hosts from production tracking.
+Use the intended account only. The Cloudflare Edit Cloudflare Workers token
+template is the provider's standard starting point for deployment permissions;
+check its current permission list and account restriction before authorizing.
+Never paste token values into issues, PRs, source files, workflow logs or chat.
 
-Cloudflare account login and repository authorization are still required.
-Creating this configuration alone does not provision the hosted preview.
+Browser authorization for Wrangler and the Cloudflare dashboard's GitHub app
+connection do not automatically populate these GitHub Actions credentials.
+An existing dashboard build may use Cloudflare Workers Builds; that is a
+different execution path from a GitHub Actions deployment.
 
-## Cloudflare agent tooling
+## Preview build
 
-The official setup guide is https://developers.cloudflare.com/agent-setup/prompt.md.
-It has been applied to the available environment as follows:
+`python tools/build_preview.py` copies tracked site assets into `_preview`.
+It adds noindex metadata and headers, and excludes CNAME, sitemap, dotfiles,
+documentation and tooling. Internal root-relative links remain on the preview
+host. Existing absolute links to production need separate review.
 
-- Installed all 25 official Cloudflare skills for Codex under `~/.agents/skills`.
-- Wrangler 4.177.0 is available in the environment's npm cache.
-- Added the official Cloudflare MCP URL to `.codex/config.toml`, without secrets.
+Never deploy `_preview` to the production GitHub Pages site: it is deliberately
+non-indexable. Analytics must exclude preview hosts once tracking is introduced.
 
-The global `codex mcp add` step could not persist configuration because this
-host mounts `~/.codex/config.toml` read-only. The checked-in project setting
-is intended for a trusted Codex project in an environment that supports MCP.
-It does not dynamically add tools to the already-running ChatGPT conversation.
+## What counts as a successful test
 
-Wrangler device authorization was approved in the user's browser, but its final
-token exchange was blocked by the host's network policy for
-`dash.cloudflare.com`. `wrangler whoami` confirms this environment is still
-unauthenticated. Installing skills or adding an MCP URL does not fix that
-network restriction or prove account access.
+A green Static site checks job only verifies tests and packaging. An existing
+live homepage only verifies that some version is serving.
 
-Before claiming setup complete, authenticate in a supported environment and
-verify an account read. No Cloudflare preview project or deployment has been
-created yet. Do not keep repeating expiring device codes to address a host
-network restriction.
+Claim an Actions-to-Cloudflare deployment only when Cloudflare PR deployment
+finishes successfully and its verification step confirms the exact commit and
+run ID at the returned URL. A missing-credential failure is a blocked test,
+not a completed deployment.
+
+## Agent setup
+
+The official remote MCP URL is declared in `.codex/config.toml` without secrets.
+Cloudflare skills have been installed in the current execution environment.
+MCP activation and local OAuth depend on the host's supported configuration and
+network access; neither substitutes for the Actions credentials above.

@@ -1,0 +1,79 @@
+name: Cloudflare PR deployment
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: cloudflare-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: preview-pr-${{ github.event.pull_request.number }}
+      url: ${{ steps.deploy.outputs.deployment-url }}
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      DEPLOY_COMMIT: ${{ github.event.pull_request.head.sha }}
+      DEPLOY_RUN_ID: ${{ github.run_id }}
+    steps:
+      - name: Check Cloudflare credentials are available
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=0
+          for credential_name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!credential_name}" ]; then
+              echo "::error::Missing repository credential: $credential_name"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo 'Cloudflare deployment did not run: credentials are missing.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Test and build preview
+        run: |
+          python -m unittest discover -s tests -v
+          python tools/build_preview.py
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path('_preview/__deployment.json').write_text(json.dumps({
+              'commit': os.environ['DEPLOY_COMMIT'],
+              'run_id': os.environ['DEPLOY_RUN_ID'],
+              'pull_request': os.environ['PR_NUMBER'],
+          }) + '\n')
+          PY
+      - name: Deploy separate PR Worker
+        id: deploy
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.177.0'
+          command: deploy --config wrangler.preview.jsonc --name lv-pr-${{ github.event.pull_request.number }}
+      - name: Verify published commit and noindex header
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: python tools/verify_deployment.py
