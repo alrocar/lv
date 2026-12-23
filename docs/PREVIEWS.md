@@ -51,3 +51,28 @@ preview to validate all navigation.
 
 Cloudflare account login and repository authorization are still required.
 Creating this configuration alone does not provision the hosted preview.
+
+## Cloudflare agent tooling
+
+The official setup guide is https://developers.cloudflare.com/agent-setup/prompt.md.
+It has been applied to the available environment as follows:
+
+- Installed all 25 official Cloudflare skills for Codex under `~/.agents/skills`.
+- Wrangler 4.177.0 is available in the environment's npm cache.
+- Added the official Cloudflare MCP URL to `.codex/config.toml`, without secrets.
+
+The global `codex mcp add` step could not persist configuration because this
+host mounts `~/.codex/config.toml` read-only. The checked-in project setting
+is intended for a trusted Codex project in an environment that supports MCP.
+It does not dynamically add tools to the already-running ChatGPT conversation.
+
+Wrangler device authorization was approved in the user's browser, but its final
+token exchange was blocked by the host's network policy for
+`dash.cloudflare.com`. `wrangler whoami` confirms this environment is still
+unauthenticated. Installing skills or adding an MCP URL does not fix that
+network restriction or prove account access.
+
+Before claiming setup complete, authenticate in a supported environment and
+verify an account read. No Cloudflare preview project or deployment has been
+created yet. Do not keep repeating expiring device codes to address a host
+network restriction.

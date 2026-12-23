@@ -1,0 +1,5 @@
+# Cloudflare's official remote MCP server. OAuth credentials stay outside Git.
+# Codex loads project settings only when the repository is trusted.
+[mcp_servers.cloudflare]
+url = "https://mcp.cloudflare.com/mcp"
+enabled = true
