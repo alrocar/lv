@@ -139,18 +139,28 @@ class ConversionTests(unittest.TestCase):
         for needle in [
             "Laura Vidal Pastor",
             "46599",
-            "Carrer de les Penyes, 46185 La Pobla de Vallbona",
+            "La Pobla de Vallbona (Valencia)",
             "670 713 243",
-            "laura.vidal.pastor@gmail.com",
+            "/contacto/",
             "artículo 6.1.a RGPD",
             "artículo 6.1.b RGPD",
-            "Cloudflare",
-            "Turnstile",
-            "Google Workspace / Drive",
+            "proveedores técnicos de alojamiento y mensajería",
             "https://www.aepd.es",
             "portabilidad",
         ]:
             self.assertIn(needle, page)
+        for banned in ["CIF", "NIF", "46001", "1B", "Cloudflare", "Turnstile", "Google", "gmail.com"]:
+            self.assertNotIn(banned, page)
+        aviso = (ROOT / "aviso-legal/index.html").read_text(encoding="utf-8")
+        self.assertIn("Laura Vidal Pastor, Logopeda", aviso)
+        self.assertIn("Núm. Colegiada: 46599", aviso)
+        self.assertIn("La Pobla de Vallbona, Valencia", aviso)
+        self.assertIn("670 713 243", aviso)
+        self.assertIn("/contacto/", aviso)
+        self.assertNotIn("CIF", aviso)
+        self.assertNotIn("NIF", aviso)
+        self.assertNotIn("46001", aviso)
+        self.assertNotIn("15/1999", aviso)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("https://logopedavalencia.com/politica-de-privacidad/", sitemap)
         for name in UPDATED_FOOTERS:
