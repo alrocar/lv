@@ -112,12 +112,16 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotIn("/content?guide=", script)
 
     def test_guide_pages_cache_bust_unlocked_script(self):
-        for name in GUIDE_PAGES:
+        hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
+        self.assertIn('src="/assets/guias.js?v=20261224-triage"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261224-triage"', hub)
+        for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('src="/assets/guias.js?v=20261224-triage"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261224-triage"', source, name)
+            self.assertIn('src="/assets/guias.js?v=20261224-editorial-v2"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261224-editorial-v2"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
+            self.assertNotIn("20261224-triage", source, name)
 
     def test_landing_has_launch_pricing_need_copy_and_us_references(self):
         landing = (ROOT / "guias/habla-18-48-meses/index.html").read_text(encoding="utf-8")
@@ -207,11 +211,48 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("guia-module-card.is-start", css)
         self.assertIn("guia-icon-btn.is-locked", css)
         self.assertIn("border-left-color: var(--guia-bar)", css)
-        self.assertNotIn("border-radius: 12px", css)
-        self.assertNotIn("border-radius: 10px", css)
+        self.assertIn("border-radius: 12px", css)
+        self.assertIn("border-radius: 10px", css)
+        self.assertIn(".lv-atajo", css)
+        self.assertIn(".lv-compare-card", css)
+        self.assertIn(".lv-onepager", css)
         self.assertIn("guia-module-card is-start", landing)
         self.assertIn("guia-rail-badge", module1)
         self.assertIn("@media print", css)
+
+    def test_habla_public_pages_drop_editorial_leftovers(self):
+        import re
+
+        guide = ROOT / "guias/habla-18-48-meses"
+        leftovers = []
+        for path in sorted(guide.rglob("*.html")):
+            source = path.read_text(encoding="utf-8")
+            name = str(path.relative_to(ROOT))
+            if re.search(r"(?<!aria-)[Ee]xpanded", source):
+                leftovers.append(f"{name}: expanded")
+            if "TL;DR" in source:
+                leftovers.append(f"{name}: TL;DR")
+            if '<figure class="guia-diagram">' in source:
+                leftovers.append(f"{name}: guia-diagram")
+            if "guia-compare-table" in source:
+                leftovers.append(f"{name}: guia-compare-table")
+        self.assertEqual(leftovers, [])
+        module1 = (guide / "modulo-1/index.html").read_text(encoding="utf-8")
+        self.assertIn("Añadid una palabra, sin corregir.", module1)
+        self.assertIn("Si solo tienes 2 minutos", module1)
+        self.assertIn("lv-compare-card", module1)
+        self.assertIn("1 · Esperar 5 segundos", module1)
+        self.assertNotIn("<svg class=\"guia-diagram-wide\"", module1)
+        module2 = (guide / "modulo-2/index.html").read_text(encoding="utf-8")
+        self.assertIn("en el baño, esperad y añadid una palabra.", module2)
+        imprimibles = (guide / "imprimibles/index.html").read_text(encoding="utf-8")
+        self.assertIn("Hoja resumen en una página", imprimibles)
+        self.assertIn("4 fichas imprimibles en A4", imprimibles)
+        landing = (guide / "index.html").read_text(encoding="utf-8")
+        self.assertIn("hoja resumen en una página", landing)
+        script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
+        self.assertIn("por videollamada", script)
+        self.assertIn("las 4 fichas imprimibles en A4 (incluida la hoja resumen en una página)", script)
 
 
 if __name__ == "__main__":
