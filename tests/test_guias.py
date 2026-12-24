@@ -105,8 +105,17 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("lv_guia_habla_6w_v1", script)
         self.assertIn("window.print()", script)
         self.assertIn("Desbloqueado", script)
+        self.assertIn("Empezar la guía (Módulo 1)", script)
+        self.assertIn("Continuar la guía", script)
+        self.assertIn("applyEntitledUi", script)
         self.assertNotIn("/magic-link", script)
         self.assertNotIn("/content?guide=", script)
+
+    def test_guide_pages_cache_bust_unlocked_script(self):
+        for name in GUIDE_PAGES:
+            source = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('src="/assets/guias.js?v=20261224-unlocked"', source, name)
+            self.assertNotIn("20261224-magiclink", source, name)
 
     def test_landing_has_launch_pricing_need_copy_and_us_references(self):
         landing = (ROOT / "guias/habla-18-48-meses/index.html").read_text(encoding="utf-8")

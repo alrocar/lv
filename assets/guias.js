@@ -10,6 +10,10 @@
   var TRACKER_KEY = "lv_guia_habla_6w_v1";
   var MODULE_COUNT = 6;
   var PAID_MODULES = ["modulo-2", "modulo-3", "modulo-4", "modulo-5", "modulo-6", "imprimibles"];
+  var OPEN_ARROW_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
+  var guideEntitled = false;
+  var lastSelectorResultId = "";
+  var repaintSelectorResult = null;
 
   function ready(fn) {
     if (document.readyState === "loading") {
@@ -93,13 +97,20 @@
     function paintResult(id) {
       var data = SELECTOR_RESULTS[id];
       if (!data || !resultHost) return;
+      lastSelectorResultId = id;
       var html = '<article class="guia-selector-card">';
       html += "<h2>" + data.title + "</h2>";
-      html += "<p>" + data.text + "</p>";
+      html += "<p>" + (guideEntitled && data.kind === "available"
+        ? "Ya tenéis la guía completa. Los seis módulos y las fichas A4 están abiertos."
+        : data.text) + "</p>";
       html += '<div class="guia-selector-actions">';
       if (data.kind === "available") {
-        html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
-        html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout>Desbloquear guía completa · 29 €</button>';
+        if (guideEntitled) {
+          html += '<a class="guia-button" href="' + unlockedCtaHref() + '">' + unlockedCtaLabel() + "</a>";
+        } else {
+          html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
+          html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout>Desbloquear guía completa · 29 €</button>';
+        }
       } else {
         html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
         html += '<a class="guia-text-link" href="https://wa.me/34670713243?text=Hola%20Laura%2C%20quiero%20hablar%20sin%20compromiso.">Hablar con Laura sin compromiso</a>';
@@ -135,6 +146,10 @@
         if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
+
+    repaintSelectorResult = function () {
+      if (lastSelectorResultId) paintResult(lastSelectorResultId);
+    };
 
     if (back) {
       back.addEventListener("click", function () {
@@ -276,6 +291,8 @@
       if (!progress[id]) return;
       link.classList.add("is-complete");
       link.classList.remove("is-locked");
+      var lock = link.querySelector(".guia-lock");
+      if (lock) lock.remove();
       if (state) state.textContent = "Completado";
     });
     var completeBtn = document.querySelector("[data-guia-complete]");
@@ -540,6 +557,39 @@
     });
   }
 
+  function hasLocalGuideProgress() {
+    if (completedCount(readStore(PROGRESS_KEY)) > 0) return true;
+    var reto = readStore(RETO_KEY);
+    var quiz = readStore(QUIZ_KEY);
+    var tracker = readStore(TRACKER_KEY);
+    function anyTrue(store) {
+      return Object.keys(store || {}).some(function (key) { return Boolean(store[key]); });
+    }
+    return anyTrue(reto) || anyTrue(quiz) || anyTrue(tracker);
+  }
+
+  function unlockedCtaHref() {
+    var progress = readStore(PROGRESS_KEY);
+    var i;
+    for (i = 1; i <= MODULE_COUNT; i += 1) {
+      if (!progress[String(i)]) return GUIDE_PATH + "modulo-" + i + "/";
+    }
+    return GUIDE_PATH + "imprimibles/";
+  }
+
+  function unlockedCtaLabel() {
+    return hasLocalGuideProgress() ? "Continuar la guía" : "Empezar la guía (Módulo 1)";
+  }
+
+  function markLinkUnlocked(link) {
+    if (!link) return;
+    var state = link.querySelector(".guia-mod-state");
+    link.setAttribute("data-unlocked", "true");
+    link.classList.remove("is-locked");
+    link.querySelectorAll(".guia-lock").forEach(function (lock) { lock.remove(); });
+    if (state && state.textContent !== "Completado") state.textContent = "Desbloqueado";
+  }
+
   function markModuleUnlocked(moduleId) {
     var numeric = String(moduleId || "").replace("modulo-", "");
     var selectors = [
@@ -547,13 +597,23 @@
       '[data-module-link="' + numeric + '"]'
     ];
     selectors.forEach(function (selector) {
-      document.querySelectorAll(selector).forEach(function (link) {
-        var state = link.querySelector(".guia-mod-state");
-        if (state) state.textContent = "Desbloqueado";
-        link.setAttribute("data-unlocked", "true");
-        link.classList.remove("is-locked");
-        var lock = link.querySelector(".guia-lock");
-        if (lock) lock.remove();
+      document.querySelectorAll(selector).forEach(markLinkUnlocked);
+    });
+  }
+
+  function unlockModuleCards() {
+    document.querySelectorAll(".guia-module-card").forEach(function (card) {
+      card.classList.remove("is-locked");
+      card.setAttribute("data-unlocked", "true");
+      var icon = card.querySelector(".guia-icon-btn");
+      if (icon) {
+        icon.classList.remove("is-locked");
+        icon.innerHTML = OPEN_ARROW_SVG;
+      }
+      card.querySelectorAll(".guia-tag").forEach(function (tag) {
+        var text = String(tag.textContent || "").trim();
+        if (text === "Gratis") tag.textContent = "Abierto";
+        if (text === "Incluido en la guía") tag.textContent = "Desbloqueado";
       });
     });
   }
@@ -563,19 +623,61 @@
       if (moduleId === "imprimibles") return;
       markModuleUnlocked(moduleId);
     });
+    document.querySelectorAll(".guia-mod-link.is-locked, .guia-mod-link .guia-lock").forEach(function (node) {
+      markLinkUnlocked(node.classList && node.classList.contains("guia-mod-link") ? node : node.closest(".guia-mod-link"));
+    });
     document.querySelectorAll("[data-lv-imprimibles-link], a[href='/guias/habla-18-48-meses/imprimibles/']").forEach(function (link) {
       link.hidden = false;
-      link.classList.remove("is-locked");
       var item = link.closest("li");
       if (item) item.hidden = false;
-      var lock = link.querySelector(".guia-lock");
-      if (lock) lock.remove();
-      var state = link.querySelector(".guia-mod-state");
-      if (state) state.textContent = "Desbloqueado";
+      markLinkUnlocked(link);
     });
-    document.querySelectorAll(".guia-icon-btn.is-locked").forEach(function (icon) {
+    document.querySelectorAll(".guia-module-card .guia-icon-btn.is-locked").forEach(function (icon) {
       icon.classList.remove("is-locked");
     });
+    unlockModuleCards();
+  }
+
+  function rewriteUnlockedCtas() {
+    var label = unlockedCtaLabel();
+    var href = unlockedCtaHref();
+    document.querySelectorAll("a.guia-button, a.guia-text-link").forEach(function (link) {
+      var text = String(link.textContent || "");
+      if (!/gratis/i.test(text)) return;
+      if (link.getAttribute("href") && link.getAttribute("href").indexOf("/guias/habla-18-48-meses/") !== 0) return;
+      link.textContent = label;
+      link.setAttribute("href", href);
+    });
+    var indexIntro = document.querySelector("#indice > p");
+    if (indexIntro && /bloqueo|Módulo 1 está abierto/i.test(indexIntro.textContent || "")) {
+      indexIntro.innerHTML = "Seis módulos abiertos. También tenéis el <strong>tablero imprimible A4 de pegatinas o estrellas</strong> para hacer las rutinas en familia, y el pack de 3 fichas A4 imprimibles.";
+    }
+    document.querySelectorAll(".guia-tag").forEach(function (tag) {
+      if (String(tag.textContent || "").trim() === "Módulo 1 gratis") {
+        tag.textContent = "Acceso completo";
+      }
+    });
+    document.querySelectorAll(".guia-mod-eyebrow").forEach(function (el) {
+      var text = String(el.textContent || "");
+      if (/muestra gratuita/i.test(text)) {
+        el.textContent = text.replace(/MUESTRA GRATUITA\s*·\s*/i, "");
+      }
+    });
+    ensureUnlockedImprimiblesCard();
+  }
+
+  function ensureUnlockedImprimiblesCard() {
+    var section = document.getElementById("indice");
+    if (!section) return;
+    if (section.querySelector('a.guia-module-card[href="/guias/habla-18-48-meses/imprimibles/"]')) return;
+    var group = document.createElement("div");
+    group.className = "guia-group";
+    group.textContent = "Imprimibles";
+    var wrap = document.createElement("div");
+    wrap.className = "guia-modules";
+    wrap.innerHTML = '<a class="guia-module-card" data-unlocked="true" href="/guias/habla-18-48-meses/imprimibles/"><div class="guia-module-top"><div><p class="guia-mod-eyebrow">Extra</p><h3>Fichas A4 imprimibles</h3></div><span class="guia-icon-btn" aria-hidden="true">' + OPEN_ARROW_SVG + '</span></div><div class="guia-module-meta"><span class="guia-tag">3 fichas A4</span><span class="guia-tag">Desbloqueado</span></div></a>';
+    section.appendChild(group);
+    section.appendChild(wrap);
   }
 
   function hidePurchasePrompts() {
@@ -588,6 +690,15 @@
     magicForms().forEach(function (form) {
       form.hidden = true;
     });
+  }
+
+  function applyEntitledUi(data) {
+    guideEntitled = true;
+    renderAccessBar(emailOf(data));
+    unlockSidebar();
+    hidePurchasePrompts();
+    rewriteUnlockedCtas();
+    if (repaintSelectorResult) repaintSelectorResult();
   }
 
   function renderAccessBar(email) {
@@ -841,24 +952,22 @@
     if (!onGuiasPath()) return Promise.resolve();
     setupCheckout();
     setupMagicLink();
-    if (!onGuidePath()) return Promise.resolve();
-    showPurchaseBanners();
+    if (onGuidePath()) showPurchaseBanners();
 
     return jsonFetch(GUIDE_API + "/me", { credentials: "include" })
       .then(function (result) {
         var data = result.data || {};
         if (!isEntitled(data)) {
-          showLockedState();
+          if (onGuidePath()) showLockedState();
           return;
         }
-        renderAccessBar(emailOf(data));
-        unlockSidebar();
-        hidePurchasePrompts();
+        applyEntitledUi(data);
+        if (!onGuidePath()) return;
         var moduleId = protectedModule();
         if (moduleId) return fetchProtectedContent(moduleId);
       })
       .catch(function () {
-        showLockedState();
+        if (onGuidePath()) showLockedState();
       });
   }
 
