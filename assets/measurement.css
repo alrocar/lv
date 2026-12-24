@@ -11,7 +11,7 @@ body.lv-consent-open { padding-bottom: 240px; }
   background: #fcfcf8;
   color: #30302e;
   border-top: 2px solid #30302e;
-  box-shadow: 0 -8px 0 #a58000;
+  box-shadow: 0 -8px 0 #d99b00;
   font: 15px/1.55 Arial, system-ui, sans-serif;
 }
 .lv-consent[hidden] { display: none !important; }
@@ -43,7 +43,7 @@ body.lv-consent-open { padding-bottom: 240px; }
   background: #fff;
   color: #30302e;
   font: 700 14px/1.4 'Work Sans', 'LV Work Sans', Arial, sans-serif;
-  box-shadow: 4px 4px 0 #a58000;
+  box-shadow: 4px 4px 0 #d99b00;
   cursor: pointer;
 }
 .lv-consent-actions button:focus-visible,
@@ -81,7 +81,7 @@ body.lv-consent-open { padding-bottom: 240px; }
   padding: 18px 20px;
   border: 2px solid #30302e;
   background: #fff;
-  box-shadow: 8px 8px 0 #a58000;
+  box-shadow: 8px 8px 0 #d99b00;
 }
 @media (max-width: 700px) {
   body.lv-consent-open { padding-bottom: 340px; }

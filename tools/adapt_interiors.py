@@ -69,7 +69,7 @@ def adapt(source):
     result, count = re.subn(r'<body\b([^>]*)>', lambda m: '<body' + re.sub(r'class="([^"]*)"', lambda c: 'class="' + c[1] + ' lv-interior"', m[1]) + ' data-lv-interior="1">', result, count=1)
     if count != 1 or ' lv-interior"' not in result:
         raise ValueError('Expected body with class attribute')
-    result = result.replace('</head>', '<link rel="stylesheet" href="/assets/interiors.css?v=20261224-1">\n</head>', 1)
+    result = result.replace('</head>', '<link rel="stylesheet" href="/assets/interiors.css?v=20261224-mustard">\n</head>', 1)
     new_start = ElementBounds(result, 'main-content').start
     new_end = result.index('<section class="lv-contact"')
     if result[new_start:new_end] != before:

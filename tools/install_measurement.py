@@ -5,7 +5,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS_TAG = '<link rel="stylesheet" href="/assets/measurement.css?v=20261224-1">'
+CSS_TAG = '<link rel="stylesheet" href="/assets/measurement.css?v=20261224-2">'
 SCRIPT_TAGS = (
     '<script src="/assets/measurement-policy.js"></script>\n'
     '<script src="/assets/measurement.js"></script>'
