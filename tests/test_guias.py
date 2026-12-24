@@ -35,6 +35,14 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertIn('href="/assets/guias.css', source, name)
             self.assertIn('src="/assets/measurement.js"', source, name)
             self.assertIn('href="/politica-de-cookies/"', source, name)
+            self.assertIn("← logopedavalencia.com", source, name)
+            self.assertIn('class="guia-topbar"', source, name)
+            self.assertIn('class="guia-footer"', source, name)
+            self.assertNotIn('class="lv-header"', source, name)
+            self.assertNotIn('class="lv-contact"', source, name)
+            self.assertNotIn("lv-sticky-cta", source, name)
+            self.assertNotIn("guia-preview-banner", source, name)
+            self.assertNotIn("Consulta tu caso", source, name)
             self.assertNotIn("/guias/", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_guides_are_absent_from_homepage_main_menu(self):
@@ -88,6 +96,13 @@ class GuiasSliceTests(unittest.TestCase):
         script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
         self.assertIn("lv_guia_habla_progreso", script)
         self.assertIn("Completado", script)
+        self.assertIn("data-guia-nav-toggle", module1)
+        self.assertIn("Módulos", module1)
+        css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        self.assertNotIn("box-shadow: 8px 8px 0 #a58000", css)
+        self.assertNotIn("2px solid #30302e", css)
+        self.assertIn("#fbf8ee", css)
+        self.assertIn("max-width: 68ch", css)
 
 
 if __name__ == "__main__":
