@@ -45,6 +45,7 @@ class MascotPlacementTests(unittest.TestCase):
             "guias/habla-18-48-meses/modulo-4/index.html": "buho-escuchando.webp",
             "guias/habla-18-48-meses/modulo-5/index.html": "buho-bilinguismo.webp",
             "guias/habla-18-48-meses/modulo-6/index.html": "buho-senales.webp",
+            "guias/habla-18-48-meses/imprimibles/index.html": "buho-notas.webp",
             "logopeda-infantil-valencia/index.html": "buho-saludo.webp",
             "dislalia/index.html": "buho-dislalia.webp",
             "que-es-la-dislexia/index.html": "buho-dislexia.webp",
@@ -74,6 +75,8 @@ class MascotPlacementTests(unittest.TestCase):
             "guias/index.html",
             "guias/habla-18-48-meses/index.html",
             "guias/habla-18-48-meses/modulo-1/index.html",
+            "guias/habla-18-48-meses/modulo-2/index.html",
+            "guias/habla-18-48-meses/imprimibles/index.html",
         ]:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('<meta name="robots" content="noindex, nofollow">', source, name)
