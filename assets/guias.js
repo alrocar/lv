@@ -24,55 +24,221 @@
   }
 
   var SELECTOR_RESULTS = {
-    habla: {
+    "bebe-habla": {
       kind: "available",
       title: "Habla y lenguaje de 18 a 48 meses",
       text: "El Módulo 1 está abierto. En 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más.",
       primaryHref: "/guias/habla-18-48-meses/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
+      glossaryHref: "/glosario/mi-hijo-no-habla-con-2-anos/",
+      glossaryLabel: "Si dice pocas palabras o no habla con 2 años",
       unlock: true
     },
-    tartamudez: {
+    "bebe-entiende": {
+      kind: "available",
+      title: "Habla y lenguaje de 18 a 48 meses",
+      text: "Si habla poco, tarde o no se le entiende, esta guía os deja rutinas cortas para casa. El Módulo 1 está abierto.",
+      primaryHref: "/guias/habla-18-48-meses/modulo-1/",
+      primaryLabel: "Empezar Módulo 1 gratis",
+      glossaryHref: "/glosario/habla-muy-rapido-y-no-se-le-entiende/",
+      glossaryLabel: "Si habla muy rápido y no se le entiende",
+      unlock: true
+    },
+    "bebe-consulta": {
+      kind: "contact",
+      title: "Lo vemos en consulta",
+      text: "Una guía ayuda, y no sustituye una valoración. Si preferís que mire el caso con calma, escribidme o llamadme. Os escucho y os digo lo que observo.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto",
+      glossaryHref: "/guias/habla-18-48-meses/",
+      glossaryLabel: "Si luego queréis la guía de 18 a 48 meses"
+    },
+    "bebe-tartamudez": {
       kind: "soon",
-      title: "Tartamudez infantil",
-      text: "Esta guía todavía está en preparación. Mientras tanto, podéis leer cómo trabajo la tartamudez en consulta.",
+      title: "Tartamudez",
+      text: "Esta guía todavía está en preparación. Mientras tanto, os dejo cómo trabajo la tartamudez, también cuando empieza en un peque.",
       pageHref: "/tartamudez-2/",
       pageLabel: "Leer sobre tartamudez"
     },
-    erre: {
+    "bebe-masticacion": {
+      kind: "soon",
+      title: "Masticación, deglución y respiración oral",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de deglución y lo que se nota al comer.",
+      pageHref: "/deglucion/",
+      pageLabel: "Leer sobre deglución",
+      glossaryHref: "/glosario/mi-hijo-no-mastica-la-comida/",
+      glossaryLabel: "Si no mastica la comida"
+    },
+    "bebe-lectura": {
+      kind: "soon",
+      title: "Atención, comprensión y lectura temprana",
+      text: "Todavía no hay una guía abierta para esto. Mientras tanto, os dejo la página de logopedia infantil y, si no entiende cuando le habláis, esa entrada del glosario.",
+      pageHref: "/logopeda-infantil-valencia/",
+      pageLabel: "Leer sobre logopedia infantil",
+      glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
+      glossaryLabel: "Si no entiende cuando le habláis"
+    },
+    "bebe-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudarte a ordenar lo que veis en casa.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
+    },
+    "nino-pronunciacion": {
       kind: "soon",
       title: "Rotacismo y sonidos difíciles",
       text: "Esta guía todavía está en preparación. Mientras tanto, está la página de habla y pronunciación.",
       pageHref: "/dislalia/",
       pageLabel: "Leer sobre habla y pronunciación"
     },
-    deglucion: {
+    "nino-lenguaje": {
+      kind: "soon",
+      title: "Lenguaje, vocabulario y comprensión",
+      text: "Todavía no hay una guía abierta de lenguaje escolar. Mientras tanto, os dejo la página de logopedia infantil.",
+      pageHref: "/logopeda-infantil-valencia/",
+      pageLabel: "Leer sobre logopedia infantil",
+      glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
+      glossaryLabel: "Si no entiende cuando le habláis"
+    },
+    "nino-tartamudez": {
+      kind: "soon",
+      title: "Tartamudez",
+      text: "Esta guía todavía está en preparación. Mientras tanto, os dejo cómo trabajo la tartamudez en niños y adolescentes.",
+      pageHref: "/tartamudez-2/",
+      pageLabel: "Leer sobre tartamudez"
+    },
+    "nino-lectura": {
+      kind: "soon",
+      title: "Dislexia y lectoescritura",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de dislexia y lectoescritura.",
+      pageHref: "/que-es-la-dislexia/",
+      pageLabel: "Leer sobre dislexia",
+      glossaryHref: "/glosario/lee-pero-no-entiende-lo-que-lee/",
+      glossaryLabel: "Si lee pero no entiende lo que lee"
+    },
+    "nino-deglucion": {
       kind: "soon",
       title: "Deglución atípica y respiración oral",
       text: "Esta guía todavía está en preparación. Mientras tanto, está la página de deglución atípica.",
       pageHref: "/deglucion/",
       pageLabel: "Leer sobre deglución"
     },
-    dislexia: {
+    "nino-voz": {
       kind: "soon",
-      title: "Dislexia y lectoescritura",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de dislexia y lectoescritura.",
-      pageHref: "/que-es-la-dislexia/",
-      pageLabel: "Leer sobre dislexia"
+      title: "Voz y ronquera frecuente",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de logopedia de la voz.",
+      pageHref: "/logopeda-voz/",
+      pageLabel: "Leer sobre voz",
+      glossaryHref: "/glosario/mi-hijo-tiene-la-voz-ronca/",
+      glossaryLabel: "Si tiene la voz ronca"
     },
-    ictus: {
+    "nino-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudarte a ver por dónde empezar.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
+    },
+    "adulto-tartamudez": {
       kind: "soon",
-      title: "Guía para familiares tras un ictus",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y deglución tras un ictus.",
-      pageHref: "/dano-cerebral-ictus/",
-      pageLabel: "Leer sobre ictus"
+      title: "Tartamudez en adultos",
+      text: "Esta guía todavía está en preparación. Mientras tanto, te dejo cómo trabajo la tartamudez de adulto: fluidez, tensión y las situaciones que ahora evitas.",
+      pageHref: "/tartamudez-2/",
+      pageLabel: "Leer sobre tartamudez"
     },
-    voz: {
+    "adulto-lenguaje": {
+      kind: "contact",
+      title: "Lenguaje, expresión y encontrar palabras",
+      text: "Si te cuesta expresarte o encontrar las palabras, lo vemos en consulta u online. Si viene después de un ictus o una lesión, dímelo al escribirme.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto",
+      glossaryHref: "/glosario/",
+      glossaryLabel: "Ver la guía de síntomas"
+    },
+    "adulto-voz": {
       kind: "soon",
       title: "Voz y fatiga vocal",
       text: "Esta guía todavía está en preparación. Mientras tanto, está la página de logopedia de la voz.",
       pageHref: "/logopeda-voz/",
-      pageLabel: "Leer sobre voz"
+      pageLabel: "Leer sobre voz",
+      glossaryHref: "/glosario/me-quedo-afonico-a-menudo/",
+      glossaryLabel: "Si te quedas afónico a menudo"
+    },
+    "adulto-pronunciacion": {
+      kind: "soon",
+      title: "Pronunciación y dicción",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de habla y pronunciación, también si eres adulto y no te sale la r u otro sonido.",
+      pageHref: "/dislalia/",
+      pageLabel: "Leer sobre habla y pronunciación",
+      glossaryHref: "/pronunciar-la-r-de-adultos/",
+      glossaryLabel: "Si quieres pronunciar la r de adulto"
+    },
+    "adulto-deglucion": {
+      kind: "soon",
+      title: "Deglución atípica o dificultad al tragar",
+      text: "Esta guía todavía está en preparación. La deglución atípica y la disfagia no son lo mismo: te dejo la página de deglución y, si toses al beber, esa entrada del glosario.",
+      pageHref: "/deglucion/",
+      pageLabel: "Leer sobre deglución",
+      glossaryHref: "/glosario/persona-mayor-se-atraganta/",
+      glossaryLabel: "Si hay tos o atragantamiento al comer o beber"
+    },
+    "adulto-neuro": {
+      kind: "soon",
+      title: "Comunicación tras ictus, lesión o enfermedad neurológica",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y deglución tras un ictus.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus",
+      glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
+      glossaryLabel: "Si arrastra las palabras al hablar"
+    },
+    "adulto-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escríbeme. Puedo ayudarte.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
+    },
+    "familiar-afasia": {
+      kind: "soon",
+      title: "Afasia o pérdida del lenguaje",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje tras un ictus.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus",
+      glossaryHref: "/logopeda-afasia/",
+      glossaryLabel: "Leer sobre afasia"
+    },
+    "familiar-disartria": {
+      kind: "soon",
+      title: "Habla poco clara o lenta",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de daño cerebral e ictus.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus",
+      glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
+      glossaryLabel: "Si arrastra las palabras al hablar"
+    },
+    "familiar-disfagia": {
+      kind: "soon",
+      title: "Dificultad para tragar",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de ictus y la entrada de atragantamiento.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus y disfagia",
+      glossaryHref: "/glosario/persona-mayor-se-atraganta/",
+      glossaryLabel: "Si una persona mayor se atraganta"
+    },
+    "familiar-memoria": {
+      kind: "soon",
+      title: "Memoria, atención y comunicación diaria",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y comunicación tras un ictus o daño cerebral.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre daño cerebral e ictus"
+    },
+    "familiar-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudaros a ver el siguiente paso.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
     }
   };
 
@@ -81,15 +247,20 @@
     if (!root) return;
     var step1 = root.querySelector("[data-guia-step='1']");
     var step2 = root.querySelector("[data-guia-step='2']");
+    var stepAsk = root.querySelector("[data-guia-step='ask']");
     var step3 = root.querySelector("[data-guia-step='3']");
     var back = root.querySelector("[data-guia-selector-back]");
     var groups = root.querySelectorAll("[data-guia-symptoms]");
     var resultHost = root.querySelector("[data-guia-selector-result]");
     var audience = "";
+    var pendingAskId = "";
+    var currentStep = 1;
 
     function showStep(step) {
+      currentStep = step;
       if (step1) step1.hidden = step !== 1;
       if (step2) step2.hidden = step !== 2;
+      if (stepAsk) stepAsk.hidden = step !== "ask";
       if (step3) step3.hidden = step !== 3;
       if (back) back.hidden = step === 1;
     }
@@ -103,6 +274,9 @@
       html += "<p>" + (guideEntitled && data.kind === "available"
         ? "Ya tenéis la guía completa. Los seis módulos y las fichas A4 están abiertos."
         : data.text) + "</p>";
+      if (data.glossaryHref && data.glossaryLabel) {
+        html += '<p class="guia-selector-more"><a href="' + data.glossaryHref + '">' + data.glossaryLabel + "</a></p>";
+      }
       html += '<div class="guia-selector-actions">';
       if (data.kind === "available") {
         if (guideEntitled) {
@@ -111,9 +285,13 @@
           html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
           html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout>Desbloquear guía completa · 29 €</button>';
         }
+        html += '<a class="guia-text-link" href="/contacto/">Si lo preferís, escribidme y lo vemos</a>';
       } else {
         html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
-        html += '<a class="guia-text-link" href="https://wa.me/34670713243?text=Hola%20Laura%2C%20quiero%20hablar%20sin%20compromiso.">Hablar con Laura sin compromiso</a>';
+        html += '<a class="guia-text-link" href="https://wa.me/34670713243?text=Hola%20Laura%2C%20quiero%20hablar%20sin%20compromiso.">Hablar conmigo sin compromiso</a>';
+        if (data.kind === "soon") {
+          html += '<a class="guia-text-link" href="/contacto/">O déjame tus datos</a>';
+        }
       }
       html += "</div>";
       html += '<p class="guia-paywall-status" data-guia-paywall-status hidden role="status" aria-live="polite"></p>';
@@ -141,7 +319,27 @@
         root.querySelectorAll("[data-guia-symptom]").forEach(function (other) {
           other.setAttribute("aria-pressed", other === btn ? "true" : "false");
         });
-        paintResult(btn.getAttribute("data-guia-symptom"));
+        var symptomId = btn.getAttribute("data-guia-symptom") || "";
+        if (btn.getAttribute("data-guia-ask") === "habla") {
+          pendingAskId = symptomId;
+          showStep("ask");
+          if (stepAsk) stepAsk.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        pendingAskId = "";
+        paintResult(symptomId);
+        showStep(3);
+        if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    root.querySelectorAll("[data-guia-ask-choice]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-guia-ask-choice]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        var choice = btn.getAttribute("data-guia-ask-choice");
+        paintResult(choice === "consulta" ? "bebe-consulta" : (pendingAskId || "bebe-habla"));
         showStep(3);
         if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
@@ -153,11 +351,17 @@
 
     if (back) {
       back.addEventListener("click", function () {
-        if (step3 && !step3.hidden) {
+        if (currentStep === 3) {
+          showStep(pendingAskId ? "ask" : 2);
+          return;
+        }
+        if (currentStep === "ask") {
+          pendingAskId = "";
           showStep(2);
           return;
         }
         audience = "";
+        pendingAskId = "";
         showStep(1);
       });
     }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guías para familias · Vista previa | Laura Vidal Pastor</title>
-<meta name="description" content="Soy Laura Vidal Pastor, logopeda. Elige en dos toques la guía o la página que encaja con lo que veis en casa.">
+<meta name="description" content="Soy Laura Vidal Pastor, logopeda. Elige en dos o tres toques la guía o la página que encaja con lo que veis en casa, en la infancia, de adulto o en familia.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://logopedavalencia.com/guias/">
 <meta name="theme-color" content="#ffffff">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://logopedavalencia.com/guias/">
 <link rel="stylesheet" href="/assets/measurement.css?v=20261224-2">
-<link rel="stylesheet" href="/assets/guias.css?v=20261224-unlocked">
+<link rel="stylesheet" href="/assets/guias.css?v=20261224-triage">
 </head>
 <body class="lv-guias">
 <a class="guia-skip" href="#main-content">Saltar al contenido</a>
@@ -38,8 +38,8 @@
 <section class="guia-hero is-compact">
 <div class="guia-wrap">
 <p class="guia-eyebrow">Guía clínica · Laura Vidal Pastor, Col. 46599</p>
-<h1>Elegid la guía en dos toques.</h1>
-<p class="guia-lead">Una pregunta cada vez. Os dejo una sola recomendación clara.</p>
+<h1>Elegid en dos o tres toques.</h1>
+<p class="guia-lead">Una pregunta cada vez. Os dejo una sola recomendación clara, para peques, adolescentes, adultos y familias.</p>
 </div>
 </section>
 
@@ -51,26 +51,53 @@
 <img class="lv-owl" src="/assets/mascot/buho-pensando.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">
 </div>
 <div class="guia-tap-list">
-<button type="button" data-guia-audience="bebe" aria-pressed="false">Peque de 18 meses a 4 años</button>
-<button type="button" data-guia-audience="nino" aria-pressed="false">Niño/a de 4 a 8 años</button>
-<button type="button" data-guia-audience="adulto" aria-pressed="false">Adulto o familiar (ictus, voz)</button>
+<button type="button" data-guia-audience="bebe" aria-pressed="false">Bebé o peque (0–4 años)</button>
+<button type="button" data-guia-audience="nino" aria-pressed="false">Niño, niña o adolescente (5–17 años)</button>
+<button type="button" data-guia-audience="adulto" aria-pressed="false">Para mí u otro adulto</button>
+<button type="button" data-guia-audience="familiar" aria-pressed="false">Familiar tras ictus, daño cerebral o enfermedad neurológica</button>
 </div>
 </div>
 <div class="guia-selector-step" data-guia-step="2" hidden>
-<h2>¿Qué es lo que más se parece a lo que veis?</h2>
+<h2>¿Qué es lo que más preocupa ahora?</h2>
 <div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="bebe" hidden>
-<button type="button" data-guia-symptom="habla" aria-pressed="false">Dice pocas palabras o aún no junta frases</button>
-<button type="button" data-guia-symptom="habla" aria-pressed="false">No se le entiende bien al hablar</button>
-<button type="button" data-guia-symptom="tartamudez" aria-pressed="false">Se atasca o repite sílabas al empezar a hablar</button>
+<button type="button" data-guia-symptom="bebe-habla" data-guia-ask="habla" aria-pressed="false">Habla tardía, dice pocas palabras o no junta frases</button>
+<button type="button" data-guia-symptom="bebe-entiende" data-guia-ask="habla" aria-pressed="false">No se le entiende bien al hablar</button>
+<button type="button" data-guia-symptom="bebe-tartamudez" aria-pressed="false">Tartamudez o bloqueos</button>
+<button type="button" data-guia-symptom="bebe-masticacion" aria-pressed="false">Masticación, deglución o respiración oral</button>
+<button type="button" data-guia-symptom="bebe-lectura" aria-pressed="false">Lectura temprana, atención o comprensión</button>
+<button type="button" data-guia-symptom="bebe-otro" aria-pressed="false">Otro motivo</button>
 </div>
 <div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="nino" hidden>
-<button type="button" data-guia-symptom="erre" aria-pressed="false">No le sale la R o cambia sonidos</button>
-<button type="button" data-guia-symptom="deglucion" aria-pressed="false">Respira por la boca / nos lo dijo el ortodoncista</button>
-<button type="button" data-guia-symptom="dislexia" aria-pressed="false">Le cuesta leer o confunde letras</button>
+<button type="button" data-guia-symptom="nino-pronunciacion" aria-pressed="false">Pronunciación (la /r/, /s/ u otros sonidos)</button>
+<button type="button" data-guia-symptom="nino-lenguaje" aria-pressed="false">Lenguaje: vocabulario, frases, comprensión o TDL/TEL</button>
+<button type="button" data-guia-symptom="nino-tartamudez" aria-pressed="false">Tartamudez o fluidez al hablar</button>
+<button type="button" data-guia-symptom="nino-lectura" aria-pressed="false">Lectura, escritura o dislexia</button>
+<button type="button" data-guia-symptom="nino-deglucion" aria-pressed="false">Deglución atípica, ortodoncia o respiración oral</button>
+<button type="button" data-guia-symptom="nino-voz" aria-pressed="false">Voz (ronquera frecuente)</button>
+<button type="button" data-guia-symptom="nino-otro" aria-pressed="false">Otro motivo</button>
 </div>
 <div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="adulto" hidden>
-<button type="button" data-guia-symptom="ictus" aria-pressed="false">Tras un ictus le cuesta hablar o tragar</button>
-<button type="button" data-guia-symptom="voz" aria-pressed="false">Se queda afónico/a o fuerza la voz</button>
+<button type="button" data-guia-symptom="adulto-tartamudez" aria-pressed="false">Tartamudez o bloqueos al hablar</button>
+<button type="button" data-guia-symptom="adulto-lenguaje" aria-pressed="false">Lenguaje, expresión o encontrar palabras</button>
+<button type="button" data-guia-symptom="adulto-voz" aria-pressed="false">Voz: disfonía, fatiga vocal, nódulos o uso profesional</button>
+<button type="button" data-guia-symptom="adulto-pronunciacion" aria-pressed="false">Pronunciación o dicción</button>
+<button type="button" data-guia-symptom="adulto-deglucion" aria-pressed="false">Deglución atípica (ortodoncia) o dificultad al tragar (disfagia)</button>
+<button type="button" data-guia-symptom="adulto-neuro" aria-pressed="false">Comunicación tras ictus, lesión o enfermedad neurológica</button>
+<button type="button" data-guia-symptom="adulto-otro" aria-pressed="false">Otro motivo</button>
+</div>
+<div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="familiar" hidden>
+<button type="button" data-guia-symptom="familiar-afasia" aria-pressed="false">Afasia o pérdida del lenguaje</button>
+<button type="button" data-guia-symptom="familiar-disartria" aria-pressed="false">Habla poco clara o lenta (disartria / apraxia)</button>
+<button type="button" data-guia-symptom="familiar-disfagia" aria-pressed="false">Dificultad para tragar alimentos o líquidos (disfagia)</button>
+<button type="button" data-guia-symptom="familiar-memoria" aria-pressed="false">Memoria, atención o comunicación diaria</button>
+<button type="button" data-guia-symptom="familiar-otro" aria-pressed="false">Otro motivo</button>
+</div>
+</div>
+<div class="guia-selector-step" data-guia-step="ask" hidden>
+<h2>¿Qué os encaja mejor ahora?</h2>
+<div class="guia-tap-list">
+<button type="button" data-guia-ask-choice="guia" aria-pressed="false">Quiero empezar con la guía de 18 a 48 meses</button>
+<button type="button" data-guia-ask-choice="consulta" aria-pressed="false">Prefiero que lo veamos en consulta</button>
 </div>
 </div>
 <div class="guia-selector-step" data-guia-step="3" hidden>
@@ -112,9 +139,9 @@
 </div>
 <span class="guia-icon-btn is-locked" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2.4" y="5.4" width="7.2" height="4.8" rx="0.7" stroke="currentColor"/><path d="M4 5.4V4.1a2 2 0 0 1 4 0v1.3" stroke="currentColor"/></svg></span>
 </div>
-<p>Cuando no sale la R, se cambian sonidos o en el colegio piden que repita.</p>
+<p>Cuando no sale la R, se cambian sonidos o cuesta que se entienda, en la infancia o de adulto.</p>
 <p class="guia-soon-note">Mientras tanto: <a href="/dislalia/">habla y pronunciación</a>.</p>
-<div class="guia-card-meta"><span class="guia-tag">4–8 años</span><span class="guia-tag">Próximamente</span></div>
+<div class="guia-card-meta"><span class="guia-tag">Infancia y adultos</span><span class="guia-tag">Próximamente</span></div>
 </article>
 <article class="guia-card" data-guide-card="deglucion" id="guia-deglucion">
 <div class="guia-card-top">
@@ -124,21 +151,21 @@
 </div>
 <span class="guia-icon-btn is-locked" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2.4" y="5.4" width="7.2" height="4.8" rx="0.7" stroke="currentColor"/><path d="M4 5.4V4.1a2 2 0 0 1 4 0v1.3" stroke="currentColor"/></svg></span>
 </div>
-<p>Si respira por la boca, empuja los dientes con la lengua o lleva ortodoncia.</p>
+<p>Si respira por la boca, empuja los dientes con la lengua o lleva ortodoncia, también de adulto.</p>
 <p class="guia-soon-note">Mientras tanto: <a href="/deglucion/">deglución atípica</a>.</p>
-<div class="guia-card-meta"><span class="guia-tag">Infancia y ortodoncia</span><span class="guia-tag">Próximamente</span></div>
+<div class="guia-card-meta"><span class="guia-tag">Infancia, ortodoncia y adultos</span><span class="guia-tag">Próximamente</span></div>
 </article>
 <article class="guia-card" data-guide-card="tartamudez" id="guia-tartamudez">
 <div class="guia-card-top">
 <div>
 <p class="guia-mod-eyebrow">Guía 04</p>
-<h3>Tartamudez infantil</h3>
+<h3>Tartamudez</h3>
 </div>
 <span class="guia-icon-btn is-locked" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2.4" y="5.4" width="7.2" height="4.8" rx="0.7" stroke="currentColor"/><path d="M4 5.4V4.1a2 2 0 0 1 4 0v1.3" stroke="currentColor"/></svg></span>
 </div>
-<p>Si se atasca, repite sílabas o bloquea al hablar.</p>
+<p>Si se atasca, repite sílabas o bloquea al hablar, en la infancia o de adulto.</p>
 <p class="guia-soon-note">Mientras tanto: <a href="/tartamudez-2/">tartamudez</a>.</p>
-<div class="guia-card-meta"><span class="guia-tag">Infancia</span><span class="guia-tag">Próximamente</span></div>
+<div class="guia-card-meta"><span class="guia-tag">Niños y adultos</span><span class="guia-tag">Próximamente</span></div>
 </article>
 <article class="guia-card" data-guide-card="dislexia" id="guia-dislexia">
 <div class="guia-card-top">
@@ -148,9 +175,9 @@
 </div>
 <span class="guia-icon-btn is-locked" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2.4" y="5.4" width="7.2" height="4.8" rx="0.7" stroke="currentColor"/><path d="M4 5.4V4.1a2 2 0 0 1 4 0v1.3" stroke="currentColor"/></svg></span>
 </div>
-<p>Si le cuesta leer o confunde letras.</p>
+<p>Si le cuesta leer, escribir o confunde letras, en la infancia o más adelante.</p>
 <p class="guia-soon-note">Mientras tanto: <a href="/que-es-la-dislexia/">dislexia y lectoescritura</a>.</p>
-<div class="guia-card-meta"><span class="guia-tag">4–8 años</span><span class="guia-tag">Próximamente</span></div>
+<div class="guia-card-meta"><span class="guia-tag">Lectoescritura</span><span class="guia-tag">Próximamente</span></div>
 </article>
 <article class="guia-card" data-guide-card="ictus" id="guia-ictus">
 <div class="guia-card-top">
@@ -172,9 +199,9 @@
 </div>
 <span class="guia-icon-btn is-locked" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2.4" y="5.4" width="7.2" height="4.8" rx="0.7" stroke="currentColor"/><path d="M4 5.4V4.1a2 2 0 0 1 4 0v1.3" stroke="currentColor"/></svg></span>
 </div>
-<p>Si se queda afónico o fuerza la voz.</p>
+<p>Si se queda afónico, fuerza la voz o un niño habla ronco de forma persistente.</p>
 <p class="guia-soon-note">Mientras tanto: <a href="/logopeda-voz/">logopedia de la voz</a>.</p>
-<div class="guia-card-meta"><span class="guia-tag">Adultos</span><span class="guia-tag">Próximamente</span></div>
+<div class="guia-card-meta"><span class="guia-tag">Niños y adultos</span><span class="guia-tag">Próximamente</span></div>
 </article>
 </div>
 </details>
@@ -193,7 +220,7 @@
 <p>Laura Vidal Pastor · Logopeda Col. 46599 · <a href="/contacto/">Consulta</a> · <a href="tel:+34670713243">670 713 243</a></p>
 <p><a href="/aviso-legal/">Aviso legal</a> · <a href="/politica-de-privacidad/">Privacidad</a> · <a href="/politica-de-cookies/">Política de cookies</a> · <button type="button" class="lv-consent-manage" data-lv-consent-reopen>Cambiar cookies</button></p>
 </div></footer>
-<script src="/assets/guias.js?v=20261224-unlocked" defer></script>
+<script src="/assets/guias.js?v=20261224-triage" defer></script>
 <script src="/assets/measurement-policy.js"></script>
 <script src="/assets/measurement.js"></script>
 </body>

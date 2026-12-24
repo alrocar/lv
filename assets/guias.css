@@ -1066,6 +1066,8 @@ img.lv-owl{max-width:100%}
 }
 .guia-selector-step[hidden],
 .guia-selector-symptoms[hidden] { display: none !important; }
+.guia-selector-more { margin: -6px 0 16px; }
+.guia-selector-more a { color: var(--guia-accent); }
 .guia-tap-list { display: grid; gap: 10px; }
 .guia-tap-list button {
   display: block;
