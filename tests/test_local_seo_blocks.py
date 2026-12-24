@@ -28,9 +28,12 @@ EDITED_COPY_PAGES = [
     "dislalia/index.html",
     "que-es-la-dislexia/index.html",
     "deglucion/index.html",
+    "logopeda-infantil-valencia/index.html",
+    "logopeda-online/index.html",
     "contacto/index.html",
     "logopeda-laura-vidal-pastor/index.html",
     "citaprevia/index.html",
+    "index.html",
 ]
 
 
@@ -82,7 +85,7 @@ class LocalSeoBlockTests(unittest.TestCase):
             if 'href="/que-es-la-dislexia/"' in block and "Dislexia y lectoescritura" in block:
                 updated += 1
         self.assertEqual(leftovers, [])
-        self.assertGreaterEqual(updated, 58)
+        self.assertGreaterEqual(updated, 56)
 
     def test_citaprevia_redirects_to_contacto_and_is_absent_from_sitemap(self):
         page = (ROOT / "citaprevia/index.html").read_text(encoding="utf-8")
@@ -113,6 +116,7 @@ class LocalSeoBlockTests(unittest.TestCase):
             "tartamudez-2/index.html",
             "dano-cerebral-ictus/index.html",
             "logopeda-infantil-valencia/index.html",
+            "logopeda-online/index.html",
         ]:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('<meta name="description"', source, name)
@@ -225,6 +229,8 @@ class LocalSeoBlockTests(unittest.TestCase):
             ("dislalia/index.html", "La Pobla de Vallbona"),
             ("que-es-la-dislexia/index.html", "lectoescritura"),
             ("deglucion/index.html", "miofuncional"),
+            ("logopeda-infantil-valencia/index.html", "La Pobla de Vallbona"),
+            ("logopeda-online/index.html", "online"),
         ]:
             source = (ROOT / name).read_text(encoding="utf-8")
             parser = HeadingParser()
@@ -251,6 +257,50 @@ class LocalSeoBlockTests(unittest.TestCase):
             self.assertIn('href="/dano-cerebral-ictus/"', source, name)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("Lenguaje tras un ictus", home)
+        self.assertIn("La Pobla de Vallbona", home)
+        parser = HeadingParser()
+        parser.feed(home)
+        self.assertEqual(parser.h1, 1)
+        self.assertIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
+        self.assertIn("L’Eliana", home)
+
+    def test_infantil_and_online_pages_are_local_service_pages(self):
+        infantil = (ROOT / "logopeda-infantil-valencia/index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Logopeda infantil en La Pobla de Vallbona y Camp de Túria</h1>", infantil)
+        self.assertIn("tarda en hablar", infantil)
+        self.assertIn("habla pero no se le entiende", infantil)
+        self.assertIn('href="/dislalia/"', infantil)
+        self.assertIn('href="/que-es-la-dislexia/"', infantil)
+        self.assertIn('href="/deglucion/"', infantil)
+        self.assertIn('href="/tartamudez-2/"', infantil)
+        self.assertIn("Una gran logopeda, conectó con mi hijo a la primera y le ayudó muchísimo.", infantil)
+        self.assertIn("Muy buena profesional con una perfecta valoración, y con unos resultados satisfactorios.", infantil)
+        self.assertNotIn("Parkinson", infantil)
+        self.assertNotIn('"@type": "Article"', infantil)
+        self.assertNotIn("post-meta", infantil)
+
+        online = (ROOT / "logopeda-online/index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Logopeda online para adultos y familias</h1>", online)
+        self.assertIn("tres escalones", online)
+        self.assertNotIn("tan efectiva como la presencial", online)
+        self.assertNotIn("evidencia científica", online)
+        self.assertNotIn("primera consulta", online.lower())
+        self.assertNotIn("Parkinson", online)
+        self.assertNotIn('"@type": "Article"', online)
+        self.assertNotIn("post-meta", online)
+
+        about = (ROOT / "logopeda-laura-vidal-pastor/index.html").read_text(encoding="utf-8")
+        contacto = (ROOT / "contacto/index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Sobre mí · Laura Vidal Pastor, logopeda en La Pobla de Vallbona</title>", about)
+        self.assertIn("<title>Contacto y cita previa · Logopeda en La Pobla de Vallbona</title>", contacto)
+        for name, source in [
+            ("logopeda-laura-vidal-pastor/index.html", about),
+            ("contacto/index.html", contacto),
+        ]:
+            parser = HeadingParser()
+            parser.feed(source)
+            self.assertEqual(parser.h1, 1, name)
+            self.assertNotIn("Parkinson - ¿Un logopeda me puede ayudar?", source, name)
 
     def test_edited_copy_avoids_banned_marketing_phrases(self):
         for name in EDITED_COPY_PAGES:
