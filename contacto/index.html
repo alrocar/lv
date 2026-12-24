@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://logopedavalencia.com/contacto/">
 <link rel="stylesheet" href="/assets/interiors.css?v=20261224-owl3">
-<link rel="stylesheet" href="/assets/conversion.css?v=20261224-triage">
+<link rel="stylesheet" href="/assets/conversion.css?v=20261224-selector">
 <link rel="stylesheet" href="/assets/measurement.css?v=20261224-2">
 </head>
 <body class="lv-interior has-sticky-cta" data-lv-interior="1">
@@ -79,7 +79,11 @@
 <form id="contacto-form" class="lv-contact-form" novalidate>
 <div class="lv-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="lv-contact-triage" data-lv-contact-triage hidden>
-<button type="button" class="lv-triage-back" data-lv-triage-back hidden>← Cambiar</button>
+<div class="lv-triage-progress" data-lv-triage-progress hidden>
+<p class="lv-triage-progress-label">Tus elecciones</p>
+<div class="lv-triage-chips" data-lv-triage-chips></div>
+<button type="button" class="lv-triage-restart" data-lv-triage-restart>Empezar de nuevo</button>
+</div>
 <div class="lv-triage-step" data-lv-triage-step="1">
 <h3>¿Para quién buscas ayuda?</h3>
 <p class="lv-triage-lead">Un toque basta. Luego te pregunto qué es lo que más preocupa.</p>
@@ -139,10 +143,6 @@
 <noscript>
 <p>Si no hay JavaScript, rellena el formulario. El mensaje puede ir con tus palabras.</p>
 </noscript>
-<div class="lv-triage-summary" data-lv-triage-summary hidden>
-<p data-lv-triage-chip></p>
-<button type="button" class="lv-triage-change" data-lv-triage-change>Cambiar</button>
-</div>
 <label>Nombre <input type="text" name="nombre" required autocomplete="name"></label>
 <label>Teléfono <input type="tel" name="telefono" required autocomplete="tel"></label>
 <label>Email (opcional) <input type="email" name="email" autocomplete="email"></label>
@@ -161,7 +161,7 @@
 <footer class="lv-footer"><div class="lv-frame"><a class="lv-brand" href="/">Laura Vidal Pastor<span>LOGOPEDA · VALENCIA</span></a><address>Carrer de les Penyes<br>46185 La Pobla de Vallbona, Valencia<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Laura%20Vidal%20Pastor&amp;destination_place_id=ChIJJyhQw7ZfcEARi4mSMObq2q8">Cómo llegar ↗</a></address><div><a href="/glosario/">Glosario de síntomas</a><a href="/contacto/">Contacto</a><a href="/blog/">Blog y recursos</a><a href="/aviso-legal/">Aviso legal</a><a href="/politica-de-privacidad/">Política de privacidad</a><a href="/politica-de-cookies/">Política de cookies</a><button type="button" class="lv-consent-manage" data-lv-consent-reopen>Cambiar cookies</button></div></div></footer>
 <nav class="lv-sticky-cta" aria-label="Contacto rápido"><a href="https://wa.me/34670713243?text=Hola%20Laura%2C%20me%20gustar%C3%ADa%20informarme%20sobre%20las%20sesiones.">WhatsApp</a><a href="tel:+34670713243">Llamar</a><a href="#contacto-form">Te llamo</a></nav>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script src="/assets/contacto-triage.js?v=20261224-triage" defer></script>
+<script src="/assets/ayuda-selector.js?v=20261224-selector" defer></script>
 <script src="/assets/contact-form.js?v=20261224-triage" defer></script>
 <script src="/assets/measurement-policy.js"></script>
 <script src="/assets/measurement.js"></script>

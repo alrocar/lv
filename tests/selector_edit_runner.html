@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>selector-edit-runner</title>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="home" src="/" title="portada"></iframe>
+<iframe id="guias" src="/guias/" title="guias"></iframe>
+<iframe id="contacto" src="/contacto/?para=adulto&amp;motivo=adulto-tartamudez" title="contacto"></iframe>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var failures = [];
+
+  function fail(message) { failures.push(message); }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  function visible(el) {
+    return Boolean(el) && !el.hidden;
+  }
+
+  function click(doc, selector) {
+    var el = doc.querySelector(selector);
+    if (!el) {
+      fail("No está " + selector);
+      return null;
+    }
+    el.click();
+    return el;
+  }
+
+  async function readyFrame(id, readySelector) {
+    var frame = document.getElementById(id);
+    if (!frame.contentDocument || frame.contentDocument.readyState !== "complete") {
+      await new Promise(function (resolve) { frame.addEventListener("load", resolve, { once: true }); });
+    }
+    for (var i = 0; i < 50; i += 1) {
+      var doc = frame.contentDocument;
+      if (doc && doc.readyState === "complete" && doc.querySelector(readySelector)) return doc;
+      await wait(40);
+    }
+    fail("No cargó " + id);
+    return frame.contentDocument;
+  }
+
+  async function exerciseGuideLike(doc, label) {
+    click(doc, '[data-guia-audience="bebe"]');
+    await wait(20);
+    click(doc, '[data-guia-symptom="bebe-habla"]');
+    await wait(20);
+    click(doc, '[data-guia-ask-choice="guia"]');
+    await wait(20);
+    if (doc.querySelectorAll("[data-guia-edit-step]").length !== 3) {
+      fail(label + ": se esperaban 3 pasos editables");
+    }
+    click(doc, '[data-guia-edit-step="1"]');
+    await wait(20);
+    if (!visible(doc.querySelector("[data-guia-step='1']"))) fail(label + ": no vuelve al paso 1");
+    click(doc, '[data-guia-audience="adulto"]');
+    await wait(20);
+    click(doc, '[data-guia-symptom="adulto-tartamudez"]');
+    await wait(20);
+    click(doc, '[data-guia-edit-step="2"]');
+    await wait(20);
+    if (!visible(doc.querySelector("[data-guia-step='2']"))) fail(label + ": no vuelve al paso 2");
+    if (doc.querySelector('[data-guia-audience="adulto"]').getAttribute("aria-pressed") !== "true") {
+      fail(label + ": al cambiar el paso 2 se perdió el paso 1");
+    }
+    click(doc, '[data-guia-symptom="adulto-voz"]');
+    await wait(20);
+    click(doc, "[data-guia-selector-restart]");
+    await wait(20);
+    if (!visible(doc.querySelector("[data-guia-step='1']"))) fail(label + ": Empezar de nuevo no vuelve al paso 1");
+    click(doc, '[data-guia-audience="bebe"]');
+    await wait(20);
+    click(doc, '[data-guia-symptom="bebe-entiende"]');
+    await wait(20);
+    click(doc, '[data-guia-ask-choice="consulta"]');
+    await wait(20);
+    click(doc, '[data-guia-edit-step="ask"]');
+    await wait(20);
+    if (!visible(doc.querySelector("[data-guia-step='ask']"))) fail(label + ": no vuelve al paso 3");
+    click(doc, '[data-guia-ask-choice="consulta"]');
+    await wait(20);
+  }
+
+  async function testHome() {
+    var doc = await readyFrame("home", "[data-guia-selector-variant='home']");
+    await exerciseGuideLike(doc, "Portada");
+    var contact = doc.querySelector('.guia-selector-card a[href^="/contacto/"]');
+    if (!contact) fail("Portada: falta el enlace a contacto con el caso");
+    else if (contact.getAttribute("href").indexOf("para=bebe") === -1 || contact.getAttribute("href").indexOf("motivo=bebe-entiende") === -1) {
+      fail("Portada: el enlace a contacto no lleva el contexto: " + contact.getAttribute("href"));
+    }
+    if (doc.querySelectorAll('img[src*="/assets/mascot/"]').length !== 1) {
+      fail("Portada: debe haber un solo búho");
+    }
+  }
+
+  async function testGuias() {
+    var doc = await readyFrame("guias", "[data-guia-selector]");
+    await exerciseGuideLike(doc, "Guías");
+  }
+
+  async function testContacto() {
+    var doc = await readyFrame("contacto", "[data-lv-contact-triage]");
+    var form = doc.getElementById("contacto-form");
+    if (!visible(doc.querySelector("[data-lv-triage-step='3']"))) {
+      fail("Contacto: la portada no preseleccionó hasta la modalidad");
+    }
+    if (form.getAttribute("data-lv-triage-prefix") !== "[Adulto · Tartamudez / fluidez]") {
+      fail("Contacto: prefijo de preselección incorrecto: " + form.getAttribute("data-lv-triage-prefix"));
+    }
+    click(doc, '[data-lv-triage-modality="Online"]');
+    await wait(20);
+    if (doc.querySelectorAll("[data-lv-edit-step]").length !== 3) fail("Contacto: se esperaban 3 pasos editables");
+    click(doc, '[data-lv-edit-step="3"]');
+    await wait(20);
+    if (!visible(doc.querySelector("[data-lv-triage-step='3']"))) fail("Contacto: no vuelve al paso 3");
+    click(doc, '[data-lv-edit-step="2"]');
+    await wait(20);
+    if (!visible(doc.querySelector("[data-lv-triage-step='2']"))) fail("Contacto: no vuelve al paso 2");
+    click(doc, '[data-lv-triage-symptom="voz"]');
+    await wait(20);
+    click(doc, '[data-lv-triage-modality="Online"]');
+    await wait(20);
+    if (form.getAttribute("data-lv-triage-prefix") !== "[Adulto · Voz]") {
+      fail("Contacto: el prefijo no se actualizó al cambiar el paso 2");
+    }
+    click(doc, '[data-lv-edit-step="1"]');
+    await wait(20);
+    if (!visible(doc.querySelector("[data-lv-triage-step='1']"))) fail("Contacto: no vuelve al paso 1");
+    if (form.getAttribute("data-lv-triage-prefix")) fail("Contacto: el prefijo no se limpió al cambiar el paso 1");
+    click(doc, "[data-lv-triage-restart]");
+    await wait(20);
+    if (!visible(doc.querySelector("[data-lv-triage-step='1']"))) fail("Contacto: Empezar de nuevo no vuelve al paso 1");
+    if (form.getAttribute("data-lv-triage-prefix")) fail("Contacto: el prefijo no se limpió al reiniciar");
+  }
+
+  Promise.resolve()
+    .then(testHome)
+    .then(testGuias)
+    .then(testContacto)
+    .then(function () {
+      out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";
+      document.title = failures.length ? "FAIL" : "PASS";
+    })
+    .catch(function (err) {
+      out.textContent = "FAIL\n" + (err && err.stack ? err.stack : err);
+      document.title = "FAIL";
+    });
+})();
+</script>
+</body>
+</html>
