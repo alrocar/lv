@@ -202,7 +202,7 @@
     "adulto-lenguaje": {
       kind: "contact",
       title: "Lenguaje, expresión y encontrar palabras",
-      text: "Si te cuesta expresarte o encontrar las palabras, lo vemos en consulta o a distancia. Si viene después de un ictus o una lesión, dímelo al escribirme.",
+      text: "Si te cuesta expresarte o encontrar las palabras, lo vemos en consulta o por videollamada. Si viene después de un ictus o una lesión, dímelo al escribirme.",
       pageHref: "/contacto/",
       pageLabel: "Escribirme desde contacto",
       glossaryHref: "/glosario/",

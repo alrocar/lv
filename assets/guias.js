@@ -505,7 +505,7 @@
     });
     var indexIntro = document.querySelector("#indice > p");
     if (indexIntro && /bloqueo|Módulo 1 está abierto/i.test(indexIntro.textContent || "")) {
-      indexIntro.innerHTML = "Seis módulos abiertos. También tenéis el <strong>tablero imprimible A4 de pegatinas o estrellas</strong> para hacer las rutinas en familia, y el pack de 3 fichas A4 imprimibles.";
+      indexIntro.innerHTML = "Seis módulos abiertos. También tenéis el <strong>tablero imprimible A4 de pegatinas o estrellas</strong> para hacer las rutinas en familia, y las 4 fichas imprimibles en A4 (incluida la hoja resumen en una página).";
     }
     document.querySelectorAll(".guia-tag").forEach(function (tag) {
       if (String(tag.textContent || "").trim() === "Módulo 1 gratis") {
@@ -530,7 +530,7 @@
     group.textContent = "Imprimibles";
     var wrap = document.createElement("div");
     wrap.className = "guia-modules";
-    wrap.innerHTML = '<a class="guia-module-card" data-unlocked="true" href="/guias/habla-18-48-meses/imprimibles/"><div class="guia-module-top"><div><p class="guia-mod-eyebrow">Extra</p><h3>Fichas A4 imprimibles</h3></div><span class="guia-icon-btn" aria-hidden="true">' + OPEN_ARROW_SVG + '</span></div><div class="guia-module-meta"><span class="guia-tag">3 fichas A4</span><span class="guia-tag">Desbloqueado</span></div></a>';
+    wrap.innerHTML = '<a class="guia-module-card" data-unlocked="true" href="/guias/habla-18-48-meses/imprimibles/"><div class="guia-module-top"><div><p class="guia-mod-eyebrow">Extra</p><h3>Fichas A4 imprimibles</h3></div><span class="guia-icon-btn" aria-hidden="true">' + OPEN_ARROW_SVG + '</span></div><div class="guia-module-meta"><span class="guia-tag">4 fichas A4</span><span class="guia-tag">Desbloqueado</span></div></a>';
     section.appendChild(group);
     section.appendChild(wrap);
   }
