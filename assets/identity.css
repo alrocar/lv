@@ -13,8 +13,9 @@
   --plum: #30302e;
   --paper: #fcfcf8;
   --line: #c8c8bf;
-  --yellow: #e0b600;
-  --yellow-shadow: #b89300;
+  --yellow: #c69a00;
+  --yellow-shadow: #a58000;
+  --long-shadow: 100px;
   --serif: 'Work Sans', Arial, sans-serif;
   background: var(--paper);
 }
@@ -65,7 +66,7 @@
   font-size: clamp(52px, 5.5vw, 75px);
   line-height: 1.02;
   letter-spacing: -3.2px;
-  margin: 0 0 52px;
+  margin: 0 0 125px;
 }
 .option-identity h1::before {
   content: '';
@@ -79,9 +80,9 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0 -43px -43px 0;
+  inset: 0 calc(-1 * var(--long-shadow)) calc(-1 * var(--long-shadow)) 0;
   background: var(--yellow-shadow);
-  clip-path: polygon(0 0, calc(100% - 43px) 0, 100% 43px, 100% 100%, 43px 100%, 0 calc(100% - 43px));
+  clip-path: polygon(0 0, calc(100% - var(--long-shadow)) 0, 100% var(--long-shadow), 100% 100%, var(--long-shadow) 100%, 0 calc(100% - var(--long-shadow)));
 }
 .option-identity .intro { font-size: 17px; color: var(--ink); line-height: 1.65; max-width: 485px; }
 .option-identity .local { color: var(--ink); font-size: 13px; margin-bottom: 23px; }
@@ -100,7 +101,15 @@
   padding-top: 20px;
   max-width: 365px;
   background: var(--ink);
-  box-shadow: 22px 22px 0 var(--yellow-shadow);
+  box-shadow: none;
+}
+.option-identity .portrait::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--long-shadow)) calc(-1 * var(--long-shadow)) 0;
+  background: var(--yellow-shadow);
+  clip-path: polygon(0 0, calc(100% - var(--long-shadow)) 0, 100% var(--long-shadow), 100% 100%, var(--long-shadow) 100%, 0 calc(100% - var(--long-shadow)));
 }
 .option-identity .portrait-back { display: none; }
 .option-identity .portrait img { padding-inline: 8px; }
@@ -145,25 +154,26 @@
 .option-identity .button-light { color: #fff; background: var(--ink); }
 .option-identity .footer { padding-block: 42px; }
 @media (max-width: 1000px) {
+  .option-identity { --long-shadow: 65px; }
   .option-identity .hero { gap: 45px; }
   .option-identity h1 { font-size: 60px; padding-inline: 23px; }
   .option-identity .brand { font-size: 23px; }
   .option-identity .service-card { padding: 25px 20px; }
 }
 @media (max-width: 700px) {
+  .option-identity { --long-shadow: 50px; }
   .option-identity .header { padding-block: 22px; gap: 12px; }
   .option-identity .brand { font-size: 20px; letter-spacing: -.7px; }
   .option-identity .brand span { font-size: 8px; letter-spacing: 1.1px; }
   .option-identity .header nav .nav-contact { padding: 7px 8px; font-size: 10px; white-space: nowrap; }
-  .option-identity .hero { grid-template-columns: 1fr; gap: 35px; min-height: 0; padding-block: 32px 48px; }
+  .option-identity .hero { grid-template-columns: 1fr; gap: 35px; min-height: 0; padding-block: 32px 58px; }
   .option-identity .hero .eyebrow { font-size: 9px; letter-spacing: .8px; margin-bottom: 24px; max-width: 290px; }
-  .option-identity h1 { font-size: clamp(44px, 11vw, 60px); padding: 17px 20px 21px; letter-spacing: -2px; margin-bottom: 47px; }
-  .option-identity h1::after { inset: 0 -25px -25px 0; clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); }
+  .option-identity h1 { font-size: clamp(44px, 11vw, 60px); padding: 17px 20px 21px; letter-spacing: -2px; margin-bottom: 78px; }
   .option-identity .intro { font-size: 16px; }
   .option-identity .local { font-size: 12px; }
   .option-identity .small { font-size: 10px; }
   .option-identity .actions { gap: 20px; }
-  .option-identity .portrait { max-width: 270px; box-shadow: 14px 14px 0 var(--yellow-shadow); padding-top: 12px; }
+  .option-identity .portrait { max-width: 255px; box-shadow: none; padding-top: 12px; margin-bottom: 28px; }
   .option-identity .portrait-caption { padding: 18px; font-size: 22px; }
   .option-identity .hours strong { font-size: 24px; }
   .option-identity .hours strong span { font-size: 19px; }
@@ -198,4 +208,10 @@
   .option-identity .review-grid blockquote { font-size: 18px; }
   .option-identity .location-map iframe { height: 310px; }
   .option-identity .map-caption { padding: 13px; font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+  .option-identity { --long-shadow: 35px; }
+  .option-identity h1 { font-size: 41px; padding-inline: 15px; }
+  .option-identity .portrait { max-width: 245px; }
 }
