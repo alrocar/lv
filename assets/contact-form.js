@@ -3,7 +3,9 @@
   'use strict';
 
   var SITEKEY = '0x4AAAAAAG_4ZsFrHIpCVj63';
-  var ENDPOINT = '/api/contacto';
+  var ENDPOINT = (root.location && String(root.location.hostname || '').endsWith('.workers.dev'))
+    ? 'https://logopedavalencia.com/api/contacto'
+    : '/api/contacto';
   var SUCCESS = '¡Gracias! He recibido tu mensaje y te llamaré lo antes posible para hablar sin compromiso.';
   var WHATSAPP = 'https://wa.me/34670713243';
   var PHONE_LABEL = '670 713 243';

@@ -108,6 +108,8 @@ class ConversionTests(unittest.TestCase):
         script = (ROOT / "assets/contact-form.js").read_text(encoding="utf-8")
         self.assertIn("0x4AAAAAAG_4ZsFrHIpCVj63", script)
         self.assertIn("/api/contacto", script)
+        self.assertIn("https://logopedavalencia.com/api/contacto", script)
+        self.assertIn(".workers.dev", script)
         self.assertIn("submit_contact_form", script)
         self.assertIn("turnstile.reset", script)
         self.assertIn("¡Gracias! He recibido tu mensaje y te llamaré lo antes posible para hablar sin compromiso.", script)
