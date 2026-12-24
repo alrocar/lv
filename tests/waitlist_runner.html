@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>waitlist-runner</title>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="landing" src="/guias/habla-18-48-meses/" title="landing"></iframe>
+<iframe id="modulo1" src="/guias/habla-18-48-meses/modulo-1/" title="modulo1"></iframe>
+<iframe id="modulo2" src="/guias/habla-18-48-meses/modulo-2/" title="modulo2"></iframe>
+<iframe id="contacto" src="/contacto/?para=bebe&amp;motivo=guia-habla-18-48" title="contacto"></iframe>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var failures = [];
+
+  function fail(message) { failures.push(message); }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  async function readyFrame(id, readySelector) {
+    var frame = document.getElementById(id);
+    if (!frame.contentDocument || frame.contentDocument.readyState !== "complete") {
+      await new Promise(function (resolve) { frame.addEventListener("load", resolve, { once: true }); });
+    }
+    for (var i = 0; i < 60; i += 1) {
+      var doc = frame.contentDocument;
+      if (doc && doc.readyState === "complete" && doc.querySelector(readySelector)) return doc;
+      await wait(40);
+    }
+    fail("No cargó " + id);
+    return frame.contentDocument;
+  }
+
+  function watchCheckout(doc) {
+    var calls = [];
+    var original = doc.defaultView.fetch;
+    doc.defaultView.fetch = function (url) {
+      calls.push(String(url || ""));
+      return original.apply(this, arguments);
+    };
+    return calls;
+  }
+
+  async function testLanding() {
+    var doc = await readyFrame("landing", "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var btn = doc.querySelector("[data-guia-checkout]");
+    if (!btn) {
+      fail("Landing: falta el botón de aviso");
+      return;
+    }
+    if (btn.getAttribute("data-guia-checkout") !== "habla-18-48-meses") {
+      fail("Landing: el botón perdió el identificador de la guía");
+    }
+    if (String(btn.textContent || "").trim() !== "Avísame cuando salga la guía completa") {
+      fail("Landing: texto inicial incorrecto: " + btn.textContent);
+    }
+    if ((doc.body.textContent || "").indexOf("Comprar por 29 €") !== -1) {
+      fail("Landing: aparece el texto antiguo de compra");
+    }
+    if ((doc.body.textContent || "").indexOf("Pago seguro con Stripe") !== -1) {
+      fail("Landing: sigue prometiendo el pago inmediato");
+    }
+    if ((doc.body.textContent || "").indexOf("La guía completa abre en breve") === -1) {
+      fail("Landing: falta el aviso de apertura");
+    }
+    var note = doc.querySelector("[data-guia-aviso-lanzamiento]");
+    if (!note || note.hidden) fail("Landing: falta la nota del Módulo 1");
+    if (doc.querySelectorAll('img[src*="/assets/mascot/"]').length !== 1) {
+      fail("Landing: debe haber un solo búho");
+    }
+    var calls = watchCheckout(doc);
+    btn.click();
+    await wait(400);
+    if (calls.some(function (url) { return url.indexOf("/api/guias/checkout") !== -1; })) {
+      fail("Landing: el modo lista de espera llamó al pago");
+    }
+    var frame = document.getElementById("landing");
+    var href = "";
+    try { href = String((frame.contentWindow && frame.contentWindow.location.href) || ""); } catch (_) {}
+    if (href.indexOf("/contacto/") === -1 || href.indexOf("para=bebe") === -1 || href.indexOf("motivo=guia-habla-18-48") === -1) {
+      fail("Landing: no redirige al aviso de lanzamiento: " + href);
+    }
+  }
+
+  async function testModulo1() {
+    var doc = await readyFrame("modulo1", "[data-guia-complete]");
+    if (doc.querySelector("[data-guia-checkout]")) fail("Módulo 1: no debe haber botón de pago");
+    if (doc.querySelector("[data-guia-locked]")) fail("Módulo 1: no debe estar bloqueado");
+    if ((doc.body.textContent || "").indexOf("Añadid una palabra, sin corregir.") === -1) {
+      fail("Módulo 1: el contenido gratuito no está abierto");
+    }
+  }
+
+  async function testModulo2() {
+    var doc = await readyFrame("modulo2", "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var btn = doc.querySelector("[data-guia-checkout]");
+    if (String(btn.textContent || "").trim() !== "Avísame cuando salga la guía completa") {
+      fail("Módulo 2: texto inicial incorrecto: " + btn.textContent);
+    }
+    if (!doc.querySelector("[data-guia-magic]")) fail("Módulo 2: falta el acceso con el correo");
+    var calls = watchCheckout(doc);
+    btn.click();
+    await wait(250);
+    if (calls.some(function (url) { return url.indexOf("/api/guias/checkout") !== -1; })) {
+      fail("Módulo 2: el modo lista de espera llamó al pago");
+    }
+  }
+
+  async function testContacto() {
+    var doc = await readyFrame("contacto", "#contacto-form[data-lv-triage-prefix]");
+    var form = doc.getElementById("contacto-form");
+    var motivo = form.querySelector('textarea[name="motivo"]');
+    var email = form.querySelector('input[name="email"]');
+    var prefix = form.getAttribute("data-lv-triage-prefix") || "";
+    var visible = String(doc.body.innerText || "");
+    if (!motivo || String(motivo.value || "").indexOf("guía completa") === -1) {
+      fail("Contacto: el mensaje no queda listo para el aviso");
+    }
+    if (!email) fail("Contacto: falta el campo de correo");
+    if (prefix.indexOf("guia-habla-18-48") !== -1) {
+      fail("Contacto: se ve el identificador interno: " + prefix);
+    }
+    if (prefix.indexOf("Bebé o peque") === -1 || prefix.indexOf("Aviso de la guía") === -1) {
+      fail("Contacto: prefijo poco legible: " + prefix);
+    }
+    if (visible.indexOf("guia-habla-18-48") !== -1) {
+      fail("Contacto: aparece texto interno en la página");
+    }
+    if (doc.querySelector("[data-lv-triage-step='1']") && !doc.querySelector("[data-lv-triage-step='1']").hidden) {
+      fail("Contacto: el formulario no queda listo para escribir");
+    }
+  }
+
+  Promise.resolve()
+    .then(testLanding)
+    .then(testModulo1)
+    .then(testModulo2)
+    .then(testContacto)
+    .then(function () {
+      out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";
+      document.title = failures.length ? "FAIL" : "PASS";
+    })
+    .catch(function (err) {
+      out.textContent = "FAIL\n" + (err && err.stack ? err.stack : err);
+      document.title = "FAIL";
+    });
+})();
+</script>
+</body>
+</html>

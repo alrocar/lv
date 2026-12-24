@@ -532,7 +532,7 @@
           html += '<a class="guia-button" href="' + unlockedCtaHref() + '">' + unlockedCtaLabel() + "</a>";
         } else {
           html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
-          html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout>Desbloquear guía completa · 29 €</button>';
+          html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout="habla-18-48-meses">Avísame cuando salga la guía completa</button>';
         }
         html += '<a class="guia-text-link" href="' + contactUrl + '">Si lo preferís, escribidme y lo vemos</a>';
       } else {
@@ -936,11 +936,62 @@
       return aliases[value] || '';
     }
 
+    function isGuideNoticeMotivo(raw) {
+      return String(raw || '').indexOf('guia-') === 0;
+    }
+
+    function guideNoticeLabel(raw) {
+      if (raw === 'guia-habla-18-48' || raw === 'guia-habla-18-48-meses') {
+        return 'Aviso de la guía de 18 a 48 meses';
+      }
+      return 'Aviso de una guía';
+    }
+
+    function guideNoticeMessage(raw) {
+      if (raw === 'guia-habla-18-48' || raw === 'guia-habla-18-48-meses') {
+        return 'Quiero que me aviséis cuando salga la guía completa de habla de 18 a 48 meses.';
+      }
+      return 'Quiero que me aviséis cuando salga esta guía.';
+    }
+
+    function applyGuideNoticePrefill(motivoParam, para) {
+      var audienceId = para;
+      if (!audienceId && (motivoParam === 'guia-habla-18-48' || motivoParam.indexOf('habla-18-48') !== -1)) {
+        audienceId = 'bebe';
+      }
+      skipWrite = false;
+      audience = audienceId || '';
+      audienceLabel = audience ? (AUDIENCE_LABEL[audience] || audience) : '';
+      concern = motivoParam;
+      concernLabel = guideNoticeLabel(motivoParam);
+      modalityLabel = 'Aún no lo sé';
+      var audienceBtn = audience
+        ? triage.querySelector('[data-lv-triage-audience="' + audience + '"]')
+        : null;
+      setPressed('[data-lv-triage-audience]', audienceBtn);
+      setPressed('[data-lv-triage-symptom]', null);
+      setPressed('[data-lv-triage-modality]', null);
+      syncModality('Indiferente');
+      if (motivo && !String(motivo.value || '').trim()) {
+        motivo.value = guideNoticeMessage(motivoParam);
+      }
+      paintPrefix();
+      showStep('done');
+      if (step1) step1.hidden = true;
+      if (step2) step2.hidden = true;
+      if (step3) step3.hidden = true;
+      highlightMotivo(true);
+    }
+
     function applyQueryPrefill() {
       var params = new URLSearchParams(root.location.search || '');
       var para = params.get('para') || '';
       var motivoParam = params.get('motivo') || '';
       var modalidadParam = params.get('modalidad') || '';
+      if (isGuideNoticeMotivo(motivoParam)) {
+        applyGuideNoticePrefill(motivoParam, para);
+        return;
+      }
       var audienceBtn = para ? triage.querySelector('[data-lv-triage-audience="' + para + '"]') : null;
       if (!audienceBtn) return;
       audienceBtn.click();
