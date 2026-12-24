@@ -30,7 +30,7 @@
   font-weight: 700;
 }
 .option-identity .proposal-switch { background: #222220; }
-.option-identity .proposal-switch a:first-of-type { color: #f0cf43; border-color: #f0cf43; }
+.option-identity .proposal-switch a:first-of-type { color: var(--yellow); border-color: var(--yellow); }
 .option-identity .header {
   position: relative;
   background: var(--ink);
@@ -144,7 +144,7 @@
 .option-identity .review-grid { gap: 40px; }
 .option-identity blockquote { font-family: 'Work Sans', Arial, sans-serif; font-size: 25px; line-height: 1.4; letter-spacing: -.6px; }
 .option-identity .review-grid figure { border-bottom: 6px solid var(--yellow); }
-.option-identity .visit { border: 2px solid var(--ink); border-radius: 0; background: #fff; box-shadow: 12px 12px 0 var(--yellow); margin-bottom: 85px; }
+.option-identity .visit { border: 2px solid var(--ink); border-radius: 0; background: #fff; box-shadow: 12px 12px 0 var(--yellow-shadow); margin-bottom: 85px; }
 .option-identity .modalities article>span { background: var(--yellow); color: var(--ink); font-family: 'Work Sans', Arial, sans-serif; font-size: 12px; padding: 6px 8px; height: fit-content; }
 .option-identity .modalities h3 { font-size: 23px; letter-spacing: -.6px; }
 .option-identity .contact { background: var(--yellow); color: var(--ink); }
@@ -183,7 +183,7 @@
   .option-identity .service-card:last-child { border-bottom: 0; }
   .option-identity .service-card h3 { font-size: 28px; }
   .option-identity .about { padding-block: 48px; }
-  .option-identity .visit { padding: 25px; margin-bottom: 65px; box-shadow: 8px 8px 0 var(--yellow); }
+  .option-identity .visit { padding: 25px; margin-bottom: 65px; box-shadow: 8px 8px 0 var(--yellow-shadow); }
   .option-identity .footer .brand { font-size: 23px; }
 }
 /* Reviews and location follow the same square, high-contrast identity. */
