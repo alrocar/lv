@@ -57,22 +57,85 @@
     });
   }
 
+  var PROGRESS_KEY = "lv_guia_habla_progreso";
+  var RETO_KEY = "lv_guia_habla_reto_3dias";
+  var QUIZ_KEY = "lv_guia_habla_quiz_modulo1";
+  var MODULE_COUNT = 6;
+
+  function readStore(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeStore(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+  }
+
+  function completedCount(progress) {
+    var count = 0;
+    for (var i = 1; i <= MODULE_COUNT; i += 1) {
+      if (progress[String(i)]) count += 1;
+    }
+    return count;
+  }
+
+  function renderProgress() {
+    var progress = readStore(PROGRESS_KEY);
+    var done = completedCount(progress);
+    var pct = Math.round((done / MODULE_COUNT) * 100);
+    document.querySelectorAll("[data-guia-progress] > span").forEach(function (bar) {
+      bar.style.width = pct + "%";
+    });
+    document.querySelectorAll("[data-guia-progress-label]").forEach(function (label) {
+      label.textContent = done + " de " + MODULE_COUNT + " módulos completados";
+    });
+    document.querySelectorAll("[data-module-link]").forEach(function (link) {
+      var id = link.getAttribute("data-module-link");
+      var state = link.querySelector(".guia-mod-state");
+      if (!progress[id]) return;
+      link.classList.add("is-complete");
+      if (state) state.textContent = "Completado";
+    });
+    var completeBtn = document.querySelector("[data-guia-complete]");
+    var completeStatus = document.querySelector("[data-guia-complete-status]");
+    if (completeBtn && progress[completeBtn.getAttribute("data-guia-complete")]) {
+      completeBtn.disabled = true;
+      completeBtn.textContent = "Módulo completado";
+      if (completeStatus) {
+        completeStatus.hidden = false;
+        completeStatus.textContent = "Queda marcado en este navegador. El menú lateral muestra el check y la barra avanza.";
+      }
+    }
+  }
+
+  function setupComplete() {
+    var btn = document.querySelector("[data-guia-complete]");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var progress = readStore(PROGRESS_KEY);
+      progress[btn.getAttribute("data-guia-complete")] = true;
+      writeStore(PROGRESS_KEY, progress);
+      renderProgress();
+    });
+  }
+
   function setupChallenge() {
     var form = document.querySelector("[data-guia-reto]");
     if (!form) return;
-    var key = "lv_guia_habla_reto_3dias";
     var boxes = form.querySelectorAll('input[type="checkbox"]');
     var status = form.querySelector("[data-guia-reto-status]");
+    var refuerzo = form.querySelector("[data-guia-reto-refuerzo]");
+    var days = form.querySelectorAll("[data-guia-racha] [data-day]");
 
     function load() {
-      try {
-        var raw = window.localStorage.getItem(key);
-        if (!raw) return;
-        var saved = JSON.parse(raw);
-        boxes.forEach(function (box) {
-          box.checked = Boolean(saved[box.name]);
-        });
-      } catch (_) {}
+      var saved = readStore(RETO_KEY);
+      boxes.forEach(function (box) {
+        box.checked = Boolean(saved[box.name]);
+      });
     }
 
     function save() {
@@ -82,18 +145,59 @@
         data[box.name] = box.checked;
         if (box.checked) done += 1;
       });
-      try { window.localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
+      writeStore(RETO_KEY, data);
+      days.forEach(function (day) {
+        day.classList.toggle("is-done", Boolean(data[day.getAttribute("data-day")]));
+      });
       if (status) {
         status.textContent = done === 0
           ? "Marca cada día cuando lo hayas probado. Se guarda en este navegador."
-          : "Llevas " + done + " de 3 días. Se guarda en este navegador.";
+          : "Racha: " + done + " de 3 días. Se guarda en este navegador.";
       }
+      if (refuerzo) refuerzo.hidden = done !== 3;
     }
 
     load();
     save();
     boxes.forEach(function (box) {
       box.addEventListener("change", save);
+    });
+  }
+
+  function setupQuiz() {
+    var cards = document.querySelectorAll("[data-guia-quiz]");
+    if (!cards.length) return;
+    var saved = readStore(QUIZ_KEY);
+
+    function paint(card, choice) {
+      var feedback = card.querySelector("[data-guia-quiz-feedback]");
+      var buttons = card.querySelectorAll("button[data-choice]");
+      buttons.forEach(function (btn) {
+        var selected = btn.getAttribute("data-choice") === choice;
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        btn.classList.toggle("is-stop", selected && choice === "stop");
+        btn.classList.toggle("is-go", selected && choice === "go");
+      });
+      var chosen = card.querySelector('button[data-choice="' + choice + '"]');
+      if (feedback && chosen) {
+        feedback.hidden = false;
+        feedback.textContent = chosen.getAttribute("data-feedback") || "";
+        feedback.classList.toggle("is-stop", choice === "stop");
+        feedback.classList.toggle("is-go", choice === "go");
+      }
+    }
+
+    cards.forEach(function (card) {
+      var id = card.getAttribute("data-guia-quiz");
+      if (saved[id]) paint(card, saved[id]);
+      card.querySelectorAll("button[data-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var choice = btn.getAttribute("data-choice");
+          saved[id] = choice;
+          writeStore(QUIZ_KEY, saved);
+          paint(card, choice);
+        });
+      });
     });
   }
 
@@ -156,6 +260,7 @@
     target.innerHTML = sanitizeHtml(html);
     zone.setAttribute("data-unlocked", "true");
     markModuleUnlocked(moduleId);
+    renderProgress();
     var loading = zone.querySelector("[data-guia-loading]");
     if (loading) loading.hidden = true;
   }
@@ -273,6 +378,9 @@
     setupTriage();
     setupDrawer();
     setupChallenge();
+    setupQuiz();
+    setupComplete();
+    renderProgress();
     setupPaywall();
   });
 })();

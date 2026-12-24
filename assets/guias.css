@@ -377,6 +377,82 @@ body.lv-guias { background: #fcfcf8; }
 }
 .lv-guias .guia-reto input { margin-top: 4px; width: 18px; height: 18px; }
 .lv-guias .guia-reto-status { font-size: 13px; color: #565650; margin: 8px 0 0; }
+.lv-guias .guia-racha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.lv-guias .guia-racha span {
+  min-width: 64px;
+  padding: 6px 10px;
+  border: 2px solid #30302e;
+  background: #efefe7;
+  font: 700 12px/1.3 Arial, sans-serif;
+  text-align: center;
+}
+.lv-guias .guia-racha span.is-done {
+  background: #1f7a3a;
+  border-color: #1f7a3a;
+  color: #fff;
+}
+.lv-guias .guia-reto-refuerzo {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-left: 6px solid #1f7a3a;
+  background: #f3faf4;
+  font: 15px/1.55 Arial, sans-serif;
+}
+.lv-guias .guia-quiz-block { margin: 22px 0; }
+.lv-guias .guia-quiz {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 2px solid #30302e;
+  background: #fff;
+}
+.lv-guias .guia-quiz-scene { margin-bottom: 12px; }
+.lv-guias .guia-quiz-options { display: grid; gap: 10px; }
+.lv-guias .guia-quiz-options button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: 2px solid #30302e;
+  background: #fcfcf8;
+  color: #30302e;
+  font: 15px/1.45 Arial, sans-serif;
+  cursor: pointer;
+}
+.lv-guias .guia-quiz-options button.is-stop { background: #f4efe8; }
+.lv-guias .guia-quiz-options button.is-go { background: #e7f4ea; border-color: #1f7a3a; }
+.lv-guias .guia-quiz-feedback {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 2px solid #30302e;
+  font: 15px/1.55 Arial, sans-serif;
+}
+.lv-guias .guia-quiz-feedback.is-stop { background: #f4efe8; }
+.lv-guias .guia-quiz-feedback.is-go { background: #e7f4ea; border-color: #1f7a3a; }
+.lv-guias .guia-complete {
+  margin: 0 0 22px;
+  padding: 18px;
+  border: 2px solid #30302e;
+  background: #fff;
+}
+.lv-guias .guia-complete .guia-button { cursor: pointer; }
+.lv-guias .guia-complete .guia-button[disabled] {
+  background: #1f7a3a;
+  border-color: #1f7a3a;
+  cursor: default;
+}
+.lv-guias .guia-complete-status { margin: 10px 0 0; font-size: 14px; }
+.lv-guias .guia-sidebar a.is-complete .guia-mod-state {
+  color: #1f7a3a;
+  font-weight: 700;
+}
+.lv-guias .guia-sidebar a.is-complete .guia-mod-state::before {
+  content: "✓ ";
+}
 
 .lv-guias details.guia-deep {
   margin: 0 0 28px;

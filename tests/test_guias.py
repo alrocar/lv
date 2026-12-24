@@ -74,6 +74,21 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("checkoutUrl", script)
         self.assertIn("Desbloqueado", script)
 
+    def test_module1_has_light_gamification_and_complete_guide_mentions_sticker_board(self):
+        module1 = (ROOT / "guias/habla-18-48-meses/modulo-1/index.html").read_text(encoding="utf-8")
+        self.assertIn("Marcar módulo como completado", module1)
+        self.assertIn("¿Qué responderías en esta situación?", module1)
+        self.assertEqual(module1.count("data-guia-quiz="), 3)
+        self.assertIn("data-guia-racha", module1)
+        self.assertIn("data-guia-reto-refuerzo", module1)
+        landing = (ROOT / "guias/habla-18-48-meses/index.html").read_text(encoding="utf-8")
+        module2 = (ROOT / "guias/habla-18-48-meses/modulo-2/index.html").read_text(encoding="utf-8")
+        for source in (landing, module2):
+            self.assertIn("tablero imprimible A4 de pegatinas o estrellas", source)
+        script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
+        self.assertIn("lv_guia_habla_progreso", script)
+        self.assertIn("Completado", script)
+
 
 if __name__ == "__main__":
     unittest.main()

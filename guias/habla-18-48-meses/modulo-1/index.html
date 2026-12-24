@@ -34,8 +34,8 @@
 <div class="guia-reader-shell">
 <aside class="guia-sidebar" id="guia-indice" data-guia-sidebar>
 <h2>Habla 18–48 meses</h2>
-<div class="guia-progress" aria-hidden="true"><span style="width:17%"></span></div>
-<p class="guia-progress-label">Módulo 1 de 6 · abierto</p>
+<div class="guia-progress" data-guia-progress aria-hidden="true"><span style="width:0%"></span></div>
+<p class="guia-progress-label" data-guia-progress-label>0 de 6 módulos completados</p>
 <ol>
 <li><a href="/guias/habla-18-48-meses/modulo-1/" aria-current="page" data-module-link="1">1. Estimular sin presionar<span class="guia-mod-state">Abierto</span></a></li>
 <li><a href="/guias/habla-18-48-meses/modulo-2/" data-module-link="2">2. Las 4 rutinas<span class="guia-mod-state">Bloqueado</span></a></li>
@@ -191,13 +191,51 @@
 </div>
 </div>
 
+<div class="guia-quiz-block">
+<h3>¿Qué responderías en esta situación?</h3>
+<p>Tres escenas cortas. Elegid una respuesta y os digo al momento por qué una frena el habla y la otra le deja sitio.</p>
+
+<article class="guia-quiz" data-guia-quiz="agua">
+<p class="guia-quiz-scene">Estáis en la cocina. El niño señala el vaso, os mira y hace «eh». Tiene sed. El vaso está a su alcance si le ayudáis un poco.</p>
+<div class="guia-quiz-options">
+<button type="button" data-choice="stop" data-feedback="Esta respuesta frena: si le dais el vaso mientras le pedís «di agua», no necesita intentar la palabra. El mensaje ya ha llegado.">Le dais el vaso y decís: «Di agua. Agua.»</button>
+<button type="button" data-choice="go" data-feedback="Esta dispara el lenguaje: hay espera, hay mirada y, cuando intenta algo, le devolvéis la palabra sin convertirlo en un examen.">Acercáis el vaso, esperáis 5 segundos y, si dice «aúa», respondéis: «Agua. Quieres agua.»</button>
+</div>
+<p class="guia-quiz-feedback" data-guia-quiz-feedback hidden></p>
+</article>
+
+<article class="guia-quiz" data-guia-quiz="camion">
+<p class="guia-quiz-scene">En la acera, el niño se para a mirar un camión de la basura. Señala y dice «camión». Vosotros vais con prisa, pero él sigue mirando.</p>
+<div class="guia-quiz-options">
+<button type="button" data-choice="stop" data-feedback="Esta respuesta frena: las preguntas de examen cambian su foco. Primero tiene que soltar el camión para atenderos, y el comentario se pierde.">«¿De qué color es? ¿Cuántas ruedas tiene? Vamos, que llegamos tarde.»</button>
+<button type="button" data-choice="go" data-feedback="Esta dispara el lenguaje: miráis lo mismo, recogéis su palabra y añadís una más. Así oye la forma adulta pegada a lo que ya le interesa.">Os paráis un momento, miráis el camión y decís: «Camión grande. El camión tira.»</button>
+</div>
+<p class="guia-quiz-feedback" data-guia-quiz-feedback hidden></p>
+</article>
+
+<article class="guia-quiz" data-guia-quiz="bloques">
+<p class="guia-quiz-scene">En el suelo, el niño pone un bloque encima de otro, se le cae la torre y os mira. Todavía no pide con una frase.</p>
+<div class="guia-quiz-options">
+<button type="button" data-choice="stop" data-feedback="Esta respuesta frena: «di torre» pone un peaje. Si además recogéis vosotros las piezas, él no tiene ocasión de pedir ni de nombrar.">«Di torre. ¿Qué es esto? Di torre, anda.» Y recogéis las piezas.</button>
+<button type="button" data-choice="go" data-feedback="Esta dispara el lenguaje: esperáis, modeláis si hace falta y expandís su intento. Pedir «más» o «otro» ya es comunicación útil.">Esperáis. Si no sale nada, decís «bloque» y le ofrecéis otro. Si dice «más», respondéis: «Otro bloque. Torre alta.»</button>
+</div>
+<p class="guia-quiz-feedback" data-guia-quiz-feedback hidden></p>
+</article>
+</div>
+
 <div class="guia-reto" data-guia-reto>
 <h3>Micro-reto de 3 días</h3>
-<p>Elegid un solo momento del día. Cinco minutos bastan. Marcad la casilla cuando lo hayáis probado.</p>
+<p>Elegid un solo momento del día. Cinco minutos bastan. Marcad la casilla cuando lo hayáis probado. La racha se guarda en este navegador.</p>
+<div class="guia-racha" data-guia-racha aria-label="Días completados">
+<span data-day="dia1">Día 1</span>
+<span data-day="dia2">Día 2</span>
+<span data-day="dia3">Día 3</span>
+</div>
 <label><input type="checkbox" name="dia1"> <span><strong>Día 1.</strong> En una petición (agua, galleta, puerta), esperad 5 segundos antes de ayudar.</span></label>
 <label><input type="checkbox" name="dia2"> <span><strong>Día 2.</strong> Seguid su foco: nombrad lo que mira, sin preguntas de examen.</span></label>
 <label><input type="checkbox" name="dia3"> <span><strong>Día 3.</strong> Si dice una palabra, devolvedla con una más: «coche» → «coche rojo».</span></label>
 <p class="guia-reto-status" data-guia-reto-status>Marca cada día cuando lo hayas probado. Si el navegador lo permite, se guarda en este dispositivo.</p>
+<p class="guia-reto-refuerzo" data-guia-reto-refuerzo hidden>Habéis cerrado los 3 días. Eso ya es una racha corta: el lenguaje se gana por repetición, no por una tarde perfecta. Si os encaja, mañana podéis repetir el ciclo en otra rutina.</p>
 </div>
 </section>
 
@@ -235,6 +273,11 @@
 </ul>
 <p>Si os reconocéis en alguna, llamadme o escribidme al <a href="tel:+34670713243">670 713 243</a>. También podéis usar <a href="/#contacto">el formulario de contacto</a> o <a href="/contacto/">la página de contacto</a>. Os escucho y os explico cómo trabajo, sin compromiso. Una primera conversación no os obliga a empezar sesiones.</p>
 </section>
+
+<div class="guia-complete">
+<button type="button" class="guia-button" data-guia-complete="1">Marcar módulo como completado</button>
+<p class="guia-complete-status" data-guia-complete-status hidden></p>
+</div>
 
 <nav class="guia-pager" aria-label="Navegación de la guía">
 <a href="/guias/habla-18-48-meses/">Volver al índice</a>
