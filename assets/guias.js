@@ -50,10 +50,26 @@
     var toggle = document.querySelector("[data-guia-nav-toggle]");
     var sidebar = document.querySelector("[data-guia-sidebar]");
     if (!toggle || !sidebar) return;
-    toggle.addEventListener("click", function () {
-      var open = sidebar.classList.toggle("is-open");
+
+    function setOpen(open) {
+      sidebar.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "Cerrar índice de la guía" : "Abrir índice de la guía";
+      toggle.textContent = open ? "Cerrar" : "Módulos";
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(!sidebar.classList.contains("is-open"));
+    });
+    sidebar.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setOpen(false); });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setOpen(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (!sidebar.classList.contains("is-open")) return;
+      if (sidebar.contains(event.target) || toggle.contains(event.target)) return;
+      setOpen(false);
     });
   }
 
@@ -91,13 +107,17 @@
       bar.style.width = pct + "%";
     });
     document.querySelectorAll("[data-guia-progress-label]").forEach(function (label) {
-      label.textContent = done + " de " + MODULE_COUNT + " módulos completados";
+      var compact = label.hasAttribute("data-guia-progress-compact");
+      label.textContent = compact
+        ? done + "/" + MODULE_COUNT
+        : done + " de " + MODULE_COUNT + " módulos completados";
     });
     document.querySelectorAll("[data-module-link]").forEach(function (link) {
       var id = link.getAttribute("data-module-link");
       var state = link.querySelector(".guia-mod-state");
       if (!progress[id]) return;
       link.classList.add("is-complete");
+      link.classList.remove("is-locked");
       if (state) state.textContent = "Completado";
     });
     var completeBtn = document.querySelector("[data-guia-complete]");
@@ -107,7 +127,7 @@
       completeBtn.textContent = "Módulo completado";
       if (completeStatus) {
         completeStatus.hidden = false;
-        completeStatus.textContent = "Queda marcado en este navegador. El menú lateral muestra el check y la barra avanza.";
+        completeStatus.textContent = "Queda marcado en este navegador. El índice muestra el check y la barra avanza.";
       }
     }
   }
@@ -235,6 +255,7 @@
     var state = link.querySelector(".guia-mod-state");
     if (state) state.textContent = "Desbloqueado";
     link.setAttribute("data-unlocked", "true");
+    link.classList.remove("is-locked");
   }
 
   function readContentPayload(response) {
