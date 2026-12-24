@@ -70,17 +70,12 @@ body.lv-interior{--lv-ink:#30302e;--lv-yellow:#f2b705;--lv-yellow-hover:#e0a800;
 
 
 /* Mascota búho: ilustración suelta, sin caja, borde ni sombra. */
-.lv-owl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.lv-owl-head>:first-child{flex:1 1 auto;min-width:0}
 .lv-owl{display:block;flex:0 0 auto;width:96px;height:auto;margin:0;background:none;border:0;box-shadow:none;pointer-events:none;user-select:none}
-.lv-owl-sm{width:72px}
-.lv-owl-lg{width:112px}
-.lv-owl-hero{display:block;margin:14px auto 0}
 img.lv-owl{max-width:100%}
-@media(max-width:640px){.lv-owl{width:72px}.lv-owl-sm{width:60px}.lv-owl-lg{width:84px}.lv-owl-head{gap:12px}}
-.lv-interior .lv-owl-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
-.lv-interior .lv-owl-intro-copy{min-width:0}
-.lv-interior .lv-owl-intro>.lv-owl{width:112px}
-.lv-interior #main-content .et_pb_fullwidth_header .lv-owl-blog{justify-content:flex-start;align-items:center;gap:24px}
-.lv-interior #main-content .et_pb_fullwidth_header .lv-owl-blog>.lv-owl{width:96px}
-@media(max-width:640px){.lv-interior .lv-owl-intro{gap:14px}.lv-interior .lv-owl-intro>.lv-owl{width:76px}.lv-interior #main-content .et_pb_fullwidth_header .lv-owl-blog>.lv-owl{width:68px}}
+.lv-owl-cta{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:16px;width:fit-content;max-width:100%}
+.lv-owl-cta>.lv-owl{width:88px}
+.lv-interior .lv-service-page .lv-owl-cta{margin:24px 0 10px}
+.lv-interior .lv-service-page .lv-owl-cta .lv-actions{margin:0}
+.lv-interior .lv-contact .lv-owl-cta{justify-content:center;margin:0 auto 25px}
+.lv-interior .lv-contact .lv-owl-cta .lv-actions{margin-bottom:0}
+@media(max-width:640px){.lv-owl{width:72px}.lv-owl-cta{gap:12px}.lv-owl-cta>.lv-owl{width:68px}}
