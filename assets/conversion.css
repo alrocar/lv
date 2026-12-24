@@ -22,7 +22,7 @@
 .lv-intake p{max-width:46rem}
 .lv-contact-form{display:grid;gap:14px;max-width:640px;margin:24px auto 0;text-align:left}
 .lv-contact-form label,.lv-contact-form legend{font:700 13px/1.4 Arial,sans-serif}
-.lv-contact-form input[type=text],.lv-contact-form input[type=tel],.lv-contact-form input[type=email],.lv-contact-form textarea,.lv-contact-form select{width:100%;box-sizing:border-box;margin-top:6px;padding:12px 13px;border:2px solid #30302e;background:#fff;color:#30302e;font:16px/1.4 Arial,sans-serif}
+.lv-contact-form input[type=text],.lv-contact-form input[type=tel],.lv-contact-form input[type=email],.lv-contact-form textarea,.lv-contact-form select{width:100%;box-sizing:border-box;margin-top:6px;padding:12px 13px;border:2px solid #30302e;border-radius:0;background:#fff;color:#30302e;font:16px/1.4 Arial,sans-serif}
 .lv-contact-form textarea{min-height:120px;resize:vertical}
 .lv-contact-form fieldset{border:2px solid #30302e;padding:12px 14px;margin:0;background:#fff}
 .lv-contact-form .lv-choice{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px}
@@ -31,7 +31,7 @@
 .lv-contact-form .lv-consent-row span{display:inline}
 .lv-contact .lv-actions,.option-identity .contact .actions{margin-top:22px}
 .lv-contact-form .lv-consent-row input{margin-top:4px}
-.lv-contact-form button[type=submit]{justify-self:start;min-height:48px;padding:12px 20px;border:2px solid #30302e;background:#30302e;color:#fff;font:700 14px/1.4 'Work Sans','LV Work Sans',Arial,sans-serif;box-shadow:6px 6px 0 #d99b00;cursor:pointer}
+.lv-contact-form button[type=submit]{justify-self:start;min-height:48px;padding:12px 20px;border:2px solid #30302e;border-radius:0;background:#30302e;color:#fff;font:700 14px/1.4 'Work Sans','LV Work Sans',Arial,sans-serif;box-shadow:6px 6px 0 #d99b00;cursor:pointer}
 .lv-contact-form button[disabled]{opacity:.7;cursor:wait}
 .lv-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .lv-form-status{padding:14px 16px;border:2px solid #30302e;background:#fff}
@@ -59,13 +59,13 @@
 .lv-triage-progress{display:grid;gap:8px}
 .lv-triage-progress-label{margin:0;font:13px/1.4 Arial,sans-serif;color:#30302e}
 .lv-triage-chips{display:grid;gap:8px}
-.lv-triage-chip{display:flex;align-items:center;gap:8px 10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #d99b00;border-radius:4px;background:#fff;color:#30302e;font:14px/1.35 Arial,sans-serif;text-align:left;cursor:pointer}
+.lv-triage-chip{display:flex;align-items:center;gap:8px 10px;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #111111;border-radius:0;background:#fff;color:#30302e;font:14px/1.35 Arial,sans-serif;text-align:left;cursor:pointer}
 .lv-triage-chip-kicker{flex:0 0 auto;font-size:12px;color:#30302e}
 .lv-triage-chip-value{flex:1 1 auto;min-width:0;font-weight:700}
 .lv-triage-chip-action{flex:0 0 auto;text-decoration:underline;text-underline-offset:3px}
 .lv-triage-restart{justify-self:start;min-height:44px;padding:8px 0;border:0;background:none;color:#30302e;font:14px/1.4 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lv-triage-taps{display:grid;gap:8px}
-.lv-triage-taps button{display:block;width:100%;min-height:52px;padding:12px 14px;text-align:left;border:1px solid #d99b00;border-radius:4px;background:#fff;color:#30302e;font:16px/1.4 Arial,sans-serif;cursor:pointer}
+.lv-triage-taps button{display:block;width:100%;min-height:52px;padding:12px 14px;text-align:left;border:1.5px solid #111111;border-radius:0;background:#fff;color:#30302e;font:16px/1.4 Arial,sans-serif;cursor:pointer}
 .lv-triage-taps button:hover{border-color:#8f6200}
 .lv-triage-taps button[aria-pressed="true"]{background:rgba(242,183,5,.16);border-color:#f2b705;color:#8f6200;font-weight:700}
 .lv-triage-skip{margin-top:4px}

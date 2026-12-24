@@ -5,6 +5,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'LV Work Sans';
+  src: url('/assets/fonts/work-sans-bold-latin.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 /* Identity translated from the photographed business cards.
    These are digital interpretation values, not verified print specifications. */
 .option-identity {
@@ -19,8 +26,11 @@
   --yellow-text: #8f6200;
   --yellow-wash: #fdf8e6;
   --long-shadow: 100px;
-  --serif: 'Work Sans', Arial, sans-serif;
+  --serif: 'Work Sans', 'LV Work Sans', Arial, sans-serif;
+  --lv-heading: 'Work Sans', 'LV Work Sans', Arial, sans-serif;
+  --lv-body: Arial, Helvetica, sans-serif;
   background: var(--paper);
+  font-family: var(--lv-body);
 }
 .option-identity h1,
 .option-identity h2,
@@ -29,7 +39,7 @@
 .option-identity .button,
 .option-identity .hours strong,
 .option-identity .phone {
-  font-family: 'Work Sans', Arial, sans-serif;
+  font-family: var(--lv-heading);
   font-weight: 700;
 }
 .option-identity .proposal-switch { background: #222220; }
