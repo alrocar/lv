@@ -34,6 +34,7 @@ EDITED_COPY_PAGES = [
     "logopeda-laura-vidal-pastor/index.html",
     "citaprevia/index.html",
     "index.html",
+    "politica-de-privacidad/index.html",
 ]
 
 
