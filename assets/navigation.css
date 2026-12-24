@@ -1,0 +1,13 @@
+/* Keep the same destinations visible at every screen size. */
+.header.wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px}
+.header .site-nav{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:22px;margin:0}
+.header .site-nav a{display:inline-flex!important;align-items:center;min-height:44px;font-size:13px;font-weight:600;white-space:nowrap}
+.header .header-call{font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none;justify-self:end;padding:10px 13px}
+@media(max-width:850px){
+ .header.wrap{grid-template-columns:1fr auto;gap:15px 12px;padding-block:20px}
+ .header .brand{grid-column:1;grid-row:1}
+ .header .header-call{grid-column:2;grid-row:1;padding:8px 10px;font-size:11px}
+ .header .site-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px;border-top:1px solid currentColor;padding-top:7px}
+ .header .site-nav a{font-size:12px;min-height:44px}
+}
+@media(max-width:380px){.header .header-call{font-size:10px;padding:7px}.header .site-nav a{font-size:11px}}
