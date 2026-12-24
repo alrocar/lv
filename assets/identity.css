@@ -237,3 +237,5 @@ img.lv-owl{max-width:100%}
 @media(max-width:640px){.lv-owl-home{width:68px}}
 .lv-owl-home-row{align-items:center;margin-top:14px}
 .lv-owl-home-row .lv-owl-home{margin-top:0}
+.lv-owl-head.lv-owl-head-near{justify-content:flex-start;align-items:center;width:fit-content;max-width:100%}
+.lv-owl-head.lv-owl-head-near>:first-child{flex:0 1 auto}

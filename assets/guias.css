@@ -1040,3 +1040,5 @@ img.lv-owl{max-width:100%}
 .lv-owl-complete{display:flex;justify-content:center;margin:36px 0 -12px}
 .guia-hero .lv-owl-hero{width:104px}
 @media(max-width:640px){.guia-hero .lv-owl-hero{width:80px}}
+.lv-owl-head.lv-owl-head-near{justify-content:flex-start;align-items:center;width:fit-content;max-width:100%}
+.lv-owl-head.lv-owl-head-near>:first-child{flex:0 1 auto}
