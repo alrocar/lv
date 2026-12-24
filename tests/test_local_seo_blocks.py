@@ -35,6 +35,15 @@ EDITED_COPY_PAGES = [
     "citaprevia/index.html",
     "index.html",
     "politica-de-privacidad/index.html",
+    "glosario/index.html",
+    "glosario/mi-hijo-no-habla-con-2-anos/index.html",
+    "glosario/no-habla-pero-entiende-todo/index.html",
+    "glosario/persona-mayor-se-atraganta/index.html",
+    "glosario/me-quedo-afonico-a-menudo/index.html",
+    "glosario/habla-en-casa-pero-no-en-el-colegio/index.html",
+    "glosario/mi-hijo-tiene-la-voz-ronca/index.html",
+    "glosario/mi-hijo-escribe-al-reves/index.html",
+    "glosario/habla-muy-rapido-y-no-se-le-entiende/index.html",
 ]
 
 
