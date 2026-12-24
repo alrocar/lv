@@ -221,3 +221,19 @@
   .option-identity h1 { font-size: 28px; padding-inline: 15px; }
   .option-identity .portrait { max-width: 245px; }
 }
+
+
+/* Mascota búho: ilustración suelta, sin caja, borde ni sombra. */
+.lv-owl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.lv-owl-head>:first-child{flex:1 1 auto;min-width:0}
+.lv-owl{display:block;flex:0 0 auto;width:96px;height:auto;margin:0;background:none;border:0;box-shadow:none;pointer-events:none;user-select:none}
+.lv-owl-sm{width:72px}
+.lv-owl-lg{width:112px}
+.lv-owl-hero{display:block;margin:14px auto 0}
+img.lv-owl{max-width:100%}
+@media(max-width:640px){.lv-owl{width:72px}.lv-owl-sm{width:60px}.lv-owl-lg{width:84px}.lv-owl-head{gap:12px}}
+.lv-owl-home{width:84px;margin-top:20px}
+.option-identity .modalities .lv-owl-head{align-items:center}
+@media(max-width:640px){.lv-owl-home{width:68px}}
+.lv-owl-home-row{align-items:center;margin-top:14px}
+.lv-owl-home-row .lv-owl-home{margin-top:0}
