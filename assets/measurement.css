@@ -1,0 +1,92 @@
+/* Consent banner and cookie-policy controls. Matches the mustard identity. */
+body.lv-interior { margin: 0; }
+body.lv-consent-open { padding-bottom: 240px; }
+.lv-consent {
+  position: fixed;
+  z-index: 100000;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 20px 22px;
+  background: #fcfcf8;
+  color: #30302e;
+  border-top: 2px solid #30302e;
+  box-shadow: 0 -8px 0 #a58000;
+  font: 15px/1.55 Arial, system-ui, sans-serif;
+}
+.lv-consent[hidden] { display: none !important; }
+.lv-consent-inner {
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+}
+.lv-consent h2 {
+  margin: 0 0 8px;
+  font: 700 22px/1.2 'Work Sans', 'LV Work Sans', Arial, sans-serif;
+  letter-spacing: -.4px;
+}
+.lv-consent p { margin: 0; max-width: 72ch; }
+.lv-consent a { color: inherit; text-underline-offset: 3px; }
+.lv-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lv-consent-actions button {
+  flex: 1 1 10rem;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 18px;
+  border: 2px solid #30302e;
+  border-radius: 0;
+  background: #fff;
+  color: #30302e;
+  font: 700 14px/1.4 'Work Sans', 'LV Work Sans', Arial, sans-serif;
+  box-shadow: 4px 4px 0 #a58000;
+  cursor: pointer;
+}
+.lv-consent-actions button:focus-visible,
+.lv-consent-manage:focus-visible {
+  outline: 3px solid #30302e;
+  outline-offset: 3px;
+}
+.lv-consent-manage {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lv-footer .lv-consent-manage,
+.footer .lv-consent-manage { color: inherit; }
+.lv-cookie-page { padding-block: 48px 35px; }
+.lv-cookie-page .lv-page-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+.lv-cookie-page h1 { margin-bottom: 18px; }
+.lv-cookie-page h2 { margin-top: 32px; }
+.lv-cookie-page ul { padding-left: 1.2em; }
+.lv-cookie-page li { margin-bottom: 8px; }
+.lv-cookie-note {
+  padding: 18px 20px;
+  border: 2px solid #30302e;
+  background: #fff;
+  box-shadow: 8px 8px 0 #a58000;
+}
+@media (max-width: 700px) {
+  body.lv-consent-open { padding-bottom: 340px; }
+  .lv-consent { padding: 14px 16px 16px; }
+  .lv-consent h2 { font-size: 20px; }
+  .lv-consent p { font-size: 14px; }
+  .lv-consent-actions button { flex-basis: 100%; }
+}

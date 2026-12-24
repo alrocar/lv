@@ -63,6 +63,7 @@ En la revisión semanal se informa solo de cambios aplicados, evidencia material
 ## Estado inicial
 
 - Web publicada en GitHub Pages el 24/12/2026, commit c9eb9cf1279c3bc76dc1e5e27c11fc24ce5f6402.
-- No se detecta etiqueta GA4 activa en los archivos publicados.
+- La integración prevista usa una sola etiqueta GA4 `G-DCQ37P78SD` (propiedad `properties/571489663`) tras consentimiento explícito, solo en `logopedavalencia.com`.
+- Eventos de contacto previstos: `click_whatsapp` y `click_phone`. Un clic no equivale a llamada, conversación ni cita.
 - Acceso a Google: sesión de Search Console llega a inicio de sesión; pendiente correo de la cuenta autorizada.
-- No se ha creado ni activado ninguna propiedad, etiqueta o automatización sin acceso comprobado.
+- No se ha creado una automatización recurrente de análisis sin lectura real comprobada de las fuentes.
