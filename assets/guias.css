@@ -1024,3 +1024,21 @@ body.lv-guias:not(.guia-reader-page) .guia-sidebar { display: none; }
   html { scroll-behavior: auto; }
   .lv-guias * { scroll-behavior: auto !important; }
 }
+
+
+/* Mascota búho: ilustración suelta, sin caja, borde ni sombra. */
+.lv-owl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.lv-owl-head>:first-child{flex:1 1 auto;min-width:0}
+.lv-owl{display:block;flex:0 0 auto;width:96px;height:auto;margin:0;background:none;border:0;box-shadow:none;pointer-events:none;user-select:none}
+.lv-owl-sm{width:72px}
+.lv-owl-lg{width:112px}
+.lv-owl-hero{display:block;margin:14px auto 0}
+img.lv-owl{max-width:100%}
+@media(max-width:640px){.lv-owl{width:72px}.lv-owl-sm{width:60px}.lv-owl-lg{width:84px}.lv-owl-head{gap:12px}}
+.lv-owl-head{align-items:center}
+.guia-reader .lv-owl-head h2{flex:1 1 auto}
+.lv-owl-complete{display:flex;justify-content:center;margin:36px 0 -12px}
+.guia-hero .lv-owl-hero{width:104px}
+@media(max-width:640px){.guia-hero .lv-owl-hero{width:80px}}
+.lv-owl-head.lv-owl-head-near{justify-content:flex-start;align-items:center;width:fit-content;max-width:100%}
+.lv-owl-head.lv-owl-head-near>:first-child{flex:0 1 auto}
