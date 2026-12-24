@@ -13,6 +13,8 @@
     '/disartria/': 'services',
     '/deglucion/': 'services',
     '/que-es-la-dislexia/': 'services',
+    '/logopeda-infantil-valencia/': 'services',
+    '/logopeda-online/': 'services',
     '/aviso-legal/': 'legal',
     '/politica-de-cookies/': 'legal'
   });
