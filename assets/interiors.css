@@ -49,3 +49,5 @@ body.lv-interior{--lv-ink:#30302e;--lv-yellow:#c69a00;--lv-yellow-shadow:#a58000
 @media(max-width:800px){.lv-interior .lv-contact-page{grid-template-columns:1fr;gap:35px;padding-block:35px}.lv-interior .lv-details-card{padding:24px;box-shadow:8px 8px 0 var(--lv-yellow-shadow)}.lv-interior .lv-page-map iframe{height:310px}.lv-interior .lv-contact-page .lv-actions{gap:20px}}
 /* Keep the portrait from squeezing the biography into a narrow text strip. */
 .lv-interior #post-144 img.alignleft{float:none!important;display:block;margin:0 auto 24px!important;max-width:230px}
+/* Archived Divi toggles stay readable after unused theme scripts are removed. */
+.lv-interior #main-content .et_pb_toggle_close .et_pb_toggle_content{display:block!important;visibility:visible!important}
