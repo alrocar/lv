@@ -25,6 +25,11 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Test measurement privacy policy
+        run: node --test tests/test_measurement_policy.cjs tests/test_measurement.cjs
       - name: Test preview build
         run: python -m unittest discover -s tests -v
       - name: Build non-indexable preview

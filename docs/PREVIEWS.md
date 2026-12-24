@@ -59,7 +59,8 @@ documentation and tooling. Internal root-relative links remain on the preview
 host. Existing absolute links to production need separate review.
 
 Never deploy `_preview` to the production GitHub Pages site: it is deliberately
-non-indexable. Analytics must exclude preview hosts once tracking is introduced.
+non-indexable. Analytics stays disabled on preview hosts even if a visitor
+accepts the consent banner.
 
 ## What counts as a successful test
 
