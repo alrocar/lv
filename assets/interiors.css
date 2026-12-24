@@ -51,3 +51,18 @@ body.lv-interior{--lv-ink:#30302e;--lv-yellow:#c69a00;--lv-yellow-shadow:#a58000
 .lv-interior #post-144 img.alignleft{float:none!important;display:block;margin:0 auto 24px!important;max-width:230px}
 /* Archived Divi toggles stay readable after unused theme scripts are removed. */
 .lv-interior #main-content .et_pb_toggle_close .et_pb_toggle_content{display:block!important;visibility:visible!important}
+.lv-interior .lv-service-page{padding-block:48px 20px}
+.lv-interior .lv-service-page .lv-page-eyebrow{font-size:10px!important;font-weight:700;letter-spacing:1.5px;margin-bottom:18px}
+.lv-interior #main-content .lv-service-page h1{font-size:clamp(34px,4vw,50px)!important;letter-spacing:-1.6px;margin-bottom:22px!important}
+.lv-interior .lv-service-lead{font-size:18px;line-height:1.7;max-width:46rem}
+.lv-interior .lv-service-page .lv-actions{justify-content:flex-start;gap:24px;margin:24px 0 10px}
+.lv-interior .lv-service-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0}
+.lv-interior .lv-service-card{padding:24px;background:#fff;border:2px solid var(--lv-ink);box-shadow:8px 8px 0 var(--lv-yellow-shadow)}
+.lv-interior #main-content .lv-service-card h2,.lv-interior #main-content .lv-service-card h3{margin-top:0!important}
+.lv-interior .lv-service-note{margin:28px 0;padding:18px 20px;border-left:6px solid var(--lv-yellow);background:#fff}
+.lv-interior .lv-service-page ul,.lv-interior .lv-service-page ol{padding-left:1.2rem}
+.lv-interior .lv-service-page li{margin:0 0 8px}
+.lv-interior .lv-review-list{display:grid;gap:18px;margin:20px 0 10px}
+.lv-interior .lv-review-list blockquote{margin:0;padding:20px;background:#fff;border:2px solid var(--lv-ink)}
+.lv-interior .lv-review-list figcaption{margin-top:10px;font-size:13px}
+@media(max-width:800px){.lv-interior .lv-service-page{padding-block:32px 10px}.lv-interior .lv-service-grid{grid-template-columns:1fr}.lv-interior .lv-service-lead{font-size:16px}}
