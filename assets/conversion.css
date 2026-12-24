@@ -52,18 +52,23 @@
 .lv-interior .lv-contact-page .lv-clinic-photos{grid-column:1/-1}
 .lv-interior .lv-contact .lv-contact-form{margin-top:28px}
 .lv-contact-triage{display:grid;gap:12px;margin:0 0 8px;text-align:left}
-.lv-contact-triage[hidden],.lv-triage-step[hidden],.lv-triage-symptoms[hidden],.lv-triage-summary[hidden]{display:none!important}
+.lv-contact-triage[hidden],.lv-triage-step[hidden],.lv-triage-symptoms[hidden],.lv-triage-progress[hidden],.lv-triage-summary[hidden]{display:none!important}
 .lv-contact-triage h3{margin:0;font:700 1.15rem/1.3 'Work Sans','LV Work Sans',Arial,sans-serif;color:#30302e}
 .lv-interior .lv-contact .lv-triage-lead,.lv-interior .lv-contact .lv-triage-summary p,.lv-contact .lv-triage-lead,.lv-contact .lv-triage-summary p{max-width:none;margin:0;text-align:left}
 .lv-triage-lead{margin:0;font:14px/1.5 Arial,sans-serif;color:#30302e}
-.lv-triage-back,.lv-triage-change{justify-self:start;padding:0;border:0;background:none;color:#30302e;font:14px/1.4 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lv-triage-progress{display:grid;gap:8px}
+.lv-triage-progress-label{margin:0;font:13px/1.4 Arial,sans-serif;color:#30302e}
+.lv-triage-chips{display:grid;gap:8px}
+.lv-triage-chip{display:flex;align-items:center;gap:8px 10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #d99b00;border-radius:4px;background:#fff;color:#30302e;font:14px/1.35 Arial,sans-serif;text-align:left;cursor:pointer}
+.lv-triage-chip-kicker{flex:0 0 auto;font-size:12px;color:#30302e}
+.lv-triage-chip-value{flex:1 1 auto;min-width:0;font-weight:700}
+.lv-triage-chip-action{flex:0 0 auto;text-decoration:underline;text-underline-offset:3px}
+.lv-triage-restart{justify-self:start;min-height:44px;padding:8px 0;border:0;background:none;color:#30302e;font:14px/1.4 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lv-triage-taps{display:grid;gap:8px}
 .lv-triage-taps button{display:block;width:100%;min-height:52px;padding:12px 14px;text-align:left;border:1px solid #d99b00;border-radius:4px;background:#fff;color:#30302e;font:16px/1.4 Arial,sans-serif;cursor:pointer}
 .lv-triage-taps button:hover{border-color:#8f6200}
 .lv-triage-taps button[aria-pressed="true"]{background:rgba(242,183,5,.16);border-color:#f2b705;color:#8f6200;font-weight:700}
 .lv-triage-skip{margin-top:4px}
-.lv-triage-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-left:3px solid #d99b00;background:#fff}
-.lv-triage-summary p{margin:0;flex:1 1 12rem;font:14px/1.45 Arial,sans-serif;color:#30302e}
 .lv-contact-form textarea.is-needed{border-color:#d99b00;box-shadow:0 0 0 3px rgba(242,183,5,.18)}
 .lv-interior .lv-about-portrait{display:block;width:min(230px,100%);height:auto;margin:0 0 24px}
 @media(max-width:800px){

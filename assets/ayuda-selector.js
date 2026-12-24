@@ -1,0 +1,891 @@
+/* Shared guided selector for /, /guias/ and /contacto/. */
+(function (root) {
+  "use strict";
+
+  var guideEntitled = false;
+  var lastSelectorResultId = "";
+  var repaintSelectorResult = null;
+  var selectorContext = { audience: "", symptom: "", ask: "" };
+  var AUDIENCE_LABEL = {
+    bebe: "Bebé o peque",
+    nino: "Niño, niña o adolescente",
+    adulto: "Adulto",
+    familiar: "Familiar"
+  };
+
+  function ready(fn) {
+    if (root.document.readyState === "loading") {
+      root.document.addEventListener("DOMContentLoaded", fn);
+    } else {
+      fn();
+    }
+  }
+
+  function readStore(key) {
+    try {
+      var raw = root.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function completedCount(progress) {
+    var count = 0;
+    for (var i = 1; i <= 6; i += 1) {
+      if (progress[String(i)]) count += 1;
+    }
+    return count;
+  }
+
+  function hasLocalGuideProgress() {
+    if (completedCount(readStore("lv_guia_habla_progreso")) > 0) return true;
+    function anyTrue(store) {
+      return Object.keys(store || {}).some(function (key) { return Boolean(store[key]); });
+    }
+    return anyTrue(readStore("lv_guia_habla_reto_3dias")) ||
+      anyTrue(readStore("lv_guia_habla_quiz_modulo1")) ||
+      anyTrue(readStore("lv_guia_habla_6w_v1"));
+  }
+
+  function unlockedCtaHref() {
+    var progress = readStore("lv_guia_habla_progreso");
+    for (var i = 1; i <= 6; i += 1) {
+      if (!progress[String(i)]) return "/guias/habla-18-48-meses/modulo-" + i + "/";
+    }
+    return "/guias/habla-18-48-meses/imprimibles/";
+  }
+
+  function unlockedCtaLabel() {
+    return hasLocalGuideProgress() ? "Continuar la guía" : "Empezar la guía (Módulo 1)";
+  }
+
+  function contactHref() {
+    var params = [];
+    if (selectorContext.audience) params.push("para=" + encodeURIComponent(selectorContext.audience));
+    if (selectorContext.symptom) params.push("motivo=" + encodeURIComponent(selectorContext.symptom));
+    if (selectorContext.ask) params.push("elige=" + encodeURIComponent(selectorContext.ask));
+    return "/contacto/" + (params.length ? "?" + params.join("&") : "");
+  }
+
+  function whatsappHref(title) {
+    var text = "Hola Laura, busco ayuda";
+    if (title) text += " por " + title;
+    text += ".";
+    return "https://wa.me/34670713243?text=" + encodeURIComponent(text);
+  }
+
+  var SELECTOR_RESULTS = {
+    "bebe-habla": {
+      kind: "available",
+      title: "Habla y lenguaje de 18 a 48 meses",
+      text: "El Módulo 1 está abierto. En 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más.",
+      primaryHref: "/guias/habla-18-48-meses/modulo-1/",
+      primaryLabel: "Empezar Módulo 1 gratis",
+      glossaryHref: "/glosario/mi-hijo-no-habla-con-2-anos/",
+      glossaryLabel: "Si dice pocas palabras o no habla con 2 años",
+      unlock: true
+    },
+    "bebe-entiende": {
+      kind: "available",
+      title: "Habla y lenguaje de 18 a 48 meses",
+      text: "Si habla poco, tarde o no se le entiende, esta guía os deja rutinas cortas para casa. El Módulo 1 está abierto.",
+      primaryHref: "/guias/habla-18-48-meses/modulo-1/",
+      primaryLabel: "Empezar Módulo 1 gratis",
+      glossaryHref: "/glosario/habla-muy-rapido-y-no-se-le-entiende/",
+      glossaryLabel: "Si habla muy rápido y no se le entiende",
+      unlock: true
+    },
+    "bebe-consulta": {
+      kind: "contact",
+      title: "Lo vemos en consulta",
+      text: "Una guía ayuda, y no sustituye una valoración. Si preferís que mire el caso con calma, escribidme o llamadme. Os escucho y os digo lo que observo.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto",
+      glossaryHref: "/guias/habla-18-48-meses/",
+      glossaryLabel: "Si luego queréis la guía de 18 a 48 meses"
+    },
+    "bebe-tartamudez": {
+      kind: "soon",
+      title: "Tartamudez",
+      text: "Esta guía todavía está en preparación. Mientras tanto, os dejo cómo trabajo la tartamudez, también cuando empieza en un peque.",
+      pageHref: "/tartamudez-2/",
+      pageLabel: "Leer sobre tartamudez"
+    },
+    "bebe-masticacion": {
+      kind: "soon",
+      title: "Masticación, deglución y respiración oral",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de deglución y lo que se nota al comer.",
+      pageHref: "/deglucion/",
+      pageLabel: "Leer sobre deglución",
+      glossaryHref: "/glosario/mi-hijo-no-mastica-la-comida/",
+      glossaryLabel: "Si no mastica la comida"
+    },
+    "bebe-lectura": {
+      kind: "soon",
+      title: "Atención, comprensión y lectura temprana",
+      text: "Todavía no hay una guía abierta para esto. Mientras tanto, os dejo la página de logopedia infantil y, si no entiende cuando le habláis, esa entrada del glosario.",
+      pageHref: "/logopeda-infantil-valencia/",
+      pageLabel: "Leer sobre logopedia infantil",
+      glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
+      glossaryLabel: "Si no entiende cuando le habláis"
+    },
+    "bebe-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudarte a ordenar lo que veis en casa.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
+    },
+    "nino-pronunciacion": {
+      kind: "soon",
+      title: "Rotacismo y sonidos difíciles",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de habla y pronunciación.",
+      pageHref: "/dislalia/",
+      pageLabel: "Leer sobre habla y pronunciación"
+    },
+    "nino-lenguaje": {
+      kind: "soon",
+      title: "Lenguaje, vocabulario y comprensión",
+      text: "Todavía no hay una guía abierta de lenguaje escolar. Mientras tanto, os dejo la página de logopedia infantil.",
+      pageHref: "/logopeda-infantil-valencia/",
+      pageLabel: "Leer sobre logopedia infantil",
+      glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
+      glossaryLabel: "Si no entiende cuando le habláis"
+    },
+    "nino-tartamudez": {
+      kind: "soon",
+      title: "Tartamudez",
+      text: "Esta guía todavía está en preparación. Mientras tanto, os dejo cómo trabajo la tartamudez en niños y adolescentes.",
+      pageHref: "/tartamudez-2/",
+      pageLabel: "Leer sobre tartamudez"
+    },
+    "nino-lectura": {
+      kind: "soon",
+      title: "Dislexia y lectoescritura",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de dislexia y lectoescritura.",
+      pageHref: "/que-es-la-dislexia/",
+      pageLabel: "Leer sobre dislexia",
+      glossaryHref: "/glosario/lee-pero-no-entiende-lo-que-lee/",
+      glossaryLabel: "Si lee pero no entiende lo que lee"
+    },
+    "nino-deglucion": {
+      kind: "soon",
+      title: "Deglución atípica y respiración oral",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de deglución atípica.",
+      pageHref: "/deglucion/",
+      pageLabel: "Leer sobre deglución"
+    },
+    "nino-voz": {
+      kind: "soon",
+      title: "Voz y ronquera frecuente",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de logopedia de la voz.",
+      pageHref: "/logopeda-voz/",
+      pageLabel: "Leer sobre voz",
+      glossaryHref: "/glosario/mi-hijo-tiene-la-voz-ronca/",
+      glossaryLabel: "Si tiene la voz ronca"
+    },
+    "nino-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudarte a ver por dónde empezar.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
+    },
+    "adulto-tartamudez": {
+      kind: "soon",
+      title: "Tartamudez en adultos",
+      text: "Esta guía todavía está en preparación. Mientras tanto, te dejo cómo trabajo la tartamudez de adulto: fluidez, tensión y las situaciones que ahora evitas.",
+      pageHref: "/tartamudez-2/",
+      pageLabel: "Leer sobre tartamudez"
+    },
+    "adulto-lenguaje": {
+      kind: "contact",
+      title: "Lenguaje, expresión y encontrar palabras",
+      text: "Si te cuesta expresarte o encontrar las palabras, lo vemos en consulta o a distancia. Si viene después de un ictus o una lesión, dímelo al escribirme.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto",
+      glossaryHref: "/glosario/",
+      glossaryLabel: "Ver la guía de síntomas"
+    },
+    "adulto-voz": {
+      kind: "soon",
+      title: "Voz y fatiga vocal",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de logopedia de la voz.",
+      pageHref: "/logopeda-voz/",
+      pageLabel: "Leer sobre voz",
+      glossaryHref: "/glosario/me-quedo-afonico-a-menudo/",
+      glossaryLabel: "Si te quedas afónico a menudo"
+    },
+    "adulto-pronunciacion": {
+      kind: "soon",
+      title: "Pronunciación y dicción",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de habla y pronunciación, también si eres adulto y no te sale la r u otro sonido.",
+      pageHref: "/dislalia/",
+      pageLabel: "Leer sobre habla y pronunciación",
+      glossaryHref: "/pronunciar-la-r-de-adultos/",
+      glossaryLabel: "Si quieres pronunciar la r de adulto"
+    },
+    "adulto-deglucion": {
+      kind: "soon",
+      title: "Deglución atípica o dificultad al tragar",
+      text: "Esta guía todavía está en preparación. La deglución atípica y la disfagia no son lo mismo: te dejo la página de deglución y, si toses al beber, esa entrada del glosario.",
+      pageHref: "/deglucion/",
+      pageLabel: "Leer sobre deglución",
+      glossaryHref: "/glosario/persona-mayor-se-atraganta/",
+      glossaryLabel: "Si hay tos o atragantamiento al comer o beber"
+    },
+    "adulto-neuro": {
+      kind: "soon",
+      title: "Comunicación tras ictus, lesión o enfermedad neurológica",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y deglución tras un ictus.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus",
+      glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
+      glossaryLabel: "Si arrastra las palabras al hablar"
+    },
+    "adulto-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escríbeme. Puedo ayudarte.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
+    },
+    "familiar-afasia": {
+      kind: "soon",
+      title: "Afasia o pérdida del lenguaje",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje tras un ictus.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus",
+      glossaryHref: "/logopeda-afasia/",
+      glossaryLabel: "Leer sobre afasia"
+    },
+    "familiar-disartria": {
+      kind: "soon",
+      title: "Habla poco clara o lenta",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de daño cerebral e ictus.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus",
+      glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
+      glossaryLabel: "Si arrastra las palabras al hablar"
+    },
+    "familiar-disfagia": {
+      kind: "soon",
+      title: "Dificultad para tragar",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de ictus y la entrada de atragantamiento.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus y disfagia",
+      glossaryHref: "/glosario/persona-mayor-se-atraganta/",
+      glossaryLabel: "Si una persona mayor se atraganta"
+    },
+    "familiar-memoria": {
+      kind: "soon",
+      title: "Memoria, atención y comunicación diaria",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y comunicación tras un ictus o daño cerebral.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre daño cerebral e ictus"
+    },
+    "familiar-otro": {
+      kind: "contact",
+      title: "Cuéntamelo con tus palabras",
+      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudaros a ver el siguiente paso.",
+      pageHref: "/contacto/",
+      pageLabel: "Escribirme desde contacto"
+    }
+  };
+
+  function setupGuideSelector() {
+    var root = document.querySelector("[data-guia-selector]");
+    if (!root) return;
+    var step1 = root.querySelector("[data-guia-step='1']");
+    var step2 = root.querySelector("[data-guia-step='2']");
+    var stepAsk = root.querySelector("[data-guia-step='ask']");
+    var step3 = root.querySelector("[data-guia-step='3']");
+    var progress = root.querySelector("[data-guia-selector-progress]");
+    var chipsHost = root.querySelector("[data-guia-selector-chips]");
+    var restart = root.querySelector("[data-guia-selector-restart]");
+    var groups = root.querySelectorAll("[data-guia-symptoms]");
+    var resultHost = root.querySelector("[data-guia-selector-result]");
+    var audience = "";
+    var audienceLabel = "";
+    var symptomId = "";
+    var symptomLabel = "";
+    var pendingAskId = "";
+    var askChoice = "";
+    var askLabel = "";
+    var currentStep = 1;
+
+    function shortAudienceLabel(btn) {
+      var id = btn.getAttribute("data-guia-audience") || "";
+      if (id === "bebe") return "Bebé o peque";
+      if (id === "nino") return "Niño, niña o adolescente";
+      if (id === "adulto") return "Adulto";
+      if (id === "familiar") return "Familiar";
+      return String(btn.textContent || "").trim();
+    }
+
+    function clearPressed(selector) {
+      root.querySelectorAll(selector).forEach(function (btn) {
+        btn.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    function paintProgress() {
+      if (!progress || !chipsHost) return;
+      chipsHost.innerHTML = "";
+      var chips = [];
+      if (audienceLabel && currentStep !== 1) {
+        chips.push({ step: "1", kicker: "Paso 1", label: audienceLabel });
+      }
+      if (symptomLabel && currentStep !== 1 && currentStep !== 2) {
+        chips.push({ step: "2", kicker: "Paso 2", label: symptomLabel });
+      }
+      if (askLabel && currentStep === 3) {
+        chips.push({ step: "ask", kicker: "Paso 3", label: askLabel });
+      }
+      chips.forEach(function (chip) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "guia-selector-chip";
+        btn.setAttribute("data-guia-edit-step", chip.step);
+        btn.setAttribute("aria-label", "Cambiar " + chip.kicker.toLowerCase() + ": " + chip.label);
+        btn.innerHTML = '<span class="guia-selector-chip-kicker">' + chip.kicker +
+          '</span><span class="guia-selector-chip-value"></span><span class="guia-selector-chip-action">Cambiar</span>';
+        btn.querySelector(".guia-selector-chip-value").textContent = chip.label;
+        chipsHost.appendChild(btn);
+      });
+      var started = Boolean(audience) || currentStep !== 1;
+      progress.hidden = !started;
+      if (restart) restart.hidden = !started;
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      if (step1) step1.hidden = step !== 1;
+      if (step2) step2.hidden = step !== 2;
+      if (stepAsk) stepAsk.hidden = step !== "ask";
+      if (step3) step3.hidden = step !== 3;
+      paintProgress();
+    }
+
+    function resetFromStep(step) {
+      if (step === 1 || step === "1") {
+        symptomId = "";
+        symptomLabel = "";
+        pendingAskId = "";
+        askChoice = "";
+        askLabel = "";
+        lastSelectorResultId = "";
+        if (resultHost) resultHost.innerHTML = "";
+        clearPressed("[data-guia-symptom]");
+        clearPressed("[data-guia-ask-choice]");
+        showStep(1);
+        if (step1) step1.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      if (step === 2 || step === "2") {
+        pendingAskId = "";
+        askChoice = "";
+        askLabel = "";
+        lastSelectorResultId = "";
+        if (resultHost) resultHost.innerHTML = "";
+        clearPressed("[data-guia-ask-choice]");
+        groups.forEach(function (group) {
+          group.hidden = group.getAttribute("data-guia-symptoms") !== audience;
+        });
+        showStep(2);
+        if (step2) step2.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      if (step === "ask" || step === 3 || step === "3") {
+        lastSelectorResultId = "";
+        if (resultHost) resultHost.innerHTML = "";
+        if (pendingAskId || askChoice) {
+          showStep("ask");
+          if (stepAsk) stepAsk.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        groups.forEach(function (group) {
+          group.hidden = group.getAttribute("data-guia-symptoms") !== audience;
+        });
+        showStep(2);
+        if (step2) step2.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function restartSelector() {
+      audience = "";
+      audienceLabel = "";
+      clearPressed("[data-guia-audience]");
+      resetFromStep(1);
+    }
+
+    function paintResult(id) {
+      var data = SELECTOR_RESULTS[id];
+      if (!data || !resultHost) return;
+      lastSelectorResultId = id;
+      selectorContext.audience = audience;
+      selectorContext.symptom = symptomId;
+      selectorContext.ask = askChoice;
+      var home = root.getAttribute("data-guia-selector-variant") === "home";
+      var contactUrl = contactHref();
+      var html = '<article class="guia-selector-card">';
+      html += "<h2>" + data.title + "</h2>";
+      html += "<p>" + (guideEntitled && data.kind === "available"
+        ? "Ya tenéis la guía completa. Los seis módulos y las fichas A4 están abiertos."
+        : data.text) + "</p>";
+      if (data.glossaryHref && data.glossaryLabel) {
+        html += '<p class="guia-selector-more"><a href="' + data.glossaryHref + '">' + data.glossaryLabel + "</a></p>";
+      }
+      html += '<div class="guia-selector-actions">';
+      if (home) {
+        if (data.kind === "available") {
+          html += '<a class="guia-button" href="/guias/habla-18-48-meses/">Ver la guía de 18 a 48 meses</a>';
+        } else if (data.pageHref && data.pageHref !== "/contacto/") {
+          html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
+        }
+        html += '<a class="guia-button' + (data.kind === "contact" || !data.pageHref || data.pageHref === "/contacto/" ? "" : " guia-button-secondary") + '" href="' + contactUrl + '">Escribirme con este caso</a>';
+        html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar por WhatsApp</a>';
+      } else if (data.kind === "available") {
+        if (guideEntitled) {
+          html += '<a class="guia-button" href="' + unlockedCtaHref() + '">' + unlockedCtaLabel() + "</a>";
+        } else {
+          html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
+          html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout>Desbloquear guía completa · 29 €</button>';
+        }
+        html += '<a class="guia-text-link" href="' + contactUrl + '">Si lo preferís, escribidme y lo vemos</a>';
+      } else {
+        html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
+        html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar conmigo sin compromiso</a>';
+        if (data.kind === "soon") {
+          html += '<a class="guia-text-link" href="' + contactUrl + '">O déjame tus datos</a>';
+        }
+      }
+      html += "</div>";
+      html += '<p class="guia-paywall-status" data-guia-paywall-status hidden role="status" aria-live="polite"></p>';
+      html += "</article>";
+      resultHost.innerHTML = html;
+      document.dispatchEvent(new CustomEvent("lv-guia-selector-painted"));
+    }
+
+    root.querySelectorAll("[data-guia-audience]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        audience = btn.getAttribute("data-guia-audience") || "";
+        audienceLabel = shortAudienceLabel(btn);
+        selectorContext.audience = audience;
+        selectorContext.symptom = "";
+        selectorContext.ask = "";
+        symptomId = "";
+        symptomLabel = "";
+        pendingAskId = "";
+        askChoice = "";
+        askLabel = "";
+        lastSelectorResultId = "";
+        if (resultHost) resultHost.innerHTML = "";
+        root.querySelectorAll("[data-guia-audience]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        clearPressed("[data-guia-symptom]");
+        clearPressed("[data-guia-ask-choice]");
+        groups.forEach(function (group) {
+          group.hidden = group.getAttribute("data-guia-symptoms") !== audience;
+        });
+        showStep(2);
+        if (step2) step2.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    root.querySelectorAll("[data-guia-symptom]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-guia-symptom]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        symptomId = btn.getAttribute("data-guia-symptom") || "";
+        symptomLabel = String(btn.textContent || "").trim();
+        selectorContext.symptom = symptomId;
+        selectorContext.ask = "";
+        askChoice = "";
+        askLabel = "";
+        clearPressed("[data-guia-ask-choice]");
+        if (btn.getAttribute("data-guia-ask") === "habla") {
+          pendingAskId = symptomId;
+          lastSelectorResultId = "";
+          if (resultHost) resultHost.innerHTML = "";
+          showStep("ask");
+          if (stepAsk) stepAsk.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        pendingAskId = "";
+        paintResult(symptomId);
+        showStep(3);
+        if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    root.querySelectorAll("[data-guia-ask-choice]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-guia-ask-choice]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        askChoice = btn.getAttribute("data-guia-ask-choice") || "";
+        askLabel = String(btn.textContent || "").trim();
+        selectorContext.ask = askChoice;
+        paintResult(askChoice === "consulta" ? "bebe-consulta" : (pendingAskId || "bebe-habla"));
+        showStep(3);
+        if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    if (chipsHost) {
+      chipsHost.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-guia-edit-step]");
+        if (!btn || !chipsHost.contains(btn)) return;
+        resetFromStep(btn.getAttribute("data-guia-edit-step"));
+      });
+    }
+
+    if (restart) {
+      restart.addEventListener("click", restartSelector);
+    }
+
+    repaintSelectorResult = function () {
+      if (lastSelectorResultId) paintResult(lastSelectorResultId);
+    };
+
+    showStep(1);
+  }
+
+  function setupContactoSelector() {
+    var form = root.document.getElementById('contacto-form');
+    var triage = form && form.querySelector('[data-lv-contact-triage]');
+    if (!form || !triage) return;
+
+    var step1 = triage.querySelector("[data-lv-triage-step='1']");
+    var step2 = triage.querySelector("[data-lv-triage-step='2']");
+    var step3 = triage.querySelector("[data-lv-triage-step='3']");
+    var progress = triage.querySelector('[data-lv-triage-progress]');
+    var chipsHost = triage.querySelector('[data-lv-triage-chips]');
+    var restartBtn = triage.querySelector('[data-lv-triage-restart]');
+    var groups = triage.querySelectorAll('[data-lv-triage-symptoms]');
+    var motivo = form.querySelector('textarea[name="motivo"]');
+    var motivoLabel = form.querySelector('[data-lv-motivo-label]');
+    var audience = '';
+    var audienceLabel = '';
+    var concern = '';
+    var concernLabel = '';
+    var modalityLabel = '';
+    var skipWrite = false;
+    var currentStep = 1;
+
+    triage.hidden = false;
+
+    function setPressed(selector, active) {
+      triage.querySelectorAll(selector).forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn === active ? 'true' : 'false');
+      });
+    }
+
+    function paintProgress() {
+      if (!progress || !chipsHost) return;
+      chipsHost.innerHTML = '';
+      var chips = [];
+      if (skipWrite) {
+        chips.push({ step: '1', kicker: 'Paso 1', label: 'Mensaje libre' });
+      } else {
+        if (audienceLabel && currentStep !== 1) {
+          chips.push({ step: '1', kicker: 'Paso 1', label: audienceLabel });
+        }
+        if (concernLabel && currentStep !== 1 && currentStep !== 2) {
+          chips.push({ step: '2', kicker: 'Paso 2', label: concernLabel });
+        }
+        if (modalityLabel && currentStep === 'done') {
+          chips.push({ step: '3', kicker: 'Paso 3', label: modalityLabel });
+        }
+      }
+      chips.forEach(function (chip) {
+        var btn = root.document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lv-triage-chip';
+        btn.setAttribute('data-lv-edit-step', chip.step);
+        btn.setAttribute('aria-label', 'Cambiar ' + chip.kicker.toLowerCase() + ': ' + chip.label);
+        btn.innerHTML = '<span class="lv-triage-chip-kicker">' + chip.kicker +
+          '</span><span class="lv-triage-chip-value"></span><span class="lv-triage-chip-action">Cambiar</span>';
+        btn.querySelector('.lv-triage-chip-value').textContent = chip.label;
+        chipsHost.appendChild(btn);
+      });
+      var started = Boolean(audience || skipWrite || currentStep !== 1);
+      progress.hidden = !started;
+      if (restartBtn) restartBtn.hidden = !started;
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      if (step1) step1.hidden = step !== 1;
+      if (step2) step2.hidden = step !== 2;
+      if (step3) step3.hidden = step !== 3;
+      triage.hidden = false;
+      paintPrefix();
+      paintProgress();
+    }
+
+    function syncModality(value) {
+      var radios = form.querySelectorAll('input[name="modalidad"]');
+      radios.forEach(function (radio) {
+        radio.checked = radio.value === value;
+      });
+    }
+
+    function prefixText() {
+      if (skipWrite || currentStep === 1 || !audienceLabel) return '';
+      if (!concernLabel) return '[' + audienceLabel + ']';
+      return '[' + audienceLabel + ' · ' + concernLabel + ']';
+    }
+
+    function paintPrefix() {
+      var prefix = prefixText();
+      if (prefix) form.setAttribute('data-lv-triage-prefix', prefix);
+      else form.removeAttribute('data-lv-triage-prefix');
+    }
+
+    function highlightMotivo(on) {
+      if (!motivo) return;
+      motivo.classList.toggle('is-needed', Boolean(on));
+      if (motivoLabel) {
+        motivoLabel.textContent = on
+          ? 'Mensaje · cuéntamelo con tus palabras'
+          : 'Mensaje (opcional si ya has elegido arriba)';
+      }
+      if (on) {
+        motivo.focus();
+        motivo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function clearLaterFrom(step) {
+      if (step <= 1) {
+        concern = '';
+        concernLabel = '';
+        setPressed('[data-lv-triage-symptom]', null);
+      }
+      if (step <= 2) {
+        modalityLabel = '';
+        setPressed('[data-lv-triage-modality]', null);
+        syncModality('Indiferente');
+      }
+      paintPrefix();
+    }
+
+    function resetTriage() {
+      audience = '';
+      audienceLabel = '';
+      concern = '';
+      concernLabel = '';
+      modalityLabel = '';
+      skipWrite = false;
+      form.removeAttribute('data-lv-triage-prefix');
+      setPressed('[data-lv-triage-audience]', null);
+      setPressed('[data-lv-triage-symptom]', null);
+      setPressed('[data-lv-triage-modality]', null);
+      var skipBtn = triage.querySelector('[data-lv-triage-skip]');
+      if (skipBtn) skipBtn.setAttribute('aria-pressed', 'false');
+      syncModality('Indiferente');
+      highlightMotivo(false);
+      showStep(1);
+    }
+
+    function editStep(step) {
+      skipWrite = false;
+      highlightMotivo(false);
+      if (step === '1' || step === 1) {
+        clearLaterFrom(1);
+        showStep(1);
+        if (step1) step1.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      if (step === '2' || step === 2) {
+        clearLaterFrom(2);
+        groups.forEach(function (group) {
+          group.hidden = group.getAttribute('data-lv-triage-symptoms') !== audience;
+        });
+        showStep(2);
+        if (step2) step2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      showStep(3);
+      if (step3) step3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    triage.querySelectorAll('[data-lv-triage-audience]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        skipWrite = false;
+        audience = btn.getAttribute('data-lv-triage-audience') || '';
+        audienceLabel = AUDIENCE_LABEL[audience] || btn.textContent.trim();
+        concern = '';
+        concernLabel = '';
+        modalityLabel = '';
+        setPressed('[data-lv-triage-audience]', btn);
+        setPressed('[data-lv-triage-symptom]', null);
+        setPressed('[data-lv-triage-modality]', null);
+        syncModality('Indiferente');
+        groups.forEach(function (group) {
+          group.hidden = group.getAttribute('data-lv-triage-symptoms') !== audience;
+        });
+        paintPrefix();
+        highlightMotivo(false);
+        showStep(2);
+        if (step2) step2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    var skipBtn = triage.querySelector('[data-lv-triage-skip]');
+    if (skipBtn) {
+      skipBtn.addEventListener('click', function () {
+        skipWrite = true;
+        audience = '';
+        audienceLabel = '';
+        concern = '';
+        concernLabel = '';
+        modalityLabel = '';
+        setPressed('[data-lv-triage-audience]', skipBtn);
+        setPressed('[data-lv-triage-symptom]', null);
+        setPressed('[data-lv-triage-modality]', null);
+        syncModality('Indiferente');
+        paintPrefix();
+        showStep('done');
+        if (step1) step1.hidden = true;
+        if (step2) step2.hidden = true;
+        if (step3) step3.hidden = true;
+        highlightMotivo(true);
+      });
+    }
+
+    triage.querySelectorAll('[data-lv-triage-symptom]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        concern = btn.getAttribute('data-lv-triage-symptom') || '';
+        concernLabel = btn.getAttribute('data-lv-triage-label') || btn.textContent.trim();
+        modalityLabel = '';
+        setPressed('[data-lv-triage-symptom]', btn);
+        setPressed('[data-lv-triage-modality]', null);
+        syncModality('Indiferente');
+        paintPrefix();
+        showStep(3);
+        if (step3) step3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    triage.querySelectorAll('[data-lv-triage-modality]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var value = btn.getAttribute('data-lv-triage-modality') || 'Indiferente';
+        modalityLabel = btn.getAttribute('data-lv-triage-label') || btn.textContent.trim();
+        setPressed('[data-lv-triage-modality]', btn);
+        syncModality(value);
+        paintPrefix();
+        showStep('done');
+        if (step1) step1.hidden = true;
+        if (step2) step2.hidden = true;
+        if (step3) step3.hidden = true;
+        highlightMotivo(concern === 'otro');
+      });
+    });
+
+    if (chipsHost) {
+      chipsHost.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-lv-edit-step]');
+        if (!btn || !chipsHost.contains(btn)) return;
+        if (skipWrite) {
+          resetTriage();
+          return;
+        }
+        editStep(btn.getAttribute('data-lv-edit-step'));
+      });
+    }
+
+    if (restartBtn) {
+      restartBtn.addEventListener('click', resetTriage);
+    }
+
+    form.querySelectorAll('input[name="modalidad"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        if (radio.value === 'Presencial en La Pobla de Vallbona') modalityLabel = 'Presencial';
+        else if (radio.value === 'Online') modalityLabel = 'Online';
+        else modalityLabel = 'Aún no lo sé';
+        if (currentStep === 'done' && !skipWrite) paintProgress();
+      });
+    });
+
+    form.addEventListener('lv-contact-reset', resetTriage);
+
+    function mapMotivo(raw, audienceId) {
+      var value = String(raw || '');
+      if (!value) return '';
+      if (triage.querySelector('[data-lv-triage-symptoms="' + audienceId + '"] [data-lv-triage-symptom="' + value + '"]')) {
+        return value;
+      }
+      var aliases = {
+        'bebe-habla': 'habla',
+        'bebe-entiende': 'pronunciacion',
+        'bebe-tartamudez': 'tartamudez',
+        'bebe-masticacion': 'deglucion',
+        'bebe-lectura': 'lectura',
+        'bebe-otro': 'otro',
+        'bebe-consulta': 'habla',
+        'nino-pronunciacion': 'pronunciacion',
+        'nino-lenguaje': 'lenguaje',
+        'nino-tartamudez': 'tartamudez',
+        'nino-lectura': 'lectura',
+        'nino-deglucion': 'deglucion',
+        'nino-voz': 'voz',
+        'nino-otro': 'otro',
+        'adulto-tartamudez': 'tartamudez',
+        'adulto-lenguaje': 'lenguaje',
+        'adulto-voz': 'voz',
+        'adulto-pronunciacion': 'pronunciacion',
+        'adulto-deglucion': 'deglucion',
+        'adulto-neuro': 'neuro',
+        'adulto-otro': 'otro',
+        'familiar-afasia': 'afasia',
+        'familiar-disartria': 'disartria',
+        'familiar-disfagia': 'disfagia',
+        'familiar-memoria': 'memoria',
+        'familiar-otro': 'otro'
+      };
+      return aliases[value] || '';
+    }
+
+    function applyQueryPrefill() {
+      var params = new URLSearchParams(root.location.search || '');
+      var para = params.get('para') || '';
+      var motivoParam = params.get('motivo') || '';
+      var modalidadParam = params.get('modalidad') || '';
+      var audienceBtn = para ? triage.querySelector('[data-lv-triage-audience="' + para + '"]') : null;
+      if (!audienceBtn) return;
+      audienceBtn.click();
+      var mapped = mapMotivo(motivoParam, para);
+      var symptomBtn = mapped
+        ? triage.querySelector('[data-lv-triage-symptoms="' + para + '"] [data-lv-triage-symptom="' + mapped + '"]')
+        : null;
+      if (symptomBtn) symptomBtn.click();
+      if (modalidadParam) {
+        var modalityBtn = triage.querySelector('[data-lv-triage-modality="' + modalidadParam + '"]');
+        if (modalityBtn) modalityBtn.click();
+      }
+    }
+
+    showStep(1);
+    applyQueryPrefill();
+  }
+
+  root.LVAyudaSelector = {
+    setGuideEntitled: function (value) {
+      guideEntitled = Boolean(value);
+      if (repaintSelectorResult) repaintSelectorResult();
+    },
+    contactHref: contactHref
+  };
+
+  ready(function () {
+    setupGuideSelector();
+    setupContactoSelector();
+  });
+})(typeof window !== "undefined" ? window : globalThis);

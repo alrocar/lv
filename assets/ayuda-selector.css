@@ -1,0 +1,129 @@
+/* Selector guiado compartido en la portada. Paleta mostaza, sin recargar la página. */
+.lv-home-selector {
+  padding: 36px 0 12px;
+}
+.lv-home-selector .eyebrow { margin-bottom: 10px; }
+.lv-home-selector h2 {
+  margin: 0 0 12px;
+  font: 700 1.45rem/1.3 Georgia, "Times New Roman", serif;
+  letter-spacing: 0;
+}
+.lv-home-selector-lead {
+  margin: 0 0 16px;
+  max-width: 40rem;
+  color: #665d65;
+  font-size: 15px;
+}
+.lv-home-selector .guia-selector-progress {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.lv-home-selector .guia-selector-progress[hidden],
+.lv-home-selector .guia-selector-step[hidden],
+.lv-home-selector .guia-selector-symptoms[hidden] { display: none !important; }
+.lv-home-selector .guia-selector-progress-label {
+  margin: 0;
+  color: #665d65;
+  font-size: 13px;
+}
+.lv-home-selector .guia-selector-chips { display: grid; gap: 8px; }
+.lv-home-selector .guia-selector-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d99b00;
+  border-radius: 4px;
+  background: #fff;
+  color: #302a30;
+  font: 14px/1.35 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.lv-home-selector .guia-selector-chip-kicker {
+  flex: 0 0 auto;
+  color: #8f6200;
+  font-size: 12px;
+}
+.lv-home-selector .guia-selector-chip-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+}
+.lv-home-selector .guia-selector-chip-action {
+  flex: 0 0 auto;
+  color: #8f6200;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lv-home-selector .guia-selector-restart {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #665d65;
+  font: 14px/1.4 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lv-home-selector .guia-tap-list { display: grid; gap: 10px; max-width: 42rem; }
+.lv-home-selector .guia-tap-list button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid #d99b00;
+  border-radius: 4px;
+  background: #fff;
+  color: #302a30;
+  font: 16px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+.lv-home-selector .guia-tap-list button:hover { border-color: #8f6200; }
+.lv-home-selector .guia-tap-list button[aria-pressed="true"] {
+  background: rgba(242, 183, 5, 0.16);
+  border-color: #f2b705;
+  color: #8f6200;
+  font-weight: 700;
+}
+.lv-home-selector .guia-selector-card { max-width: 42rem; padding-top: 4px; }
+.lv-home-selector .guia-selector-card h2 { margin-bottom: 8px; }
+.lv-home-selector .guia-selector-card p { margin: 0 0 14px; color: #514650; }
+.lv-home-selector .guia-selector-more { margin: -4px 0 14px; }
+.lv-home-selector .guia-selector-more a { color: #8f6200; }
+.lv-home-selector .guia-selector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+.lv-home-selector .guia-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #8f6200;
+  border-radius: 4px;
+  background: #f2b705;
+  color: #111111;
+  text-decoration: none;
+  font: 700 14px/1.3 system-ui, sans-serif;
+}
+.lv-home-selector .guia-button-secondary {
+  background: #fff;
+  color: #302a30;
+}
+.lv-home-selector .guia-text-link {
+  color: #8f6200;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .lv-home-selector { padding: 28px 0 8px; }
+  .lv-home-selector h2 { font-size: 1.3rem; }
+}
