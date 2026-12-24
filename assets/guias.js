@@ -2,6 +2,14 @@
   "use strict";
 
   var GUIDE_API = "/api/guias";
+  var PRODUCT_SLUG = "habla-18-48-meses";
+  var GUIDE_PATH = "/guias/habla-18-48-meses/";
+  var PROGRESS_KEY = "lv_guia_habla_progreso";
+  var RETO_KEY = "lv_guia_habla_reto_3dias";
+  var QUIZ_KEY = "lv_guia_habla_quiz_modulo1";
+  var TRACKER_KEY = "lv_guia_habla_6w_v1";
+  var MODULE_COUNT = 6;
+  var PAID_MODULES = ["modulo-2", "modulo-3", "modulo-4", "modulo-5", "modulo-6", "imprimibles"];
 
   function ready(fn) {
     if (document.readyState === "loading") {
@@ -11,7 +19,139 @@
     }
   }
 
+  var SELECTOR_RESULTS = {
+    habla: {
+      kind: "available",
+      title: "Habla y lenguaje de 18 a 48 meses",
+      text: "El Módulo 1 está abierto. En 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más.",
+      primaryHref: "/guias/habla-18-48-meses/modulo-1/",
+      primaryLabel: "Empezar Módulo 1 gratis",
+      unlock: true
+    },
+    tartamudez: {
+      kind: "soon",
+      title: "Tartamudez infantil",
+      text: "Esta guía todavía está en preparación. Mientras tanto, podéis leer cómo trabajo la tartamudez en consulta.",
+      pageHref: "/tartamudez-2/",
+      pageLabel: "Leer sobre tartamudez"
+    },
+    erre: {
+      kind: "soon",
+      title: "Rotacismo y sonidos difíciles",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de habla y pronunciación.",
+      pageHref: "/dislalia/",
+      pageLabel: "Leer sobre habla y pronunciación"
+    },
+    deglucion: {
+      kind: "soon",
+      title: "Deglución atípica y respiración oral",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de deglución atípica.",
+      pageHref: "/deglucion/",
+      pageLabel: "Leer sobre deglución"
+    },
+    dislexia: {
+      kind: "soon",
+      title: "Dislexia y lectoescritura",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de dislexia y lectoescritura.",
+      pageHref: "/que-es-la-dislexia/",
+      pageLabel: "Leer sobre dislexia"
+    },
+    ictus: {
+      kind: "soon",
+      title: "Guía para familiares tras un ictus",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y deglución tras un ictus.",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre ictus"
+    },
+    voz: {
+      kind: "soon",
+      title: "Voz y fatiga vocal",
+      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de logopedia de la voz.",
+      pageHref: "/logopeda-voz/",
+      pageLabel: "Leer sobre voz"
+    }
+  };
+
+  function setupGuideSelector() {
+    var root = document.querySelector("[data-guia-selector]");
+    if (!root) return;
+    var step1 = root.querySelector("[data-guia-step='1']");
+    var step2 = root.querySelector("[data-guia-step='2']");
+    var step3 = root.querySelector("[data-guia-step='3']");
+    var back = root.querySelector("[data-guia-selector-back]");
+    var groups = root.querySelectorAll("[data-guia-symptoms]");
+    var resultHost = root.querySelector("[data-guia-selector-result]");
+    var audience = "";
+
+    function showStep(step) {
+      if (step1) step1.hidden = step !== 1;
+      if (step2) step2.hidden = step !== 2;
+      if (step3) step3.hidden = step !== 3;
+      if (back) back.hidden = step === 1;
+    }
+
+    function paintResult(id) {
+      var data = SELECTOR_RESULTS[id];
+      if (!data || !resultHost) return;
+      var html = '<article class="guia-selector-card">';
+      html += "<h2>" + data.title + "</h2>";
+      html += "<p>" + data.text + "</p>";
+      html += '<div class="guia-selector-actions">';
+      if (data.kind === "available") {
+        html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
+        html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout>Desbloquear guía completa · 29 €</button>';
+      } else {
+        html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
+        html += '<a class="guia-text-link" href="https://wa.me/34670713243?text=Hola%20Laura%2C%20quiero%20hablar%20sin%20compromiso.">Hablar con Laura sin compromiso</a>';
+      }
+      html += "</div>";
+      html += '<p class="guia-paywall-status" data-guia-paywall-status hidden role="status" aria-live="polite"></p>';
+      html += "</article>";
+      resultHost.innerHTML = html;
+      setupCheckout();
+    }
+
+    root.querySelectorAll("[data-guia-audience]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        audience = btn.getAttribute("data-guia-audience") || "";
+        root.querySelectorAll("[data-guia-audience]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        groups.forEach(function (group) {
+          group.hidden = group.getAttribute("data-guia-symptoms") !== audience;
+        });
+        showStep(2);
+        if (step2) step2.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    root.querySelectorAll("[data-guia-symptom]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-guia-symptom]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        paintResult(btn.getAttribute("data-guia-symptom"));
+        showStep(3);
+        if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    if (back) {
+      back.addEventListener("click", function () {
+        if (step3 && !step3.hidden) {
+          showStep(2);
+          return;
+        }
+        audience = "";
+        showStep(1);
+      });
+    }
+
+    showStep(1);
+  }
+
   function setupTriage() {
+    setupGuideSelector();
     var root = document.querySelector("[data-guia-triage]");
     if (!root) return;
     var buttons = root.querySelectorAll("button[data-guide]");
@@ -98,11 +238,6 @@
     window.addEventListener("scroll", paint, { passive: true });
     paint();
   }
-
-  var PROGRESS_KEY = "lv_guia_habla_progreso";
-  var RETO_KEY = "lv_guia_habla_reto_3dias";
-  var QUIZ_KEY = "lv_guia_habla_quiz_modulo1";
-  var MODULE_COUNT = 6;
 
   function readStore(key) {
     try {
@@ -207,8 +342,9 @@
     });
   }
 
-  function setupQuiz() {
-    var cards = document.querySelectorAll("[data-guia-quiz]");
+  function setupQuiz(root) {
+    var scope = root || document;
+    var cards = scope.querySelectorAll("[data-guia-quiz]");
     if (!cards.length) return;
     var saved = readStore(QUIZ_KEY);
 
@@ -231,6 +367,8 @@
     }
 
     cards.forEach(function (card) {
+      if (card.getAttribute("data-guia-quiz-bound") === "true") return;
+      card.setAttribute("data-guia-quiz-bound", "true");
       var id = card.getAttribute("data-guia-quiz");
       if (saved[id]) paint(card, saved[id]);
       card.querySelectorAll("button[data-choice]").forEach(function (btn) {
@@ -242,6 +380,99 @@
         });
       });
     });
+  }
+
+  function trackerBoxes(root) {
+    var scope = root || document;
+    var explicit = scope.querySelectorAll(
+      "[data-lv-6w] input[type='checkbox'], [data-guia-6w] input[type='checkbox'], [data-lv-tracker] input[type='checkbox']"
+    );
+    if (explicit.length) return explicit;
+    return scope.querySelectorAll(
+      "input[type='checkbox'][name^='w'], input[type='checkbox'][data-week], input[type='checkbox'][data-lv-6w-day]"
+    );
+  }
+
+  function trackerKey(box, index) {
+    return box.name || box.getAttribute("data-lv-6w-day") || box.id || ("item-" + index);
+  }
+
+  function paintTrackerBadges(root, saved) {
+    var scope = root || document;
+    var weeksDone = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    var weeksTotal = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    trackerBoxes(scope).forEach(function (box, index) {
+      var week = Number(box.getAttribute("data-week") || String(trackerKey(box, index)).replace(/^[^\d]*/, "").charAt(0));
+      if (week >= 1 && week <= 6) {
+        weeksTotal[week] += 1;
+        if (saved[trackerKey(box, index)]) weeksDone[week] += 1;
+      }
+    });
+    scope.querySelectorAll("[data-lv-badge], [data-badge-week], .lv-6w-badge").forEach(function (badge) {
+      var week = Number(badge.getAttribute("data-lv-badge") || badge.getAttribute("data-badge-week") || "0");
+      var unlocked = false;
+      if (week >= 1 && week <= 6) {
+        unlocked = weeksTotal[week] > 0 && weeksDone[week] === weeksTotal[week];
+      } else if (badge.getAttribute("data-lv-badge") === "all" || badge.getAttribute("data-badge") === "all") {
+        unlocked = [1, 2, 3, 4, 5, 6].every(function (n) {
+          return weeksTotal[n] > 0 && weeksDone[n] === weeksTotal[n];
+        });
+      }
+      badge.classList.toggle("is-unlocked", unlocked);
+      badge.hidden = badge.hasAttribute("data-lv-badge-hide") ? !unlocked : badge.hidden;
+      if (unlocked) badge.setAttribute("data-unlocked", "true");
+    });
+    var status = scope.querySelector("[data-lv-6w-status], [data-guia-6w-status]");
+    if (status) {
+      var checked = 0;
+      var total = 0;
+      trackerBoxes(scope).forEach(function (box, index) {
+        total += 1;
+        if (saved[trackerKey(box, index)]) checked += 1;
+      });
+      status.textContent = total
+        ? "Lleváis " + checked + " de " + total + " días marcados. Se guarda en este dispositivo."
+        : "";
+    }
+  }
+
+  function setupTracker(root) {
+    var scope = root || document;
+    var boxes = trackerBoxes(scope);
+    if (!boxes.length) return;
+    var saved = readStore(TRACKER_KEY);
+    boxes.forEach(function (box, index) {
+      var key = trackerKey(box, index);
+      box.checked = Boolean(saved[key]);
+      if (box.getAttribute("data-lv-6w-bound") === "true") return;
+      box.setAttribute("data-lv-6w-bound", "true");
+      box.addEventListener("change", function () {
+        saved[key] = box.checked;
+        writeStore(TRACKER_KEY, saved);
+        paintTrackerBadges(scope, saved);
+      });
+    });
+    paintTrackerBadges(scope, saved);
+  }
+
+  function setupPrint(root) {
+    var scope = root || document;
+    scope.querySelectorAll("[data-lv-print], [data-guia-print], button.lv-print, .guia-print-btn").forEach(function (btn) {
+      if (btn.getAttribute("data-lv-print-bound") === "true") return;
+      btn.setAttribute("data-lv-print-bound", "true");
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.print();
+      });
+    });
+  }
+
+  function initUnlockedWidgets(root) {
+    setupQuiz(root);
+    setupTracker(root);
+    setupPrint(root);
+    setupComplete();
+    renderProgress();
   }
 
   function setStatus(el, message) {
@@ -272,152 +503,345 @@
     return doc.body.innerHTML;
   }
 
+  function onGuidePath() {
+    return window.location.pathname.indexOf(GUIDE_PATH) === 0;
+  }
+
+  function onGuiasPath() {
+    return window.location.pathname.indexOf("/guias/") === 0;
+  }
+
+  function entitlementsOf(data) {
+    var list = data && data.entitlements;
+    return Array.isArray(list) ? list : [];
+  }
+
+  function isEntitled(data) {
+    return Boolean(data && data.authenticated === true && entitlementsOf(data).indexOf(PRODUCT_SLUG) !== -1);
+  }
+
+  function emailOf(data) {
+    if (!data) return "";
+    if (typeof data.email === "string") return data.email;
+    if (data.user && typeof data.user.email === "string") return data.user.email;
+    return "";
+  }
+
+  function jsonFetch(url, options) {
+    return fetch(url, options).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        return { response: response, data: data || {} };
+      });
+    });
+  }
+
   function markModuleUnlocked(moduleId) {
-    var link = document.querySelector('[data-module-link="' + moduleId + '"]');
-    if (!link) return;
-    var state = link.querySelector(".guia-mod-state");
-    if (state) state.textContent = "Desbloqueado";
-    link.setAttribute("data-unlocked", "true");
-    link.classList.remove("is-locked");
-    var lock = link.querySelector(".guia-lock");
-    if (lock) lock.remove();
-  }
-
-  function readContentPayload(response) {
-    var type = (response.headers.get("content-type") || "").toLowerCase();
-    if (type.indexOf("application/json") !== -1) {
-      return response.json().then(function (data) {
-        if (data && typeof data.html === "string") return data.html;
-        throw new Error("missing-html");
+    var numeric = String(moduleId || "").replace("modulo-", "");
+    var selectors = [
+      '[data-module-link="' + moduleId + '"]',
+      '[data-module-link="' + numeric + '"]'
+    ];
+    selectors.forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (link) {
+        var state = link.querySelector(".guia-mod-state");
+        if (state) state.textContent = "Desbloqueado";
+        link.setAttribute("data-unlocked", "true");
+        link.classList.remove("is-locked");
+        var lock = link.querySelector(".guia-lock");
+        if (lock) lock.remove();
       });
-    }
-    return response.text();
+    });
   }
 
-  function unlockModule(zone, html, moduleId) {
-    var target = zone.querySelector("[data-guia-unlocked]");
-    if (!target) {
-      target = document.createElement("div");
-      target.className = "guia-unlocked-content";
-      target.setAttribute("data-guia-unlocked", "");
-      zone.appendChild(target);
-    }
-    target.hidden = false;
-    target.innerHTML = sanitizeHtml(html);
-    zone.setAttribute("data-unlocked", "true");
-    markModuleUnlocked(moduleId);
-    renderProgress();
-    var loading = zone.querySelector("[data-guia-loading]");
-    if (loading) loading.hidden = true;
+  function unlockSidebar() {
+    PAID_MODULES.forEach(function (moduleId) {
+      if (moduleId === "imprimibles") return;
+      markModuleUnlocked(moduleId);
+    });
+    document.querySelectorAll("[data-lv-imprimibles-link], a[href='/guias/habla-18-48-meses/imprimibles/']").forEach(function (link) {
+      link.hidden = false;
+      link.classList.remove("is-locked");
+      var item = link.closest("li");
+      if (item) item.hidden = false;
+      var lock = link.querySelector(".guia-lock");
+      if (lock) lock.remove();
+      var state = link.querySelector(".guia-mod-state");
+      if (state) state.textContent = "Desbloqueado";
+    });
+    document.querySelectorAll(".guia-icon-btn.is-locked").forEach(function (icon) {
+      icon.classList.remove("is-locked");
+    });
   }
 
-  function setupPaywall() {
-    var body = document.body;
-    var guide = body.getAttribute("data-guide");
-    var moduleId = body.getAttribute("data-module");
-    var zone = document.querySelector("[data-guia-locked]");
-    if (!guide || !moduleId || !zone) return;
-    if (Number(moduleId) < 2) return;
-
-    var loading = zone.querySelector("[data-guia-loading]");
-    var wall = zone.querySelector("[data-guia-wall]");
-    var status = zone.querySelector("[data-guia-paywall-status]");
-    var checkoutBtn = zone.querySelector("[data-guia-checkout]");
-    var magicForm = zone.querySelector("[data-guia-magic]");
-
-    if (loading) loading.hidden = false;
-
-    var contentUrl = GUIDE_API + "/content?guide=" + encodeURIComponent(guide) +
-      "&module=" + encodeURIComponent(moduleId);
-
-    fetch(contentUrl, { credentials: "include" })
-      .then(function (response) {
-        if (response.status === 200) {
-          return readContentPayload(response).then(function (html) {
-            unlockModule(zone, html, moduleId);
-          });
-        }
-        if (loading) loading.hidden = true;
-        if (wall) wall.hidden = false;
-      })
-      .catch(function () {
-        if (loading) loading.hidden = true;
-        if (wall) wall.hidden = false;
+  function renderAccessBar(email) {
+    var existing = document.querySelector("[data-lv-access-bar]");
+    if (existing) existing.remove();
+    var bar = document.createElement("div");
+    bar.className = "guia-access-bar";
+    bar.setAttribute("data-lv-access-bar", "");
+    bar.setAttribute("role", "status");
+    var label = document.createElement("span");
+    label.className = "guia-access-pill";
+    label.textContent = "Acceso completo activo · " + (email || "tu correo");
+    var logout = document.createElement("button");
+    logout.type = "button";
+    logout.className = "guia-access-logout";
+    logout.textContent = "Cerrar sesión";
+    logout.addEventListener("click", function () {
+      logout.disabled = true;
+      fetch(GUIDE_API + "/auth/logout", {
+        method: "POST",
+        credentials: "include"
+      }).finally(function () {
+        window.location.reload();
       });
+    });
+    bar.appendChild(label);
+    bar.appendChild(logout);
+    var topbar = document.querySelector(".guia-topbar-inner");
+    var sidebar = document.querySelector("[data-guia-sidebar]");
+    if (topbar) {
+      topbar.appendChild(bar);
+    } else if (sidebar) {
+      sidebar.insertBefore(bar, sidebar.firstChild);
+    } else {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
 
-    if (checkoutBtn) {
-      checkoutBtn.addEventListener("click", function () {
-        checkoutBtn.disabled = true;
+  function showPurchaseBanners() {
+    var params = new URLSearchParams(window.location.search);
+    var compra = params.get("compra");
+    if (!compra) return;
+    var host = document.querySelector("[data-lv-compra-banner]") || document.getElementById("main-content") || document.body;
+    var banner = document.createElement("div");
+    banner.setAttribute("role", "status");
+    if (compra === "ok") {
+      banner.className = "guia-compra-banner is-ok";
+      banner.innerHTML = "<p><strong>El acceso ya está activado.</strong> Abrid el enlace mágico que os ha llegado al correo, o pedid uno nuevo más abajo. Si no lo veis, mirad también en spam.</p>";
+    } else if (compra === "cancelada") {
+      banner.className = "guia-compra-banner is-cancel";
+      banner.innerHTML = "<p>El pago se ha cancelado. Podéis volver a desbloquear la guía cuando queráis, sin prisa.</p>";
+    } else {
+      return;
+    }
+    if (host.hasAttribute && host.hasAttribute("data-lv-compra-banner")) {
+      host.hidden = false;
+      host.className = banner.className;
+      host.innerHTML = banner.innerHTML;
+      return;
+    }
+    var wrap = document.createElement("div");
+    wrap.className = "guia-wrap";
+    wrap.appendChild(banner);
+    if (host.firstChild) host.insertBefore(wrap, host.firstChild);
+    else host.appendChild(wrap);
+  }
+
+  function checkoutButtons() {
+    return document.querySelectorAll("[data-guia-checkout], [data-lv-checkout]");
+  }
+
+  function magicForms() {
+    return document.querySelectorAll("[data-guia-magic], [data-lv-magic]");
+  }
+
+  function statusFor(el) {
+    var zone = el.closest("[data-guia-locked], [data-lv-paywall], .guia-wall, .guia-offer, form, section") || document;
+    return zone.querySelector("[data-guia-paywall-status], [data-lv-paywall-status]") ||
+      document.querySelector("[data-guia-paywall-status], [data-lv-paywall-status]");
+  }
+
+  function setupCheckout() {
+    checkoutButtons().forEach(function (btn) {
+      if (btn.getAttribute("data-lv-checkout-bound") === "true") return;
+      btn.setAttribute("data-lv-checkout-bound", "true");
+      btn.addEventListener("click", function () {
+        var status = statusFor(btn);
+        btn.disabled = true;
         setStatus(status, "Preparando el pago…");
-        fetch(GUIDE_API + "/checkout", {
+        jsonFetch(GUIDE_API + "/checkout", {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ guide: guide })
+          body: JSON.stringify({ product_slug: PRODUCT_SLUG })
         })
-          .then(function (response) {
-            return response.json().catch(function () { return {}; }).then(function (data) {
-              return { response: response, data: data };
-            });
-          })
           .then(function (result) {
             var data = result.data || {};
-            if (result.response.ok && data.checkoutUrl) {
-              window.location.href = data.checkoutUrl;
+            if (result.response.ok && data.url) {
+              window.location.href = data.url;
               return;
             }
-            checkoutBtn.disabled = false;
-            if (data.preview || [404, 405, 501, 503].indexOf(result.response.status) !== -1) {
-              setStatus(status, data.message || "Esta vista previa todavía no tiene el pago conectado. Cuando Stripe esté activo, este botón te llevará al pago de 39 €. Mientras tanto puedes llamarme o escribirme al 670 713 243.");
+            btn.disabled = false;
+            if (result.response.status === 503) {
+              setStatus(status, data.message || "El pago con tarjeta se está terminando de activar. Si tienes acceso de prueba, entra con tu correo.");
               return;
             }
             setStatus(status, data.message || "No he podido abrir el pago ahora. Prueba de nuevo en un momento o escríbeme al 670 713 243.");
           })
           .catch(function () {
-            checkoutBtn.disabled = false;
-            setStatus(status, "Esta vista previa todavía no tiene el pago conectado. Cuando Stripe esté activo, este botón te llevará al pago de 39 €. Mientras tanto puedes llamarme o escribirme al 670 713 243.");
+            btn.disabled = false;
+            setStatus(status, "No he podido abrir el pago ahora. Prueba de nuevo en un momento o escríbeme al 670 713 243.");
           });
       });
-    }
+    });
+  }
 
-    if (magicForm) {
-      magicForm.addEventListener("submit", function (event) {
+  function setupMagicLink() {
+    magicForms().forEach(function (form) {
+      if (form.getAttribute("data-lv-magic-bound") === "true") return;
+      form.setAttribute("data-lv-magic-bound", "true");
+      form.addEventListener("submit", function (event) {
         event.preventDefault();
-        var emailInput = magicForm.querySelector('input[type="email"]');
+        var status = statusFor(form);
+        var emailInput = form.querySelector('input[type="email"]');
         var email = emailInput ? String(emailInput.value || "").trim() : "";
         if (!email) {
-          setStatus(status, "Escribe el email con el que compraste la guía.");
+          setStatus(status, "Escribe el correo con el que tienes acceso a la guía.");
           return;
         }
         setStatus(status, "Enviando el enlace de acceso…");
-        fetch(GUIDE_API + "/magic-link", {
+        jsonFetch(GUIDE_API + "/auth/request-link", {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email, guide: guide })
-        })
-          .then(function (response) {
-            return response.json().catch(function () { return {}; }).then(function (data) {
-              return { response: response, data: data };
-            });
+          body: JSON.stringify({
+            email: email,
+            product_slug: PRODUCT_SLUG,
+            redirect: window.location.pathname
           })
+        })
           .then(function (result) {
             var data = result.data || {};
+            if (data.message) {
+              setStatus(status, data.message);
+              return;
+            }
             if (result.response.ok) {
-              setStatus(status, data.message || "Si ese email tiene acceso, te enviaré un enlace. Revisa también la carpeta de spam.");
+              setStatus(status, "Si hay un acceso activo con ese correo, te acabamos de enviar el enlace de acceso.");
               return;
             }
-            if (data.preview || [404, 405, 501, 503].indexOf(result.response.status) !== -1) {
-              setStatus(status, data.message || "El acceso por email aún no está activo en esta vista previa. Si ya hablaste conmigo, escríbeme por WhatsApp al 670 713 243.");
-              return;
-            }
-            setStatus(status, data.message || "No he podido enviar el enlace ahora. Prueba de nuevo o escríbeme al 670 713 243.");
+            setStatus(status, "No he podido enviar el enlace ahora. Prueba de nuevo o escríbeme al 670 713 243.");
           })
           .catch(function () {
-            setStatus(status, "El acceso por email aún no está activo en esta vista previa. Si ya hablaste conmigo, escríbeme por WhatsApp al 670 713 243.");
+            setStatus(status, "No he podido enviar el enlace ahora. Prueba de nuevo o escríbeme al 670 713 243.");
           });
       });
+    });
+  }
+
+  function protectedModule() {
+    var marked = document.body.getAttribute("data-lv-protected-module") ||
+      (document.querySelector("[data-lv-protected-module]") &&
+        document.querySelector("[data-lv-protected-module]").getAttribute("data-lv-protected-module"));
+    if (marked) return marked;
+    var moduleId = document.body.getAttribute("data-module");
+    if (moduleId && Number(moduleId) >= 2) return "modulo-" + moduleId;
+    return "";
+  }
+
+  function lockedZone() {
+    return document.querySelector("[data-guia-locked], [data-lv-protected-module]");
+  }
+
+  function unlockedTarget(zone) {
+    return document.getElementById("lv-unlocked-content") ||
+      (zone && zone.querySelector("#lv-unlocked-content, [data-guia-unlocked]"));
+  }
+
+  function showLockedState() {
+    var zone = lockedZone();
+    if (!zone) return;
+    var loading = zone.querySelector("[data-guia-loading]");
+    var wall = zone.querySelector("[data-guia-wall], .guia-wall");
+    if (loading) loading.hidden = true;
+    if (wall) wall.hidden = false;
+    zone.removeAttribute("data-unlocked");
+  }
+
+  function showLoadingState() {
+    var zone = lockedZone();
+    if (!zone) return;
+    var loading = zone.querySelector("[data-guia-loading]");
+    var wall = zone.querySelector("[data-guia-wall], .guia-wall");
+    if (loading) loading.hidden = false;
+    if (wall) wall.hidden = true;
+  }
+
+  function unlockProtectedContent(html, moduleId) {
+    var zone = lockedZone();
+    var target = unlockedTarget(zone);
+    if (!target) {
+      target = document.createElement("div");
+      target.id = "lv-unlocked-content";
+      target.className = "guia-unlocked-content";
+      target.setAttribute("data-guia-unlocked", "");
+      (zone || document.querySelector(".guia-reader") || document.body).appendChild(target);
     }
+    target.hidden = false;
+    target.innerHTML = sanitizeHtml(html);
+    if (zone) {
+      zone.setAttribute("data-unlocked", "true");
+      var loading = zone.querySelector("[data-guia-loading]");
+      var wall = zone.querySelector("[data-guia-wall], .guia-wall");
+      var fade = zone.querySelector(".guia-fade-wrap");
+      if (loading) loading.hidden = true;
+      if (wall) wall.hidden = true;
+      if (fade) fade.hidden = true;
+    }
+    markModuleUnlocked(moduleId);
+    initUnlockedWidgets(target);
+  }
+
+  function fetchProtectedContent(moduleId) {
+    showLoadingState();
+    return fetch(GUIDE_API + "/content/" + PRODUCT_SLUG + "/" + encodeURIComponent(moduleId), {
+      credentials: "include"
+    }).then(function (response) {
+      if (response.status !== 200) {
+        showLockedState();
+        return;
+      }
+      var type = (response.headers.get("content-type") || "").toLowerCase();
+      if (type.indexOf("application/json") !== -1) {
+        return response.json().then(function (data) {
+          if (data && typeof data.html === "string") {
+            unlockProtectedContent(data.html, moduleId);
+            return;
+          }
+          showLockedState();
+        });
+      }
+      return response.text().then(function (html) {
+        unlockProtectedContent(html, moduleId);
+      });
+    }).catch(function () {
+      showLockedState();
+    });
+  }
+
+  function setupGuideAccess() {
+    if (!onGuiasPath()) return Promise.resolve();
+    setupCheckout();
+    setupMagicLink();
+    if (!onGuidePath()) return Promise.resolve();
+    showPurchaseBanners();
+
+    return jsonFetch(GUIDE_API + "/me", { credentials: "include" })
+      .then(function (result) {
+        var data = result.data || {};
+        if (!isEntitled(data)) {
+          showLockedState();
+          return;
+        }
+        renderAccessBar(emailOf(data));
+        unlockSidebar();
+        var moduleId = protectedModule();
+        if (moduleId) return fetchProtectedContent(moduleId);
+      })
+      .catch(function () {
+        showLockedState();
+      });
   }
 
   ready(function () {
@@ -428,6 +852,6 @@
     setupQuiz();
     setupComplete();
     renderProgress();
-    setupPaywall();
+    setupGuideAccess();
   });
 })();
