@@ -1146,7 +1146,7 @@ img.lv-owl{max-width:100%}
 .guia-compra-banner.is-cancel { border-left-color: var(--guia-line-hover); }
 .guia-compra-banner p { margin: 0; }
 
-.guia-offer { margin: 8px 0 20px; }
+.guia-offer { margin-top: 8px; margin-bottom: 20px; }
 .guia-offer-price {
   display: flex;
   flex-wrap: wrap;
