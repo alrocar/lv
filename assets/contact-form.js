@@ -95,6 +95,13 @@
     });
   }
 
+  function combineMotivo(form) {
+    var prefix = String(form.getAttribute('data-lv-triage-prefix') || '').trim();
+    var motivo = field(form, 'motivo');
+    if (!prefix) return motivo;
+    return motivo ? prefix + ' ' + motivo : prefix;
+  }
+
   function payloadFrom(form, state) {
     var token = state.token;
     if (!token && root.turnstile && state.widgetId != null && typeof root.turnstile.getResponse === 'function') {
@@ -105,7 +112,7 @@
       telefono: field(form, 'telefono'),
       email: field(form, 'email'),
       modalidad: field(form, 'modalidad') || 'Indiferente',
-      motivo: field(form, 'motivo'),
+      motivo: combineMotivo(form),
       website: field(form, 'website'),
       consentimiento: field(form, 'consentimiento') === 'si' ? 'si' : '',
       pagina: root.location.pathname,
@@ -161,6 +168,8 @@
       }).then(function (result) {
         if (result.okHttp && result.body && result.body.ok === true) {
           form.reset();
+          form.removeAttribute('data-lv-triage-prefix');
+          form.dispatchEvent(new Event('lv-contact-reset'));
           setStatus(form,
             '<p>' + SUCCESS + '</p>' +
             '<p><a class="lv-form-whatsapp" href="' + WHATSAPP + '">Si quieres, escríbeme también por WhatsApp</a></p>',
