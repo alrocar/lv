@@ -62,7 +62,8 @@ body.lv-interior{--lv-ink:#30302e;--lv-yellow:#c69a00;--lv-yellow-shadow:#a58000
 .lv-interior .lv-service-note{margin:28px 0;padding:18px 20px;border-left:6px solid var(--lv-yellow);background:#fff}
 .lv-interior .lv-service-page ul,.lv-interior .lv-service-page ol{padding-left:1.2rem}
 .lv-interior .lv-service-page li{margin:0 0 8px}
-.lv-interior .lv-review-list{display:grid;gap:18px;margin:20px 0 10px}
-.lv-interior .lv-review-list blockquote{margin:0;padding:20px;background:#fff;border:2px solid var(--lv-ink)}
+.lv-interior .lv-review-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 10px}
+.lv-interior .lv-review-list figure{margin:0;display:flex;flex-direction:column}
+.lv-interior .lv-review-list blockquote{margin:0;padding:20px;background:#fff;border:2px solid var(--lv-ink);flex:1}
 .lv-interior .lv-review-list figcaption{margin-top:10px;font-size:13px}
-@media(max-width:800px){.lv-interior .lv-service-page{padding-block:32px 10px}.lv-interior .lv-service-grid{grid-template-columns:1fr}.lv-interior .lv-service-lead{font-size:16px}}
+@media(max-width:800px){.lv-interior .lv-service-page{padding-block:32px 10px}.lv-interior .lv-service-grid{grid-template-columns:1fr}.lv-interior .lv-review-list{grid-template-columns:1fr}.lv-interior .lv-service-lead{font-size:16px}}
