@@ -48,8 +48,10 @@ class ConversionTests(unittest.TestCase):
     def test_homepage_keeps_local_h1_and_elevates_online(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
+        self.assertIn("Consulta presencial en La Pobla de Vallbona y sesiones por videollamada.", home)
+        self.assertNotIn("lv-modality-choice", home)
+        self.assertNotIn("Logopedia online desde cualquier lugar", home)
         self.assertIn("Presencial en La Pobla de Vallbona", home)
-        self.assertIn("Logopedia online desde cualquier lugar", home)
         self.assertIn('href="/logopeda-online/"', home)
         for place in [
             "La Pobla de Vallbona",
@@ -144,8 +146,8 @@ class ConversionTests(unittest.TestCase):
         self.assertIn('name="motivo"', contacto)
         self.assertIn("cuéntamelo con tus palabras", contacto)
         self.assertIn("/assets/ayuda-selector.js", contacto)
-        self.assertIn('href="/assets/conversion.css?v=20261224-square"', contacto)
-        self.assertIn('src="/assets/ayuda-selector.js?v=20261224-selector"', contacto)
+        self.assertIn('href="/assets/conversion.css?v=20261224-portada"', contacto)
+        self.assertIn('src="/assets/ayuda-selector.js?v=20261224-portada"', contacto)
         self.assertIn("data-lv-triage-progress", contacto)
         self.assertIn("data-lv-triage-chips", contacto)
         self.assertIn("Empezar de nuevo", contacto)
@@ -163,8 +165,8 @@ class ConversionTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('data-guia-selector-variant="home"', home)
         self.assertIn("¿Para quién buscas ayuda?", home)
-        self.assertIn("/assets/ayuda-selector.js?v=20261224-selector", home)
-        self.assertIn("/assets/ayuda-selector.css?v=20261224-square", home)
+        self.assertIn("/assets/ayuda-selector.js?v=20261224-portada", home)
+        self.assertIn("/assets/ayuda-selector.css?v=20261224-portada", home)
         self.assertEqual(home.count("/assets/mascot/"), 1)
         self.assertNotIn("SELECTOR_RESULTS", (ROOT / "assets/guias.js").read_text(encoding="utf-8"))
         self.assertIn("combineMotivo", script)
