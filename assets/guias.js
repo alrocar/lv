@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  const CHECKOUT_LIVE = false;
   var GUIDE_API = "/api/guias";
   var PRODUCT_SLUG = "habla-18-48-meses";
   var GUIDE_PATH = "/guias/habla-18-48-meses/";
@@ -11,6 +12,9 @@
   var MODULE_COUNT = 6;
   var PAID_MODULES = ["modulo-2", "modulo-3", "modulo-4", "modulo-5", "modulo-6", "imprimibles"];
   var OPEN_ARROW_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
+  var WAITLIST_LABEL = "Avísame cuando salga la guía completa";
+  var WAITLIST_NOTE = "El Módulo 1 es gratuito y ya está abierto. La guía completa abre en breve.";
+  var PURCHASE_LABEL = "Desbloquear guía completa · 29 €";
   var guideEntitled = false;
 
   function ready(fn) {
@@ -553,11 +557,14 @@
   }
 
   function hidePurchasePrompts() {
-    document.querySelectorAll(".guia-offer, a[href='#desbloquear']").forEach(function (el) {
+    document.querySelectorAll(".guia-offer, a[href='#desbloquear'], a[data-guia-live-href]").forEach(function (el) {
       el.hidden = true;
     });
     document.querySelectorAll("[data-guia-checkout]").forEach(function (btn) {
       btn.hidden = true;
+    });
+    document.querySelectorAll("[data-guia-aviso-lanzamiento]").forEach(function (note) {
+      note.hidden = true;
     });
     magicForms().forEach(function (form) {
       form.hidden = true;
@@ -654,11 +661,91 @@
       document.querySelector("[data-guia-paywall-status], [data-lv-paywall-status]");
   }
 
+  function checkoutSlug(btn) {
+    var slug = String((btn && btn.getAttribute("data-guia-checkout")) || "").trim();
+    if (!slug) slug = PRODUCT_SLUG;
+    return slug;
+  }
+
+  function waitlistHref(btn) {
+    var slug = checkoutSlug(btn);
+    if (slug === PRODUCT_SLUG || slug === "guia-habla-18-48") {
+      return "/contacto/?para=bebe&motivo=guia-habla-18-48";
+    }
+    return "/contacto/?motivo=guia-" + encodeURIComponent(slug.replace(/^guia-/, ""));
+  }
+
+  function waitlistNoteHost(btn) {
+    return btn.closest(".guia-wall-actions, .guia-selector-actions, .guia-hero-actions") || btn.parentNode;
+  }
+
+  function ensureWaitlistNote(btn) {
+    var host = waitlistNoteHost(btn);
+    if (!host) return;
+    var scope = btn.closest(".guia-wall, .guia-offer, .guia-selector-card, section") || host.parentNode || document;
+    var note = scope.querySelector("[data-guia-aviso-lanzamiento]");
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "guia-aviso-lanzamiento";
+      note.setAttribute("data-guia-aviso-lanzamiento", "");
+      if (host.nextSibling) host.parentNode.insertBefore(note, host.nextSibling);
+      else host.parentNode.appendChild(note);
+    }
+    note.hidden = false;
+    note.textContent = WAITLIST_NOTE;
+  }
+
+  function applyCheckoutMode() {
+    document.querySelectorAll("[data-guia-live-copy]").forEach(function (el) {
+      if (!el.getAttribute("data-guia-wait-copy")) {
+        el.setAttribute("data-guia-wait-copy", el.innerHTML);
+      }
+      el.innerHTML = CHECKOUT_LIVE
+        ? el.getAttribute("data-guia-live-copy")
+        : el.getAttribute("data-guia-wait-copy");
+    });
+    document.querySelectorAll("[data-guia-live-href]").forEach(function (link) {
+      if (!link.getAttribute("data-guia-wait-href")) {
+        link.setAttribute("data-guia-wait-href", link.getAttribute("href") || "");
+      }
+      if (!link.getAttribute("data-guia-wait-label")) {
+        link.setAttribute("data-guia-wait-label", String(link.textContent || "").trim());
+      }
+      if (CHECKOUT_LIVE) {
+        link.setAttribute("href", link.getAttribute("data-guia-live-href"));
+        link.textContent = link.getAttribute("data-guia-live-label") || PURCHASE_LABEL;
+      } else {
+        link.setAttribute("href", link.getAttribute("data-guia-wait-href"));
+        link.textContent = link.getAttribute("data-guia-wait-label") || WAITLIST_LABEL;
+      }
+    });
+    checkoutButtons().forEach(function (btn) {
+      if (!btn.getAttribute("data-guia-checkout")) {
+        btn.setAttribute("data-guia-checkout", PRODUCT_SLUG);
+      }
+      if (CHECKOUT_LIVE) {
+        btn.textContent = PURCHASE_LABEL;
+        var scope = btn.closest(".guia-wall, .guia-offer, .guia-selector-card, section") || document;
+        scope.querySelectorAll("[data-guia-aviso-lanzamiento]").forEach(function (note) {
+          note.hidden = true;
+        });
+        return;
+      }
+      btn.textContent = WAITLIST_LABEL;
+      ensureWaitlistNote(btn);
+    });
+  }
+
   function setupCheckout() {
+    applyCheckoutMode();
     checkoutButtons().forEach(function (btn) {
       if (btn.getAttribute("data-lv-checkout-bound") === "true") return;
       btn.setAttribute("data-lv-checkout-bound", "true");
       btn.addEventListener("click", function () {
+        if (!CHECKOUT_LIVE) {
+          window.location.href = waitlistHref(btn);
+          return;
+        }
         var status = statusFor(btn);
         btn.disabled = true;
         setStatus(status, "Preparando el pago…");

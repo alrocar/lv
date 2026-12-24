@@ -1229,6 +1229,13 @@ img.lv-owl{max-width:100%}
   font: 13px/1.5 var(--guia-body);
   color: var(--guia-muted);
 }
+.guia-aviso-lanzamiento {
+  margin: 12px 0 0;
+  font: 14px/1.5 var(--guia-body);
+  color: #30302e;
+  border-radius: 0;
+}
+.guia-aviso-lanzamiento[hidden] { display: none !important; }
 .guia-biblio-badge {
   display: inline-flex;
   margin: 0 0 12px;
