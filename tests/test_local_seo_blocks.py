@@ -30,6 +30,7 @@ EDITED_COPY_PAGES = [
     "deglucion/index.html",
     "logopeda-infantil-valencia/index.html",
     "logopeda-online/index.html",
+    "logopeda-voz/index.html",
     "contacto/index.html",
     "logopeda-laura-vidal-pastor/index.html",
     "citaprevia/index.html",
@@ -44,6 +45,13 @@ EDITED_COPY_PAGES = [
     "glosario/mi-hijo-tiene-la-voz-ronca/index.html",
     "glosario/mi-hijo-escribe-al-reves/index.html",
     "glosario/habla-muy-rapido-y-no-se-le-entiende/index.html",
+    "glosario/mi-hijo-tiene-la-lengua-pegada/index.html",
+    "glosario/arrastra-las-palabras-al-hablar/index.html",
+    "glosario/lee-pero-no-entiende-lo-que-lee/index.html",
+    "glosario/mi-hijo-habla-gangoso/index.html",
+    "glosario/mi-hijo-no-mastica-la-comida/index.html",
+    "glosario/mi-hijo-no-entiende-cuando-le-hablo/index.html",
+    "glosario/apraxia-del-habla-infantil/index.html",
 ]
 
 
@@ -127,6 +135,7 @@ class LocalSeoBlockTests(unittest.TestCase):
             "dano-cerebral-ictus/index.html",
             "logopeda-infantil-valencia/index.html",
             "logopeda-online/index.html",
+            "logopeda-voz/index.html",
         ]:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('<meta name="description"', source, name)
@@ -241,6 +250,7 @@ class LocalSeoBlockTests(unittest.TestCase):
             ("deglucion/index.html", "miofuncional"),
             ("logopeda-infantil-valencia/index.html", "La Pobla de Vallbona"),
             ("logopeda-online/index.html", "online"),
+            ("logopeda-voz/index.html", "disfonía"),
         ]:
             source = (ROOT / name).read_text(encoding="utf-8")
             parser = HeadingParser()
@@ -273,6 +283,48 @@ class LocalSeoBlockTests(unittest.TestCase):
         self.assertEqual(parser.h1, 1)
         self.assertIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
         self.assertIn("L’Eliana", home)
+        self.assertIn('href="/logopeda-voz/"', home)
+
+    def test_wave_2_glossary_and_voice_page_are_in_sitemap_and_index(self):
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        glossary = (ROOT / "glosario/index.html").read_text(encoding="utf-8")
+        urls = [
+            "https://logopedavalencia.com/logopeda-voz/",
+            "https://logopedavalencia.com/glosario/mi-hijo-tiene-la-lengua-pegada/",
+            "https://logopedavalencia.com/glosario/arrastra-las-palabras-al-hablar/",
+            "https://logopedavalencia.com/glosario/lee-pero-no-entiende-lo-que-lee/",
+            "https://logopedavalencia.com/glosario/mi-hijo-habla-gangoso/",
+            "https://logopedavalencia.com/glosario/mi-hijo-no-mastica-la-comida/",
+            "https://logopedavalencia.com/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
+            "https://logopedavalencia.com/glosario/apraxia-del-habla-infantil/",
+        ]
+        for url in urls:
+            self.assertIn(url, sitemap)
+        for href in [
+            "/logopeda-voz/",
+            "/glosario/mi-hijo-tiene-la-lengua-pegada/",
+            "/glosario/arrastra-las-palabras-al-hablar/",
+            "/glosario/lee-pero-no-entiende-lo-que-lee/",
+            "/glosario/mi-hijo-habla-gangoso/",
+            "/glosario/mi-hijo-no-mastica-la-comida/",
+            "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
+            "/glosario/apraxia-del-habla-infantil/",
+        ]:
+            self.assertIn(f'href="{href}"', glossary)
+        voice = (ROOT / "logopeda-voz/index.html").read_text(encoding="utf-8")
+        self.assertIn("Mas Camarena", voice)
+        self.assertIn("Hola, ¿hablamos?", voice)
+        self.assertIn("Getradio.tv", voice)
+        self.assertIn('href="/glosario/me-quedo-afonico-a-menudo/"', voice)
+        self.assertIn('href="/glosario/mi-hijo-tiene-la-voz-ronca/"', voice)
+        self.assertIn('href="/logopeda-online/"', voice)
+        self.assertIn('href="/contacto/"', voice)
+        adult = (ROOT / "glosario/me-quedo-afonico-a-menudo/index.html").read_text(encoding="utf-8")
+        child = (ROOT / "glosario/mi-hijo-tiene-la-voz-ronca/index.html").read_text(encoding="utf-8")
+        online = (ROOT / "logopeda-online/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/logopeda-voz/"', adult)
+        self.assertIn('href="/logopeda-voz/"', child)
+        self.assertIn('href="/logopeda-voz/"', online)
 
     def test_infantil_and_online_pages_are_local_service_pages(self):
         infantil = (ROOT / "logopeda-infantil-valencia/index.html").read_text(encoding="utf-8")
