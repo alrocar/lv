@@ -13,8 +13,11 @@
   --plum: #30302e;
   --paper: #fcfcf8;
   --line: #c8c8bf;
-  --yellow: #c69a00;
-  --yellow-shadow: #a58000;
+  --yellow: #f2b705;
+  --yellow-hover: #e0a800;
+  --yellow-shadow: #d99b00;
+  --yellow-text: #8f6200;
+  --yellow-wash: #fdf8e6;
   --long-shadow: 100px;
   --serif: 'Work Sans', Arial, sans-serif;
   background: var(--paper);
@@ -96,6 +99,7 @@
   box-shadow: 5px 5px 0 var(--yellow-shadow);
 }
 .option-identity .button:hover { background: #45453f; }
+.option-identity .nav-contact:hover { background: var(--yellow); color: #111111; border-color: var(--yellow-hover); }
 .option-identity .text-link { font-weight: 700; }
 .option-identity .portrait {
   align-self: center;
@@ -136,7 +140,7 @@
 .option-identity .service-grid { gap: 0; border: 2px solid var(--ink); }
 .option-identity .service-card { border: 0; border-right: 2px solid var(--ink); border-radius: 0; background: transparent; padding: 30px 26px; }
 .option-identity .service-card:last-child { border-right: 0; }
-.option-identity .card-number { color: var(--ink); font-size: 10px; letter-spacing: 1px; border-bottom: 7px solid var(--yellow); padding-bottom: 9px; align-self: flex-start; }
+.option-identity .card-number { color: var(--ink); font-size: 10px; letter-spacing: 1px; border-bottom: 7px solid var(--yellow-shadow); padding-bottom: 9px; align-self: flex-start; }
 .option-identity .service-card h3 { font-size: 26px; line-height: 1.2; letter-spacing: -1px; }
 .option-identity .service-card a { font-size: 13px; border-color: var(--line); }
 .option-identity .about { background: #efefe7; border-block: 2px solid var(--ink); padding-block: 64px; }
@@ -144,7 +148,7 @@
 .option-identity .values span { border: 1px solid var(--ink); border-radius: 0; background: var(--yellow); font-weight: 650; color: var(--ink); }
 .option-identity .review-grid { gap: 40px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .option-identity blockquote { font-family: 'Work Sans', Arial, sans-serif; font-size: 25px; line-height: 1.4; letter-spacing: -.6px; }
-.option-identity .review-grid figure { border-bottom: 6px solid var(--yellow); }
+.option-identity .review-grid figure { border-bottom: 6px solid var(--yellow-shadow); }
 .option-identity .visit { border: 2px solid var(--ink); border-radius: 0; background: #fff; box-shadow: 12px 12px 0 var(--yellow-shadow); margin-bottom: 85px; }
 .option-identity .modalities article>span { background: var(--yellow); color: var(--ink); font-family: 'Work Sans', Arial, sans-serif; font-size: 12px; padding: 6px 8px; height: fit-content; }
 .option-identity .modalities h3 { font-size: 23px; letter-spacing: -.6px; }
@@ -190,7 +194,7 @@
 }
 /* Reviews and location follow the same square, high-contrast identity. */
 .option-identity .google-rating { display: inline-flex; align-items: center; gap: 18px; color: var(--ink); text-decoration: none; margin-top: 5px; }
-.option-identity .google-rating strong { font-family: 'Work Sans', Arial, sans-serif; font-size: 30px; letter-spacing: -1px; border-bottom: 6px solid var(--yellow); }
+.option-identity .google-rating strong { font-family: 'Work Sans', Arial, sans-serif; font-size: 30px; letter-spacing: -1px; border-bottom: 6px solid var(--yellow-shadow); }
 .option-identity .google-rating>span { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .option-identity .review-grid { row-gap: 34px; }
 .option-identity .review-grid figure { display: flex; flex-direction: column; padding: 0 0 25px; }

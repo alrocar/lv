@@ -104,8 +104,14 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("#f8f8f6", css)
         self.assertIn("max-width: 720px", css)
         self.assertIn("#f2b705", css)
+        self.assertIn("rgba(217, 155, 0, 0.45)", css)
+        self.assertIn("guia-module-card.is-start", css)
+        self.assertIn("guia-icon-btn.is-locked", css)
+        self.assertIn("border-left-color: var(--guia-bar)", css)
         self.assertNotIn("border-radius: 12px", css)
         self.assertNotIn("border-radius: 10px", css)
+        self.assertIn("guia-module-card is-start", landing)
+        self.assertIn("guia-rail-badge", module1)
 
 
 if __name__ == "__main__":
