@@ -517,7 +517,12 @@
   }
 
   function isEntitled(data) {
-    return Boolean(data && data.authenticated === true && entitlementsOf(data).indexOf(PRODUCT_SLUG) !== -1);
+    if (!data || data.authenticated !== true) return false;
+    return entitlementsOf(data).some(function (item) {
+      if (typeof item === "string") return item === PRODUCT_SLUG;
+      if (!item || typeof item !== "object") return false;
+      return item.product_slug === PRODUCT_SLUG && (!item.status || item.status === "active");
+    });
   }
 
   function emailOf(data) {
@@ -570,6 +575,18 @@
     });
     document.querySelectorAll(".guia-icon-btn.is-locked").forEach(function (icon) {
       icon.classList.remove("is-locked");
+    });
+  }
+
+  function hidePurchasePrompts() {
+    document.querySelectorAll(".guia-offer, a[href='#desbloquear']").forEach(function (el) {
+      el.hidden = true;
+    });
+    document.querySelectorAll("[data-guia-checkout]").forEach(function (btn) {
+      btn.hidden = true;
+    });
+    magicForms().forEach(function (form) {
+      form.hidden = true;
     });
   }
 
@@ -836,6 +853,7 @@
         }
         renderAccessBar(emailOf(data));
         unlockSidebar();
+        hidePurchasePrompts();
         var moduleId = protectedModule();
         if (moduleId) return fetchProtectedContent(moduleId);
       })
