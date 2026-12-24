@@ -35,7 +35,7 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertIn('href="/assets/guias.css', source, name)
             self.assertIn('src="/assets/measurement.js"', source, name)
             self.assertIn('href="/politica-de-cookies/"', source, name)
-            self.assertIn("← logopedavalencia.com", source, name)
+            self.assertIn("logopedavalencia.com ↗", source, name)
             self.assertIn('class="guia-topbar"', source, name)
             self.assertIn('class="guia-footer"', source, name)
             self.assertNotIn('class="lv-header"', source, name)
@@ -101,8 +101,11 @@ class GuiasSliceTests(unittest.TestCase):
         css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
         self.assertNotIn("box-shadow: 8px 8px 0 #a58000", css)
         self.assertNotIn("2px solid #30302e", css)
-        self.assertIn("#fbf8ee", css)
-        self.assertIn("max-width: 68ch", css)
+        self.assertIn("#f8f8f6", css)
+        self.assertIn("max-width: 720px", css)
+        self.assertIn("#f2b705", css)
+        self.assertNotIn("border-radius: 12px", css)
+        self.assertNotIn("border-radius: 10px", css)
 
 
 if __name__ == "__main__":

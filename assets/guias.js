@@ -49,12 +49,14 @@
   function setupDrawer() {
     var toggle = document.querySelector("[data-guia-nav-toggle]");
     var sidebar = document.querySelector("[data-guia-sidebar]");
+    var backdrop = document.querySelector("[data-guia-drawer-backdrop]");
     if (!toggle || !sidebar) return;
 
     function setOpen(open) {
       sidebar.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "Cerrar" : "Módulos";
+      if (backdrop) backdrop.classList.toggle("is-open", open);
+      document.body.style.overflow = open && window.matchMedia("(max-width: 959px)").matches ? "hidden" : "";
     }
 
     toggle.addEventListener("click", function () {
@@ -63,14 +65,38 @@
     sidebar.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () { setOpen(false); });
     });
+    if (backdrop) {
+      backdrop.addEventListener("click", function () { setOpen(false); });
+    }
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") setOpen(false);
     });
-    document.addEventListener("click", function (event) {
-      if (!sidebar.classList.contains("is-open")) return;
-      if (sidebar.contains(event.target) || toggle.contains(event.target)) return;
-      setOpen(false);
+  }
+
+  function setupSpy() {
+    var links = document.querySelectorAll("[data-guia-spy] a[href^='#']");
+    if (!links.length) return;
+    var sections = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      var section = document.getElementById(id);
+      if (section) sections.push({ id: id, el: section, link: link });
     });
+    if (!sections.length) return;
+
+    function paint() {
+      var current = sections[0].id;
+      var offset = 80;
+      sections.forEach(function (item) {
+        if (item.el.getBoundingClientRect().top - offset <= 0) current = item.id;
+      });
+      links.forEach(function (link) {
+        link.classList.toggle("is-active", link.getAttribute("href") === "#" + current);
+      });
+    }
+
+    window.addEventListener("scroll", paint, { passive: true });
+    paint();
   }
 
   var PROGRESS_KEY = "lv_guia_habla_progreso";
@@ -107,10 +133,7 @@
       bar.style.width = pct + "%";
     });
     document.querySelectorAll("[data-guia-progress-label]").forEach(function (label) {
-      var compact = label.hasAttribute("data-guia-progress-compact");
-      label.textContent = compact
-        ? done + "/" + MODULE_COUNT
-        : done + " de " + MODULE_COUNT + " módulos completados";
+      label.textContent = done + "/" + MODULE_COUNT + " completados";
     });
     document.querySelectorAll("[data-module-link]").forEach(function (link) {
       var id = link.getAttribute("data-module-link");
@@ -256,6 +279,8 @@
     if (state) state.textContent = "Desbloqueado";
     link.setAttribute("data-unlocked", "true");
     link.classList.remove("is-locked");
+    var lock = link.querySelector(".guia-lock");
+    if (lock) lock.remove();
   }
 
   function readContentPayload(response) {
@@ -398,6 +423,7 @@
   ready(function () {
     setupTriage();
     setupDrawer();
+    setupSpy();
     setupChallenge();
     setupQuiz();
     setupComplete();
