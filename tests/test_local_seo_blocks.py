@@ -169,23 +169,33 @@ class LocalSeoBlockTests(unittest.TestCase):
         dislalia = (ROOT / "dislalia/index.html").read_text(encoding="utf-8")
         self.assertIn("<title>Logopeda dislalia: si tu hijo no pronuncia la r o la s · La Pobla de Vallbona</title>", dislalia)
         self.assertIn("<h1>Dislalia: cuando tu hijo no pronuncia bien la r, la s u otros sonidos</h1>", dislalia)
-        self.assertIn("Muy buena profesional con una perfecta valoración, y con unos resultados satisfactorios.", dislalia)
-        self.assertIn("Buena atención, profesionalidad y experiencia", dislalia)
+        self.assertIn("Opiniones sobre pronunciación y dislalias", dislalia)
+        self.assertIn("Estamos muy agradecidos por la ayuda que Laura ha brindado a nuestro hijo para mejorar su pronunciación de la letra “R”. Ella es muy profesional, y lo mejor de todo es que vimos resultados en poco tiempo.", dislalia)
+        self.assertIn("Lleve a mi hijo de 5 años por dislalias tras una intervención de frenillo y en pocas sesiones se notó muchísimo la evolución. Ademas iba muy contento gracias a la metodología de aprendizaje mediante el juego, compartiendo lo que realizaban en la sesion para poder complementarlo en casa.", dislalia)
+        self.assertIn("Rafael C.", dislalia)
+        self.assertIn("Lorena Bayarri", dislalia)
         self.assertIn('href="/logopeda-infantil-valencia/"', dislalia)
         self.assertIn('href="/pronunciar-la-r-de-adultos/"', dislalia)
 
         dislexia = (ROOT / "que-es-la-dislexia/index.html").read_text(encoding="utf-8")
         self.assertIn("<title>Logopeda dislexia y lectoescritura · La Pobla de Vallbona y Camp de Túria</title>", dislexia)
         self.assertIn("<h1>Dislexia y lectoescritura: logopeda en La Pobla de Vallbona</h1>", dislexia)
-        self.assertIn("Una gran logopeda, conectó con mi hijo a la primera y le ayudó muchísimo.", dislexia)
-        self.assertIn("Ademas, está ganando confianza y mayor enfoque en sus estudios.", dislexia)
+        self.assertIn("Opiniones sobre dislexia y lectoescritura", dislexia)
+        self.assertIn("Muy contenta de haber encontrado a Laura y que esté ayudando a mi hijo con la lectoescritura. Él va encantado a sus clases y se divierte mientras aprende.", dislexia)
+        self.assertIn("Laura ha prestado un servicio muy profesional y de trato cercano, en el análisis y tutoría para tratar dislexia y discalculo de nuestra hija. Ademas está ganando confianza y mayor enfoque en sus estudios. Muchas gracias!", dislexia)
+        self.assertIn("Diana Boix Perez", dislexia)
+        self.assertIn("Mike Goodstadt", dislexia)
         self.assertNotIn("Feb 1, 2013", dislexia)
         self.assertNotIn('"@type": "Article"', dislexia)
 
         deglucion = (ROOT / "deglucion/index.html").read_text(encoding="utf-8")
         self.assertIn("<title>Logopeda deglución atípica y terapia miofuncional · La Pobla de Vallbona</title>", deglucion)
         self.assertIn("<h1>Deglución atípica y terapia miofuncional en niños y adultos</h1>", deglucion)
-        self.assertIn("Excelente profesional con mucha experiencia y una gran dedicación. Apasionada de su trabajo. Enhorabuena.", deglucion)
+        self.assertIn("Opiniones sobre deglución y mordida abierta", deglucion)
+        self.assertIn("Gran profesional, nos la recomendó el odontopediatra, nos dijo que era lo mejorcito de Valencia, mi hija tenía mordida abierta. Vimos resultados enseguida, de hecho el tratamiento fue más corto de lo esperado.", deglucion)
+        self.assertIn("Excelente profesional como mucha experiencia y una gran dedicación. Apasionada de su trabajo. Enhorabuena.", deglucion)
+        self.assertIn("Mariana", deglucion)
+        self.assertIn("Raga Ortodoncia Valencia", deglucion)
         self.assertIn('href="/dano-cerebral-ictus/"', deglucion)
         self.assertIn('href="/disfagia-orofaringea-en-logopedia/"', deglucion)
         self.assertIn('href="/como-mejorar-deglucion-hijo/"', deglucion)
@@ -196,6 +206,11 @@ class LocalSeoBlockTests(unittest.TestCase):
         self.assertIn("tratamiento de la tartamudez en adultos", tartamudez)
         self.assertIn("¿La tartamudez tiene cura?", tartamudez)
         self.assertIn('href="/7-claves-para-hablarle-a-un-nino-con-disfemia/"', tartamudez)
+        self.assertIn("Lo que dicen quienes han trabajado conmigo", tartamudez)
+        self.assertIn("Laura es una gran profesional. Tiene un trato muy cercano y sabe cómo hacer que las personas a las que ayuda se sientan cómodas desde el primer momento. Se nota muchísimo que disfruta su trabajo.", tartamudez)
+        self.assertIn("Es muy profesional y no alarga las sesiones más de lo necesario.", tartamudez)
+        self.assertIn("Juan Martínez", tartamudez)
+        self.assertIn("David Mena Bellod", tartamudez)
 
         for name in [
             "dislalia/index.html",
@@ -284,6 +299,11 @@ class LocalSeoBlockTests(unittest.TestCase):
         self.assertIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
         self.assertIn("L’Eliana", home)
         self.assertIn('href="/logopeda-voz/"', home)
+        self.assertIn("Vasilisa C", home)
+        self.assertIn("Arturo Argilés Casasús", home)
+        self.assertIn("Mariana", home)
+        self.assertIn("Ver las 45 reseñas en Google Maps (4,9 ★)", home)
+        self.assertNotIn("AggregateRating", home)
 
     def test_wave_2_glossary_and_voice_page_are_in_sitemap_and_index(self):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -319,6 +339,11 @@ class LocalSeoBlockTests(unittest.TestCase):
         self.assertIn('href="/glosario/mi-hijo-tiene-la-voz-ronca/"', voice)
         self.assertIn('href="/logopeda-online/"', voice)
         self.assertIn('href="/contacto/"', voice)
+        self.assertIn("Opiniones sobre voz y exposiciones", voice)
+        self.assertIn("Antes me quedaba afónico cuando tenía que dar clase, así que consulté a Laura y me trató genial. Empezamos con un análisis de situación y poco a poco fuimos haciendo ejercicios de respiración y de vocalización. […] el resultado ha sido inmejorable.", voice)
+        self.assertIn("Laura es una gran profesional. Es de gran ayuda a la hora de mejorar las exposiciones en el caso de que te estés preparando una oposición.", voice)
+        self.assertIn("Arturo Argilés Casasús", voice)
+        self.assertIn("Helio Navarro", voice)
         adult = (ROOT / "glosario/me-quedo-afonico-a-menudo/index.html").read_text(encoding="utf-8")
         child = (ROOT / "glosario/mi-hijo-tiene-la-voz-ronca/index.html").read_text(encoding="utf-8")
         online = (ROOT / "logopeda-online/index.html").read_text(encoding="utf-8")
@@ -335,14 +360,22 @@ class LocalSeoBlockTests(unittest.TestCase):
         self.assertIn('href="/que-es-la-dislexia/"', infantil)
         self.assertIn('href="/deglucion/"', infantil)
         self.assertIn('href="/tartamudez-2/"', infantil)
-        self.assertIn("Una gran logopeda, conectó con mi hijo a la primera y le ayudó muchísimo.", infantil)
-        self.assertIn("Muy buena profesional con una perfecta valoración, y con unos resultados satisfactorios.", infantil)
+        self.assertIn("Opiniones de familias", infantil)
+        self.assertIn("Nuestro hijo tenía un retraso en el desarrollo del lenguaje y le costaba expresar y formular sus pensamientos con palabras. Gracias al trabajo de Laura, en solo un año ha conseguido avanzar muchísimo y ahora habla con mucha más fluidez y confianza.", infantil)
+        self.assertIn("Su atención ha sido siempre muy cercana y personalizada, incluso antes de la primera consulta, con varias llamadas de teléfono para orientarnos y resolver dudas de forma totalmente desinteresada. […] mi hijo ha acudido siempre contento y motivado.", infantil)
+        self.assertIn("Vasilisa C", infantil)
+        self.assertIn("Reyes Ribelles", infantil)
         self.assertNotIn("Parkinson", infantil)
         self.assertNotIn('"@type": "Article"', infantil)
         self.assertNotIn("post-meta", infantil)
 
         online = (ROOT / "logopeda-online/index.html").read_text(encoding="utf-8")
         self.assertIn("<h1>Logopeda online para adultos y familias</h1>", online)
+        self.assertIn("Lo que dicen quienes han trabajado conmigo", online)
+        self.assertIn("La llame para hacerle una consulta sobre dudas que teníamos para un tratamiento.Su explicación y dedicación fueron excelentes. Gracias", online)
+        self.assertIn("Es muy profesional y no alarga las sesiones más de lo necesario.", online)
+        self.assertIn("rocio lopez", online)
+        self.assertIn("David Mena Bellod", online)
         self.assertIn("tres escalones", online)
         self.assertNotIn("tan efectiva como la presencial", online)
         self.assertNotIn("evidencia científica", online)
@@ -363,6 +396,34 @@ class LocalSeoBlockTests(unittest.TestCase):
             parser.feed(source)
             self.assertEqual(parser.h1, 1, name)
             self.assertNotIn("Parkinson - ¿Un logopeda me puede ayudar?", source, name)
+
+    def test_service_pages_link_verified_google_maps_reviews(self):
+        maps = "https://www.google.com/maps/place/?q=place_id:ChIJJyhQw7ZfcEARi4mSMObq2q8"
+        pages = {
+            "logopeda-infantil-valencia/index.html": "Opiniones de familias",
+            "dislalia/index.html": "Opiniones sobre pronunciación y dislalias",
+            "que-es-la-dislexia/index.html": "Opiniones sobre dislexia y lectoescritura",
+            "deglucion/index.html": "Opiniones sobre deglución y mordida abierta",
+            "dano-cerebral-ictus/index.html": "Opiniones sobre daño cerebral, ictus y disfagia",
+            "logopeda-voz/index.html": "Opiniones sobre voz y exposiciones",
+            "tartamudez-2/index.html": "Lo que dicen quienes han trabajado conmigo",
+            "logopeda-online/index.html": "Lo que dicen quienes han trabajado conmigo",
+        }
+        ictus = (ROOT / "dano-cerebral-ictus/index.html").read_text(encoding="utf-8")
+        self.assertIn("Mi padre sufrio un infarto celebral y se quedo sin habla y con difagia, estamos agradecidos con Laura Vidal porque puedo recuperar su problema de difagia y poder comer comidas solidas, ya que antes tenia que ser todo triturado.", ictus)
+        self.assertIn("Logopeda especializada en tratamientos con pacientes afectados de Ictus. Colaboradora con la Asociación de Afectados de Ictus de la Comunidad Valenciana ADAI CV.", ictus)
+        self.assertIn("Talleres Gallego Higuero", ictus)
+        self.assertIn("Juan Manuel Mondéjar", ictus)
+        for name, title in pages.items():
+            source = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(title, source, name)
+            self.assertIn('class="lv-review-list"', source, name)
+            self.assertIn("<blockquote>", source, name)
+            self.assertIn("<figcaption>", source, name)
+            self.assertIn(maps, source, name)
+            self.assertIn("Ver las 45 reseñas en Google Maps (4,9 ★)", source, name)
+            self.assertNotIn("AggregateRating", source, name)
+            self.assertEqual(source.count("<blockquote>"), 2, name)
 
     def test_edited_copy_avoids_banned_marketing_phrases(self):
         for name in EDITED_COPY_PAGES:
