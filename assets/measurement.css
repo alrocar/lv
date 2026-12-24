@@ -12,7 +12,7 @@ body.lv-consent-open { padding-bottom: 240px; }
   color: #30302e;
   border-top: 2px solid #30302e;
   box-shadow: 0 -8px 0 #d99b00;
-  font: 15px/1.55 Arial, system-ui, sans-serif;
+  font: 15px/1.55 Arial, Helvetica, sans-serif;
 }
 .lv-consent[hidden] { display: none !important; }
 .lv-consent-inner {

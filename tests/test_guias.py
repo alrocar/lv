@@ -114,11 +114,11 @@ class GuiasSliceTests(unittest.TestCase):
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
         self.assertIn('src="/assets/guias.js?v=20261224-selector"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261224-selector"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261224-square"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('src="/assets/guias.js?v=20261224-selector"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261224-selector"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261224-square"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -220,8 +220,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("guia-module-card.is-start", css)
         self.assertIn("guia-icon-btn.is-locked", css)
         self.assertIn("border-left-color: var(--guia-bar)", css)
-        self.assertIn("border-radius: 12px", css)
-        self.assertIn("border-radius: 10px", css)
+        self.assertNotIn("border-radius: 12px", css)
+        self.assertNotIn("border-radius: 10px", css)
         self.assertIn(".lv-atajo", css)
         self.assertIn(".lv-compare-card", css)
         self.assertIn(".lv-onepager", css)
@@ -263,6 +263,56 @@ class GuiasSliceTests(unittest.TestCase):
         selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
         self.assertIn("por videollamada", selector)
         self.assertIn("las 4 fichas imprimibles en A4 (incluida la hoja resumen en una página)", script)
+
+    def test_editorial_square_cards_drop_left_accent_bars(self):
+        import re
+
+        sheets = [
+            "assets/guias.css",
+            "assets/ayuda-selector.css",
+            "assets/conversion.css",
+            "assets/interiors.css",
+            "assets/home.css",
+        ]
+        for name in sheets:
+            css = (ROOT / name).read_text(encoding="utf-8")
+            self.assertNotRegex(css, r"border-left:\s*[34]px\s+solid", name)
+            for radius in re.findall(r"border-radius:\s*([^;}{]+)", css):
+                value = radius.strip()
+                self.assertIn(value, {"0", "0!important", "50%"}, f"{name}: {value}")
+        guias = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        self.assertIn(".lv-atajo {\n  background: #fffcf0;\n  border-top: 4px solid #111111;", guias)
+        self.assertIn(".lv-compare-avoid {\n  padding: 14px 16px;\n  background: #fafaf8;\n  border-bottom: 2px solid #111111;", guias)
+        self.assertIn(".lv-compare-try {\n  padding: 16px;\n  background: #fffdf5;", guias)
+        self.assertIn("background: #111111;\n  color: #ffffff;", guias)
+        self.assertIn("background: #F2B705;\n  color: #111111;", guias)
+        self.assertNotIn("border-left: 4px solid #F2B705", guias)
+        self.assertNotIn("border-left: 3px solid #F2B705", guias)
+        self.assertIn(".guia-rail-cta img {\n  width: 40px;\n  height: 40px;\n  object-fit: contain;\n  border-radius: 50%;", guias)
+        interiors = (ROOT / "assets/interiors.css").read_text(encoding="utf-8")
+        self.assertNotIn("border-left:6px solid", interiors)
+        self.assertIn("border-top:4px solid var(--lv-ink)", interiors)
+
+    def test_shared_typography_avoids_georgia_and_system_ui(self):
+        sheets = [
+            "assets/home.css",
+            "assets/identity.css",
+            "assets/ayuda-selector.css",
+            "assets/guias.css",
+            "assets/interiors.css",
+            "assets/conversion.css",
+            "assets/measurement.css",
+        ]
+        for name in sheets:
+            css = (ROOT / name).read_text(encoding="utf-8")
+            self.assertNotIn("Georgia", css, name)
+            self.assertNotIn("system-ui", css, name)
+        selector = (ROOT / "assets/ayuda-selector.css").read_text(encoding="utf-8")
+        self.assertIn('"Work Sans", "LV Work Sans", Arial, sans-serif', selector)
+        self.assertIn("Arial, Helvetica, sans-serif", selector)
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/assets/identity.css?v=20261224-square"', home)
+        self.assertNotIn("También online.", home)
 
 
 if __name__ == "__main__":
