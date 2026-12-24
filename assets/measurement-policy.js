@@ -12,6 +12,7 @@
     '/dislalia/': 'services',
     '/disartria/': 'services',
     '/deglucion/': 'services',
+    '/que-es-la-dislexia/': 'services',
     '/aviso-legal/': 'legal',
     '/politica-de-cookies/': 'legal'
   });

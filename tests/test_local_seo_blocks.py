@@ -25,6 +25,9 @@ BANNED = [
 EDITED_COPY_PAGES = [
     "tartamudez-2/index.html",
     "dano-cerebral-ictus/index.html",
+    "dislalia/index.html",
+    "que-es-la-dislexia/index.html",
+    "deglucion/index.html",
     "contacto/index.html",
     "logopeda-laura-vidal-pastor/index.html",
     "citaprevia/index.html",
@@ -139,6 +142,70 @@ class LocalSeoBlockTests(unittest.TestCase):
                 problems.append(f"canonical {loc} -> {canon}")
         self.assertEqual(problems, [])
 
+    def test_rebuilt_service_pages_keep_titles_reviews_and_local_facts(self):
+        dislalia = (ROOT / "dislalia/index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Logopeda dislalia: si tu hijo no pronuncia la r o la s · La Pobla de Vallbona</title>", dislalia)
+        self.assertIn("<h1>Dislalia: cuando tu hijo no pronuncia bien la r, la s u otros sonidos</h1>", dislalia)
+        self.assertIn("Muy buena profesional con una perfecta valoración, y con unos resultados satisfactorios.", dislalia)
+        self.assertIn("Buena atención, profesionalidad y experiencia", dislalia)
+        self.assertIn('href="/logopeda-infantil-valencia/"', dislalia)
+        self.assertIn('href="/pronunciar-la-r-de-adultos/"', dislalia)
+
+        dislexia = (ROOT / "que-es-la-dislexia/index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Logopeda dislexia y lectoescritura · La Pobla de Vallbona y Camp de Túria</title>", dislexia)
+        self.assertIn("<h1>Dislexia y lectoescritura: logopeda en La Pobla de Vallbona</h1>", dislexia)
+        self.assertIn("Una gran logopeda, conectó con mi hijo a la primera y le ayudó muchísimo.", dislexia)
+        self.assertIn("Ademas, está ganando confianza y mayor enfoque en sus estudios.", dislexia)
+        self.assertNotIn("Feb 1, 2013", dislexia)
+        self.assertNotIn('"@type": "Article"', dislexia)
+
+        deglucion = (ROOT / "deglucion/index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Logopeda deglución atípica y terapia miofuncional · La Pobla de Vallbona</title>", deglucion)
+        self.assertIn("<h1>Deglución atípica y terapia miofuncional en niños y adultos</h1>", deglucion)
+        self.assertIn("Excelente profesional con mucha experiencia y una gran dedicación. Apasionada de su trabajo. Enhorabuena.", deglucion)
+        self.assertIn('href="/dano-cerebral-ictus/"', deglucion)
+        self.assertIn('href="/disfagia-orofaringea-en-logopedia/"', deglucion)
+        self.assertIn('href="/como-mejorar-deglucion-hijo/"', deglucion)
+
+        tartamudez = (ROOT / "tartamudez-2/index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Logopeda de tartamudez en adultos y niños</h1>", tartamudez)
+        self.assertIn("mi hijo de 3 o 4 años tartamudee", tartamudez)
+        self.assertIn("tratamiento de la tartamudez en adultos", tartamudez)
+        self.assertIn("¿La tartamudez tiene cura?", tartamudez)
+        self.assertIn('href="/7-claves-para-hablarle-a-un-nino-con-disfemia/"', tartamudez)
+
+        for name in [
+            "dislalia/index.html",
+            "que-es-la-dislexia/index.html",
+            "deglucion/index.html",
+            "tartamudez-2/index.html",
+        ]:
+            source = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("Carrer de les Penyes, 46185 La Pobla de Vallbona", source, name)
+            self.assertIn("Maravisa", source, name)
+            self.assertIn("Montesano", source, name)
+            self.assertNotIn("1B", source, name)
+            self.assertNotIn("primera consulta", source.lower(), name)
+
+    def test_cluster_posts_link_to_rebuilt_service_pages(self):
+        for name in [
+            "dislexia/index.html",
+            "dislexia-mejorar-ortografia/index.html",
+            "que-es-la-conciencia-fonologica/index.html",
+            "juegos-para-ninos-con-dislexia/index.html",
+        ]:
+            source = (ROOT / name).read_text(encoding="utf-8")
+            body = source.split('class="entry-content"', 1)[1]
+            self.assertIn('href="/que-es-la-dislexia/"', body, name)
+        for name in [
+            "como-mejorar-deglucion-hijo/index.html",
+            "pildora-de-logopedia-25-el-logopeda-y-el-dentista/index.html",
+            "pildora-de-logopedia-29-come-chicles/index.html",
+        ]:
+            source = (ROOT / name).read_text(encoding="utf-8")
+            body = source.split('class="entry-content"', 1)[1]
+            self.assertIn('href="/deglucion/"', body, name)
+
     def test_pediatric_posts_link_to_infantil_service_page(self):
         pages = [
             "dislalia/index.html",
@@ -155,6 +222,9 @@ class LocalSeoBlockTests(unittest.TestCase):
         for name, needle in [
             ("tartamudez-2/index.html", "Camp de Túria"),
             ("dano-cerebral-ictus/index.html", "ictus"),
+            ("dislalia/index.html", "La Pobla de Vallbona"),
+            ("que-es-la-dislexia/index.html", "lectoescritura"),
+            ("deglucion/index.html", "miofuncional"),
         ]:
             source = (ROOT / name).read_text(encoding="utf-8")
             parser = HeadingParser()
