@@ -19,11 +19,17 @@ LEGACY_GA = re.compile(
     r"jQuery\.post\('httpswww\.logopedavalencia\.com\?ga_action=googleanalytics_get_script'.*?</script>",
     re.S,
 )
+SHARETHIS_SCRIPT = re.compile(
+    r'<script src="//platform-api\.sharethis\.com/js/sharethis\.js#product=ga"[^>]*></script>\s*',
+)
+SHARETHIS_DNS = re.compile(
+    r'<link rel="dns-prefetch" href="//platform-api\.sharethis\.com">\s*',
+)
 SKIP_PREFIXES = ('cdn-cgi/',)
 
 
 def install(source):
-    result = LEGACY_GA.sub('', source)
+    result = SHARETHIS_DNS.sub('', SHARETHIS_SCRIPT.sub('', LEGACY_GA.sub('', source)))
     if CSS_TAG not in result:
         if '</head>' not in result:
             raise ValueError('Missing </head>')

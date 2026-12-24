@@ -34,6 +34,7 @@ class MeasurementPagesTests(unittest.TestCase):
             self.assertEqual(source.count("/assets/measurement.css"), 1, name)
             self.assertNotIn("googletagmanager.com/gtag/js", source, name)
             self.assertNotIn("googleanalytics_get_script", source, name)
+            self.assertNotIn("sharethis.com", source, name)
             self.assertIn('href="/politica-de-cookies/"', source, name)
             self.assertIn("data-lv-consent-reopen", source, name)
 
