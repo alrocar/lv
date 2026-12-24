@@ -79,9 +79,13 @@
     "bebe-habla": {
       kind: "available",
       title: "Habla y lenguaje de 18 a 48 meses",
-      text: "El Módulo 1 está abierto. En 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más.",
+      text: "Si dice pocas palabras o no junta frases, empezad por la guía abierta de 18 a 48 meses. El Módulo 1 está disponible: en 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más.",
       primaryHref: "/guias/habla-18-48-meses/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
+      guideHref: "/guias/habla-18-48-meses/",
+      guideLabel: "Ver la guía de 18 a 48 meses",
+      pageHref: "/logopeda-infantil-valencia/",
+      pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/mi-hijo-no-habla-con-2-anos/",
       glossaryLabel: "Si dice pocas palabras o no habla con 2 años",
       unlock: true
@@ -89,9 +93,13 @@
     "bebe-entiende": {
       kind: "available",
       title: "Habla y lenguaje de 18 a 48 meses",
-      text: "Si habla poco, tarde o no se le entiende, esta guía os deja rutinas cortas para casa. El Módulo 1 está abierto.",
+      text: "Si habla poco, tarde o no se le entiende, la guía de 18 a 48 meses os deja rutinas cortas para casa. El Módulo 1 está abierto. Si las palabras salen distintas cada vez, mirad también la entrada de apraxia.",
       primaryHref: "/guias/habla-18-48-meses/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
+      guideHref: "/guias/habla-18-48-meses/",
+      guideLabel: "Ver la guía de 18 a 48 meses",
+      pageHref: "/logopeda-infantil-valencia/",
+      pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/habla-muy-rapido-y-no-se-le-entiende/",
       glossaryLabel: "Si habla muy rápido y no se le entiende",
       unlock: true
@@ -99,23 +107,31 @@
     "bebe-consulta": {
       kind: "contact",
       title: "Lo vemos en consulta",
-      text: "Una guía ayuda, y no sustituye una valoración. Si preferís que mire el caso con calma, escribidme o llamadme. Os escucho y os digo lo que observo.",
+      text: "Una guía ayuda y no sustituye una valoración. Si preferís que mire el caso con calma, en consulta o por videollamada, escribidme o llamadme. Os escucho y os digo lo que observo.",
+      guideHref: "/guias/habla-18-48-meses/",
+      guideLabel: "Si luego queréis la guía de 18 a 48 meses",
       pageHref: "/contacto/",
       pageLabel: "Escribirme desde contacto",
-      glossaryHref: "/guias/habla-18-48-meses/",
-      glossaryLabel: "Si luego queréis la guía de 18 a 48 meses"
+      glossaryHref: "/glosario/mi-hijo-no-habla-con-2-anos/",
+      glossaryLabel: "Si dice pocas palabras o no habla con 2 años"
     },
     "bebe-tartamudez": {
       kind: "soon",
       title: "Tartamudez",
-      text: "Esta guía todavía está en preparación. Mientras tanto, os dejo cómo trabajo la tartamudez, también cuando empieza en un peque.",
+      text: "Si se atasca, repite sílabas o bloquea, empezad por la ficha de tartamudez del catálogo. Mientras esa guía se termina, os dejo cómo trabajo la tartamudez, también cuando empieza en un peque.",
+      guideHref: "/guias/#guia-tartamudez",
+      guideLabel: "Ver la guía de tartamudez en el catálogo",
       pageHref: "/tartamudez-2/",
-      pageLabel: "Leer sobre tartamudez"
+      pageLabel: "Leer sobre tartamudez",
+      glossaryHref: "/glosario/",
+      glossaryLabel: "Ver el glosario de síntomas"
     },
     "bebe-masticacion": {
       kind: "soon",
       title: "Masticación, deglución y respiración oral",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de deglución y lo que se nota al comer.",
+      text: "Si no mastica, empuja la comida o respira por la boca, la ficha del catálogo es deglución atípica. Mientras tanto, está la página de deglución y lo que se nota al comer.",
+      guideHref: "/guias/#guia-deglucion",
+      guideLabel: "Ver la guía de deglución en el catálogo",
       pageHref: "/deglucion/",
       pageLabel: "Leer sobre deglución",
       glossaryHref: "/glosario/mi-hijo-no-mastica-la-comida/",
@@ -124,7 +140,9 @@
     "bebe-lectura": {
       kind: "soon",
       title: "Atención, comprensión y lectura temprana",
-      text: "Todavía no hay una guía abierta para esto. Mientras tanto, os dejo la página de logopedia infantil y, si no entiende cuando le habláis, esa entrada del glosario.",
+      text: "Todavía no hay una guía abierta de lectura temprana. En el catálogo está la de dislexia para más adelante. Ahora os dejo logopedia infantil y, si no entiende cuando le habláis, esa entrada del glosario.",
+      guideHref: "/guias/#catalogo",
+      guideLabel: "Ver el catálogo de guías",
       pageHref: "/logopeda-infantil-valencia/",
       pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
@@ -133,21 +151,31 @@
     "bebe-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudarte a ordenar lo que veis en casa.",
-      pageHref: "/contacto/",
-      pageLabel: "Escribirme desde contacto"
+      text: "Si no encaja del todo, empezad por el glosario de síntomas o el catálogo de guías. Si preferís, escribidme: os ayudo a ordenar lo que veis en casa.",
+      guideHref: "/guias/#catalogo",
+      guideLabel: "Ver el catálogo de guías",
+      pageHref: "/glosario/",
+      pageLabel: "Abrir el glosario de síntomas",
+      glossaryHref: "/logopeda-infantil-valencia/",
+      glossaryLabel: "Leer sobre logopedia infantil"
     },
     "nino-pronunciacion": {
       kind: "soon",
       title: "Rotacismo y sonidos difíciles",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de habla y pronunciación.",
+      text: "Si no sale la /r/, cambia sonidos o cuesta entenderle, la ficha del catálogo es rotacismo y sonidos difíciles. Mientras tanto, está la página de habla y pronunciación.",
+      guideHref: "/guias/#guia-erre",
+      guideLabel: "Ver la guía de sonidos en el catálogo",
       pageHref: "/dislalia/",
-      pageLabel: "Leer sobre habla y pronunciación"
+      pageLabel: "Leer sobre habla y pronunciación",
+      glossaryHref: "/glosario/apraxia-del-habla-infantil/",
+      glossaryLabel: "Si sabe lo que quiere decir y no le sale"
     },
     "nino-lenguaje": {
       kind: "soon",
       title: "Lenguaje, vocabulario y comprensión",
-      text: "Todavía no hay una guía abierta de lenguaje escolar. Mientras tanto, os dejo la página de logopedia infantil.",
+      text: "Si el aviso es vocabulario, frases o comprensión, todavía no hay guía abierta de lenguaje escolar. En el catálogo está el resto de guías. Mientras tanto, os dejo logopedia infantil y el glosario.",
+      guideHref: "/guias/#catalogo",
+      guideLabel: "Ver el catálogo de guías",
       pageHref: "/logopeda-infantil-valencia/",
       pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
@@ -156,14 +184,20 @@
     "nino-tartamudez": {
       kind: "soon",
       title: "Tartamudez",
-      text: "Esta guía todavía está en preparación. Mientras tanto, os dejo cómo trabajo la tartamudez en niños y adolescentes.",
+      text: "Si se atasca, repite o evita hablar, la ficha del catálogo es tartamudez. Mientras esa guía se termina, os dejo cómo la trabajo en niños y adolescentes.",
+      guideHref: "/guias/#guia-tartamudez",
+      guideLabel: "Ver la guía de tartamudez en el catálogo",
       pageHref: "/tartamudez-2/",
-      pageLabel: "Leer sobre tartamudez"
+      pageLabel: "Leer sobre tartamudez",
+      glossaryHref: "/glosario/",
+      glossaryLabel: "Ver el glosario de síntomas"
     },
     "nino-lectura": {
       kind: "soon",
       title: "Dislexia y lectoescritura",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de dislexia y lectoescritura.",
+      text: "Si le cuesta leer, escribir o confunde letras, la ficha del catálogo es dislexia y lectoescritura. Mientras tanto, está la página de dislexia y las entradas de comprensión y escritura.",
+      guideHref: "/guias/#guia-dislexia",
+      guideLabel: "Ver la guía de dislexia en el catálogo",
       pageHref: "/que-es-la-dislexia/",
       pageLabel: "Leer sobre dislexia",
       glossaryHref: "/glosario/lee-pero-no-entiende-lo-que-lee/",
@@ -172,14 +206,20 @@
     "nino-deglucion": {
       kind: "soon",
       title: "Deglución atípica y respiración oral",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de deglución atípica.",
+      text: "Si respira por la boca, empuja los dientes o lleva ortodoncia, la ficha del catálogo es deglución atípica. Mientras tanto, está esa página de tratamiento.",
+      guideHref: "/guias/#guia-deglucion",
+      guideLabel: "Ver la guía de deglución en el catálogo",
       pageHref: "/deglucion/",
-      pageLabel: "Leer sobre deglución"
+      pageLabel: "Leer sobre deglución",
+      glossaryHref: "/glosario/mi-hijo-tiene-la-lengua-pegada/",
+      glossaryLabel: "Si tiene la lengua pegada"
     },
     "nino-voz": {
       kind: "soon",
       title: "Voz y ronquera frecuente",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de logopedia de la voz.",
+      text: "Si habla ronco de forma persistente, la ficha del catálogo es voz y fatiga vocal. Mientras tanto, está la página de logopedia de la voz y la entrada de voz ronca.",
+      guideHref: "/guias/#guia-voz",
+      guideLabel: "Ver la guía de voz en el catálogo",
       pageHref: "/logopeda-voz/",
       pageLabel: "Leer sobre voz",
       glossaryHref: "/glosario/mi-hijo-tiene-la-voz-ronca/",
@@ -188,30 +228,42 @@
     "nino-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudarte a ver por dónde empezar.",
-      pageHref: "/contacto/",
-      pageLabel: "Escribirme desde contacto"
+      text: "Si no encaja del todo, el glosario y el catálogo de guías os orientan. Si preferís, escribidme y vemos por dónde empezar.",
+      guideHref: "/guias/#catalogo",
+      guideLabel: "Ver el catálogo de guías",
+      pageHref: "/glosario/",
+      pageLabel: "Abrir el glosario de síntomas",
+      glossaryHref: "/logopeda-infantil-valencia/",
+      glossaryLabel: "Leer sobre logopedia infantil"
     },
     "adulto-tartamudez": {
       kind: "soon",
       title: "Tartamudez en adultos",
-      text: "Esta guía todavía está en preparación. Mientras tanto, te dejo cómo trabajo la tartamudez de adulto: fluidez, tensión y las situaciones que ahora evitas.",
+      text: "Si te atasca, bloqueas o evitas situaciones, la ficha del catálogo es tartamudez. Mientras tanto, te dejo cómo trabajo la tartamudez de adulto: fluidez, tensión y lo que ahora evitas.",
+      guideHref: "/guias/#guia-tartamudez",
+      guideLabel: "Ver la guía de tartamudez en el catálogo",
       pageHref: "/tartamudez-2/",
-      pageLabel: "Leer sobre tartamudez"
+      pageLabel: "Leer sobre tartamudez",
+      glossaryHref: "/glosario/",
+      glossaryLabel: "Ver el glosario de síntomas"
     },
     "adulto-lenguaje": {
-      kind: "contact",
+      kind: "soon",
       title: "Lenguaje, expresión y encontrar palabras",
-      text: "Si te cuesta expresarte o encontrar las palabras, lo vemos en consulta o por videollamada. Si viene después de un ictus o una lesión, dímelo al escribirme.",
-      pageHref: "/contacto/",
-      pageLabel: "Escribirme desde contacto",
-      glossaryHref: "/glosario/",
-      glossaryLabel: "Ver la guía de síntomas"
+      text: "Si te cuesta expresarte o encontrar las palabras, lo vemos en consulta o por videollamada. Si empezó después de un ictus o una lesión, la ficha del catálogo es la guía para familiares. Mientras tanto, están las páginas de afasia y el glosario.",
+      guideHref: "/guias/#guia-ictus",
+      guideLabel: "Ver la guía de ictus en el catálogo",
+      pageHref: "/logopeda-afasia/",
+      pageLabel: "Leer sobre afasia",
+      glossaryHref: "/rehabilitar-afasia-en-adultos/",
+      glossaryLabel: "Si hay que rehabilitar la afasia de adulto"
     },
     "adulto-voz": {
       kind: "soon",
       title: "Voz y fatiga vocal",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de logopedia de la voz.",
+      text: "Si te quedas afónico, fuerzas la voz o la usas en el trabajo, la ficha del catálogo es voz y fatiga vocal. Mientras tanto, está la página de logopedia de la voz.",
+      guideHref: "/guias/#guia-voz",
+      guideLabel: "Ver la guía de voz en el catálogo",
       pageHref: "/logopeda-voz/",
       pageLabel: "Leer sobre voz",
       glossaryHref: "/glosario/me-quedo-afonico-a-menudo/",
@@ -220,7 +272,9 @@
     "adulto-pronunciacion": {
       kind: "soon",
       title: "Pronunciación y dicción",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de habla y pronunciación, también si eres adulto y no te sale la r u otro sonido.",
+      text: "Si no te sale la r u otro sonido, la ficha del catálogo es rotacismo y sonidos difíciles. Mientras tanto, está la página de habla y pronunciación, también de adulto.",
+      guideHref: "/guias/#guia-erre",
+      guideLabel: "Ver la guía de sonidos en el catálogo",
       pageHref: "/dislalia/",
       pageLabel: "Leer sobre habla y pronunciación",
       glossaryHref: "/pronunciar-la-r-de-adultos/",
@@ -229,7 +283,9 @@
     "adulto-deglucion": {
       kind: "soon",
       title: "Deglución atípica o dificultad al tragar",
-      text: "Esta guía todavía está en preparación. La deglución atípica y la disfagia no son lo mismo: te dejo la página de deglución y, si toses al beber, esa entrada del glosario.",
+      text: "La deglución atípica y la disfagia no son lo mismo. En el catálogo está la ficha de deglución. Mientras tanto, te dejo esa página y, si toses al beber, la entrada de atragantamiento.",
+      guideHref: "/guias/#guia-deglucion",
+      guideLabel: "Ver la guía de deglución en el catálogo",
       pageHref: "/deglucion/",
       pageLabel: "Leer sobre deglución",
       glossaryHref: "/glosario/persona-mayor-se-atraganta/",
@@ -238,7 +294,9 @@
     "adulto-neuro": {
       kind: "soon",
       title: "Comunicación tras ictus, lesión o enfermedad neurológica",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y deglución tras un ictus.",
+      text: "Si de pronto cuesta hablar, entender o tragar, la ficha del catálogo es la guía para familiares tras un ictus. Mientras tanto, está la página de lenguaje y deglución tras un ictus.",
+      guideHref: "/guias/#guia-ictus",
+      guideLabel: "Ver la guía de ictus en el catálogo",
       pageHref: "/dano-cerebral-ictus/",
       pageLabel: "Leer sobre ictus",
       glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
@@ -247,14 +305,20 @@
     "adulto-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo en estas opciones, escríbeme. Puedo ayudarte.",
-      pageHref: "/contacto/",
-      pageLabel: "Escribirme desde contacto"
+      text: "Si no encaja del todo, el glosario y el catálogo de guías te orientan. Si prefieres, escríbeme y lo vemos en consulta o por videollamada.",
+      guideHref: "/guias/#catalogo",
+      guideLabel: "Ver el catálogo de guías",
+      pageHref: "/glosario/",
+      pageLabel: "Abrir el glosario de síntomas",
+      glossaryHref: "/logopeda-online/",
+      glossaryLabel: "Si te encaja trabajar a distancia"
     },
     "familiar-afasia": {
       kind: "soon",
       title: "Afasia o pérdida del lenguaje",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje tras un ictus.",
+      text: "Si de pronto no encuentra las palabras o no entiende, la ficha del catálogo es la guía para familiares tras un ictus. Mientras tanto, están las páginas de ictus y de afasia.",
+      guideHref: "/guias/#guia-ictus",
+      guideLabel: "Ver la guía de ictus en el catálogo",
       pageHref: "/dano-cerebral-ictus/",
       pageLabel: "Leer sobre ictus",
       glossaryHref: "/logopeda-afasia/",
@@ -263,7 +327,9 @@
     "familiar-disartria": {
       kind: "soon",
       title: "Habla poco clara o lenta",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de daño cerebral e ictus.",
+      text: "Si el habla se ha vuelto pastosa, lenta o poco clara, la ficha del catálogo es la guía de ictus. Mientras tanto, está esa página y la entrada de arrastrar las palabras.",
+      guideHref: "/guias/#guia-ictus",
+      guideLabel: "Ver la guía de ictus en el catálogo",
       pageHref: "/dano-cerebral-ictus/",
       pageLabel: "Leer sobre ictus",
       glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
@@ -272,7 +338,9 @@
     "familiar-disfagia": {
       kind: "soon",
       title: "Dificultad para tragar",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de ictus y la entrada de atragantamiento.",
+      text: "Si tose al beber o le cuesta tragar, la ficha del catálogo es la guía de ictus. Mientras tanto, está la página de ictus y disfagia y la entrada de atragantamiento.",
+      guideHref: "/guias/#guia-ictus",
+      guideLabel: "Ver la guía de ictus en el catálogo",
       pageHref: "/dano-cerebral-ictus/",
       pageLabel: "Leer sobre ictus y disfagia",
       glossaryHref: "/glosario/persona-mayor-se-atraganta/",
@@ -281,16 +349,24 @@
     "familiar-memoria": {
       kind: "soon",
       title: "Memoria, atención y comunicación diaria",
-      text: "Esta guía todavía está en preparación. Mientras tanto, está la página de lenguaje y comunicación tras un ictus o daño cerebral.",
+      text: "Si cuesta seguir una conversación, recordar o atender en el día a día, la ficha del catálogo es la guía de ictus. Mientras tanto, está la página de lenguaje y comunicación tras un ictus o daño cerebral.",
+      guideHref: "/guias/#guia-ictus",
+      guideLabel: "Ver la guía de ictus en el catálogo",
       pageHref: "/dano-cerebral-ictus/",
-      pageLabel: "Leer sobre daño cerebral e ictus"
+      pageLabel: "Leer sobre daño cerebral e ictus",
+      glossaryHref: "/glosario/",
+      glossaryLabel: "Ver el glosario de síntomas"
     },
     "familiar-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo en estas opciones, escribidme. Puedo ayudaros a ver el siguiente paso.",
-      pageHref: "/contacto/",
-      pageLabel: "Escribirme desde contacto"
+      text: "Si no encaja del todo, la ficha de ictus del catálogo y el glosario os orientan. Si preferís, escribidme y vemos el siguiente paso.",
+      guideHref: "/guias/#guia-ictus",
+      guideLabel: "Ver la guía de ictus en el catálogo",
+      pageHref: "/dano-cerebral-ictus/",
+      pageLabel: "Leer sobre daño cerebral e ictus",
+      glossaryHref: "/glosario/",
+      glossaryLabel: "Ver el glosario de síntomas"
     }
   };
 
@@ -437,14 +513,19 @@
       if (data.glossaryHref && data.glossaryLabel) {
         html += '<p class="guia-selector-more"><a href="' + data.glossaryHref + '">' + data.glossaryLabel + "</a></p>";
       }
+      if (data.pageHref && data.pageLabel && data.pageHref !== "/contacto/" && data.pageHref !== data.guideHref && data.pageHref !== data.glossaryHref) {
+        html += '<p class="guia-selector-more"><a href="' + data.pageHref + '">' + data.pageLabel + "</a></p>";
+      }
       html += '<div class="guia-selector-actions">';
       if (home) {
         if (data.kind === "available") {
           html += '<a class="guia-button" href="/guias/habla-18-48-meses/">Ver la guía de 18 a 48 meses</a>';
+        } else if (data.guideHref) {
+          html += '<a class="guia-button" href="' + data.guideHref + '">' + (data.guideLabel || "Ver esta guía en el catálogo") + "</a>";
         } else if (data.pageHref && data.pageHref !== "/contacto/") {
           html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
         }
-        html += '<a class="guia-button' + (data.kind === "contact" || !data.pageHref || data.pageHref === "/contacto/" ? "" : " guia-button-secondary") + '" href="' + contactUrl + '">Escribirme con este caso</a>';
+        html += '<a class="guia-button' + (data.kind === "available" || data.guideHref || (data.pageHref && data.pageHref !== "/contacto/") ? " guia-button-secondary" : "") + '" href="' + contactUrl + '">Escribirme con este caso</a>';
         html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar por WhatsApp</a>';
       } else if (data.kind === "available") {
         if (guideEntitled) {
@@ -455,11 +536,13 @@
         }
         html += '<a class="guia-text-link" href="' + contactUrl + '">Si lo preferís, escribidme y lo vemos</a>';
       } else {
-        html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
-        html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar conmigo sin compromiso</a>';
-        if (data.kind === "soon") {
-          html += '<a class="guia-text-link" href="' + contactUrl + '">O déjame tus datos</a>';
+        if (data.guideHref) {
+          html += '<a class="guia-button" href="' + data.guideHref + '">' + (data.guideLabel || "Ver esta guía en el catálogo") + "</a>";
+        } else {
+          html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
         }
+        html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar conmigo sin compromiso</a>';
+        html += '<a class="guia-text-link" href="' + contactUrl + '">O déjame tus datos</a>';
       }
       html += "</div>";
       html += '<p class="guia-paywall-status" data-guia-paywall-status hidden role="status" aria-live="polite"></p>';

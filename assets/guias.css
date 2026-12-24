@@ -15,7 +15,7 @@
 }
 
 :root {
-  --guia-ink: #111111;
+  --guia-ink: #30302e;
   --guia-secondary: #52524e;
   --guia-muted: #787872;
   --guia-line: #e5e5e0;
@@ -1270,17 +1270,20 @@ img.lv-owl{max-width:100%}
 
 .lv-atajo {
   background: #fffcf0;
-  border-top: 4px solid #111111;
+  border: 2px solid #30302e;
   padding: 18px 20px;
   border-radius: 0;
   margin: 0 0 32px;
 }
 .lv-atajo-label {
+  display: inline-block;
   font: 700 13px/1.3 var(--guia-sans);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #8F6200;
-  margin: 0 0 10px;
+  color: #30302e;
+  margin: 0 0 14px;
+  padding-bottom: 9px;
+  border-bottom: 7px solid #d99b00;
 }
 .lv-atajo ol,
 .lv-atajo ul { margin: 0; padding-left: 1.15rem; }
@@ -1296,7 +1299,7 @@ img.lv-owl{max-width:100%}
 .lv-quick-nav a {
   padding: 6px 11px;
   font-size: 13px;
-  border: 1.5px solid #111111;
+  border: 1.5px solid #30302e;
   border-radius: 0;
   background: #fff;
   color: var(--guia-ink);
@@ -1310,7 +1313,7 @@ img.lv-owl{max-width:100%}
 }
 
 .lv-compare-card {
-  border: 2px solid #111111;
+  border: 2px solid #30302e;
   border-radius: 0;
   overflow: hidden;
   margin: 20px 0 28px;
@@ -1319,7 +1322,7 @@ img.lv-owl{max-width:100%}
 .guia-reader .lv-compare-title {
   margin: 0;
   padding: 12px 16px;
-  background: #111111;
+  background: #30302e;
   border-bottom: 0;
   font: 700 15px/1.35 var(--guia-sans);
   color: #ffffff;
@@ -1327,7 +1330,7 @@ img.lv-owl{max-width:100%}
 .lv-compare-avoid {
   padding: 14px 16px;
   background: #fafaf8;
-  border-bottom: 2px solid #111111;
+  border-bottom: 2px solid #30302e;
 }
 .lv-compare-try {
   padding: 16px;
@@ -1345,12 +1348,12 @@ img.lv-owl{max-width:100%}
   border-radius: 0;
 }
 .lv-compare-avoid .lv-compare-badge {
-  background: #111111;
+  background: #30302e;
   color: #ffffff;
 }
 .lv-compare-try .lv-compare-badge {
   background: #F2B705;
-  color: #111111;
+  color: #30302e;
 }
 .lv-quote {
   margin: 4px 0 6px;
@@ -1360,7 +1363,7 @@ img.lv-owl{max-width:100%}
 .lv-compare-why {
   margin: 12px 0 0;
   padding-top: 10px;
-  border-top: 1px solid #111111;
+  border-top: 1px solid #30302e;
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--guia-secondary);
@@ -1383,12 +1386,12 @@ img.lv-owl{max-width:100%}
 .lv-bubble-parent {
   align-self: flex-start;
   background: #ffffff;
-  border: 1.5px solid #111111;
+  border: 1.5px solid #30302e;
 }
 .lv-bubble-child {
   align-self: flex-end;
   background: #fff4cc;
-  border: 1.5px solid #111111;
+  border: 1.5px solid #30302e;
 }
 .lv-speaker {
   display: block;
@@ -1413,15 +1416,14 @@ img.lv-owl{max-width:100%}
   margin: 18px 0 24px;
 }
 .lv-card {
-  border: 1.5px solid #111111;
+  border: 1.5px solid #30302e;
   border-radius: 0;
   padding: 16px 18px;
   background: #fff;
 }
 .guia-reader .lv-card h3 { margin: 0 0 8px; }
 .lv-card-accent {
-  border-color: #111111;
-  border-top: 4px solid #F2B705;
+  border-color: #30302e;
   background: #fffdf5;
 }
 .lv-card-eyebrow {
@@ -1430,6 +1432,13 @@ img.lv-owl{max-width:100%}
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #8F6200;
+}
+.lv-card-accent .lv-card-eyebrow {
+  display: inline-block;
+  color: #30302e;
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+  border-bottom: 7px solid #d99b00;
 }
 .lv-words-pill {
   margin: 10px 0 0;
@@ -1453,7 +1462,7 @@ img.lv-owl{max-width:100%}
   margin: 18px 0;
 }
 .lv-signal-band {
-  border: 1.5px solid #111111;
+  border: 1.5px solid #30302e;
   border-top: 4px solid #F2B705;
   border-radius: 0;
   padding: 14px 16px;
@@ -1467,7 +1476,7 @@ img.lv-owl{max-width:100%}
 
 details.lv-profundizar {
   margin: 22px 0;
-  border: 1.5px solid #111111;
+  border: 1.5px solid #30302e;
   border-radius: 0;
   padding: 12px 16px;
   background: #fafaf8;
@@ -1481,12 +1490,22 @@ details.lv-profundizar > summary {
 }
 
 .lv-onepager {
-  border: 2px solid #111111;
-  border-top: 4px solid #F2B705;
+  border: 2px solid #30302e;
   border-radius: 0;
   padding: 22px 20px;
   background: #fffdf5;
   margin: 36px 0;
+}
+.lv-onepager-head::before {
+  content: "Hoja resumen";
+  display: inline-block;
+  font: 700 10px/1.2 var(--guia-sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #30302e;
+  padding-bottom: 9px;
+  margin: 0 0 12px;
+  border-bottom: 7px solid #d99b00;
 }
 .lv-onepager-head h2 { margin: 0 0 6px; }
 .lv-onepager-grid {
@@ -1497,7 +1516,7 @@ details.lv-profundizar > summary {
 }
 .lv-onepager-box {
   background: #fff;
-  border: 1.5px solid #111111;
+  border: 1.5px solid #30302e;
   border-radius: 0;
   padding: 14px;
   font-size: 14px;

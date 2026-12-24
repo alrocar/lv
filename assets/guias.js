@@ -21,6 +21,23 @@
     }
   }
 
+  function setupCatalogHash() {
+    function openFromHash() {
+      var hash = String(location.hash || "").replace(/^#/, "");
+      if (!hash) return;
+      var target = document.getElementById(hash);
+      if (!target) return;
+      var fold = target.closest("details");
+      if (!fold && hash === "catalogo") {
+        fold = document.querySelector(".guia-catalog-fold");
+      }
+      if (fold) fold.open = true;
+      target.scrollIntoView({ block: "start" });
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+  }
+
   function setupTriage() {
     var root = document.querySelector("[data-guia-triage]");
     if (!root) return;
@@ -830,6 +847,7 @@
 
   ready(function () {
     document.addEventListener("lv-guia-selector-painted", setupCheckout);
+    setupCatalogHash();
     setupTriage();
     setupDrawer();
     setupSpy();
