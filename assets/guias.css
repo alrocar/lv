@@ -33,6 +33,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+body.lv-guias [hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body.lv-guias {
@@ -536,6 +538,10 @@ body.lv-guias:not(.guia-reader-page) .guia-sidebar { display: none; }
   height: 12px;
   margin-top: 3px;
   color: var(--guia-lock);
+}
+.guia-mod-link[data-unlocked="true"] .guia-lock,
+.guia-module-card[data-unlocked="true"] .guia-icon-btn.is-locked {
+  display: none;
 }
 .guia-mod-state {
   position: absolute;
