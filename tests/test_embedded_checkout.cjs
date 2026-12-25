@@ -134,7 +134,7 @@ test('embedded checkout client keeps Spanish editorial copy and cleanup hooks', 
     'checkout.destroy()',
     'https://js.stripe.com/v3/',
     'Preparando la pasarela segura…',
-    'ACCESO COMPLETO · PAGO ÚNICO',
+    'ASESORÍA PERSONALIZADA · PAGO ÚNICO',
     'Pago seguro cifrado por Stripe',
     'Tus datos bancarios nunca pasan por esta web.',
     'role", "dialog"',
@@ -145,17 +145,15 @@ test('embedded checkout client keeps Spanish editorial copy and cleanup hooks', 
     'Bizum, tarjeta, Apple Pay o Google Pay',
     '/assets/mascot/buho-saludo.webp',
     'guia-pago-buho',
-    'include_advisory',
     'asesoria-personalizada',
-    'Añadir asesoría personalizada con Laura (+69 €)',
     'Videollamada individual, plan de pautas por escrito y 14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios en casa.',
-    'Solo la guía',
-    'Guía + asesoría personalizada, IVA incluido',
-    '¿Quieres que Laura revise vuestro caso en directo?',
-    'guide_slug'
+    '¿Quieres que revisemos vuestro caso en directo?',
+    'guide_slug',
+    '/free-unlock'
   ].forEach((phrase) => assert.ok(script.includes(phrase), phrase));
   assert.match(script, /payload\.ui_mode = "embedded"/);
-  assert.match(script, /payload\.include_advisory = extra\.includeAdvisory === true/);
+  assert.doesNotMatch(script, /29 €/);
+  assert.doesNotMatch(script, /98 €/);
   assert.match(script, /startHostedCheckout/);
   assert.doesNotMatch(script, /js\.stripe\.com\/v3\/"><\/script>/);
   assert.doesNotMatch(script, /en España/);
@@ -173,12 +171,9 @@ test('embedded checkout client keeps Spanish editorial copy and cleanup hooks', 
   assert.doesNotMatch(css, /\.guia-asesoria[^{]*\{[^}]*border-left:/);
   const visible = [
     'Preparando la pasarela segura…',
-    'ACCESO COMPLETO · PAGO ÚNICO',
-    'Ver todo lo que incluye esta guía',
-    'Cerrar',
-    'Añadir asesoría personalizada con Laura (+69 €)',
-    'Solo la guía',
-    'Guía + asesoría personalizada, IVA incluido'
+    'ASESORÍA PERSONALIZADA · PAGO ÚNICO',
+    'Ver todo lo que incluye esta asesoría',
+    'Cerrar'
   ].join(' ').toLowerCase();
   ['checkout', 'embed', 'loading', 'feedback'].forEach((word) => {
     assert.equal(visible.includes(word), false, word);

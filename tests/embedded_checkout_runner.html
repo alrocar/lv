@@ -7,10 +7,11 @@
 <body>
 <pre id="out">pending</pre>
 <iframe id="landing" src="/guias/habla-18-48-meses/" title="landing"></iframe>
-<iframe id="landing-es" src="/guias/habla-18-48-meses/" title="landing-es"></iframe>
-<iframe id="landing-mx" src="/guias/habla-18-48-meses/" title="landing-mx"></iframe>
+<iframe id="landing-es" src="/guias/asesoria-personalizada/" title="landing-es"></iframe>
+<iframe id="landing-mx" src="/guias/asesoria-personalizada/" title="landing-mx"></iframe>
 <iframe id="selector" src="/guias/" title="selector"></iframe>
-<iframe id="fallback" src="/guias/rotacismo-sonidos-dificiles/" title="fallback"></iframe>
+<iframe id="fallback" src="/guias/asesoria-personalizada/" title="fallback"></iframe>
+<iframe id="pago" src="/guias/asesoria-personalizada/" title="pago"></iframe>
 <iframe id="advisory" src="/guias/asesoria-personalizada/" title="advisory"></iframe>
 <iframe id="advisory-ok" src="/guias/asesoria-personalizada/?checkout=ok&amp;session_id=cs_live_claimTest01" title="advisory-ok"></iframe>
 <iframe id="unlocked" src="/guias/habla-18-48-meses/" title="unlocked"></iframe>
@@ -158,13 +159,13 @@
   }
 
   async function testLandingModal() {
-    var doc = await readyFrame("landing", "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var doc = await readyFrame("pago", "[data-guia-asesoria-checkout][data-lv-asesoria-bound='true']");
     var win = doc.defaultView;
     if (doc.querySelector('script[src="https://js.stripe.com/v3/"]')) {
-      fail("Landing: Stripe no debe cargarse antes de abrir el pago");
+      fail("Asesoría: Stripe no debe cargarse antes de abrir el pago");
     }
     var state = installCheckoutMock(win, "embedded");
-    var btn = doc.querySelector("[data-guia-checkout]");
+    var btn = doc.querySelector("[data-guia-asesoria-checkout]");
     btn.focus();
     btn.click();
     var dialog = null;
@@ -174,24 +175,24 @@
       await wait(40);
     }
     var root = doc.querySelector("[data-guia-pago]");
-    if (!root || root.hidden) fail("Landing: no se abrió el diálogo de pago");
-    if (!dialog || dialog.getAttribute("aria-modal") !== "true") fail("Landing: falta role=dialog aria-modal");
+    if (!root || root.hidden) fail("Asesoría: no se abrió el diálogo de pago");
+    if (!dialog || dialog.getAttribute("aria-modal") !== "true") fail("Asesoría: falta role=dialog aria-modal");
     var close = doc.querySelector(".guia-pago-cerrar");
-    if (!close) fail("Landing: falta el botón de cierre");
+    if (!close) fail("Asesoría: falta el botón de cierre");
     else {
       var box = close.getBoundingClientRect();
       var mark = close.querySelector("span") || close;
       var markBox = mark.getBoundingClientRect();
-      if (box.height < 44 || markBox.width < 44 || markBox.height < 44) fail("Landing: el cierre mide menos de 44px");
+      if (box.height < 44 || markBox.width < 44 || markBox.height < 44) fail("Asesoría: el cierre mide menos de 44px");
     }
-    var fold = doc.querySelector(".guia-pago-incluye");
+    var fold = doc.querySelector("[data-guia-pago-incluye-asesoria]");
     if (fold) fold.open = true;
     var text = visibleText(doc);
     [
-      "ACCESO COMPLETO · PAGO ÚNICO",
-      "Habla y lenguaje de 18 a 48 meses",
-      "29 €",
-      "Qué desbloqueas al instante",
+      "ASESORÍA PERSONALIZADA · PAGO ÚNICO",
+      "Asesoría personalizada conmigo",
+      "69 €",
+      "Qué incluye",
       "Cómo funciona tras pagar",
       "Laura Vidal Pastor",
       "46599",
@@ -200,55 +201,48 @@
       "código promocional",
       "Tarjeta, Apple Pay o Google Pay"
     ].forEach(function (phrase) {
-      if (text.indexOf(phrase) === -1) fail("Landing: falta el texto «" + phrase + "»");
+      if (text.indexOf(phrase) === -1) fail("Asesoría: falta el texto «" + phrase + "»");
     });
     ["checkout", "embed", "loading", "feedback"].forEach(function (word) {
-      if (text.toLowerCase().indexOf(word) !== -1) fail("Landing: anglicismo visible: " + word);
+      if (text.toLowerCase().indexOf(word) !== -1) fail("Asesoría: anglicismo visible: " + word);
     });
-    if (/\bLink\b/.test(text)) fail("Landing: el diálogo menciona Link");
-    if (text.indexOf("en España") !== -1) fail("Landing: el diálogo menciona en España");
-    if (text.indexOf("Bizum") !== -1) fail("Landing: sin país no debe mencionar Bizum");
-    if (text.indexOf("Añadir asesoría personalizada con Laura (+69 €)") === -1) {
-      fail("Landing: falta la casilla de asesoría personalizada");
-    }
-    if (text.indexOf("Solo la guía") === -1) fail("Landing: el total inicial no dice Solo la guía");
-    if (text.indexOf("COLCV") === -1) fail("Landing: falta COLCV en el resumen");
+    if (/\bLink\b/.test(text)) fail("Asesoría: el diálogo menciona Link");
+    if (text.indexOf("en España") !== -1) fail("Asesoría: el diálogo menciona en España");
+    if (text.indexOf("Bizum") !== -1) fail("Asesoría: sin país no debe mencionar Bizum");
+    if (text.indexOf("29 €") !== -1 || text.indexOf("98 €") !== -1) fail("Asesoría: el diálogo muestra un precio de guía");
+    if (text.indexOf("COLCV") === -1) fail("Asesoría: falta COLCV en el resumen");
     var advisoryCard = doc.querySelector("[data-guia-pago-asesoria]");
-    if (!advisoryCard || advisoryCard.hidden) fail("Landing: la casilla de asesoría no está visible");
+    if (advisoryCard && !advisoryCard.hidden) fail("Asesoría: no debe mostrar la casilla de añadido");
     var owls = doc.querySelectorAll("[data-guia-pago] img.lv-owl, [data-guia-pago] .guia-pago-buho");
-    if (owls.length !== 1) fail("Landing: el diálogo debe incluir un solo búho");
+    if (owls.length !== 1) fail("Asesoría: el diálogo debe incluir un solo búho");
     else if (String(owls[0].getAttribute("src") || "").indexOf("/assets/mascot/") === -1) {
-      fail("Landing: el búho del diálogo no usa la mascota de marca");
-    }
-    var art = doc.querySelector("[data-guia-pago-arte]");
-    if (!art || String(art.getAttribute("src") || "").indexOf("habla-18-48-apertura.webp") === -1) {
-      fail("Landing: falta la ilustración de apertura");
+      fail("Asesoría: el búho del diálogo no usa la mascota de marca");
     }
     var embedded = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; })[0];
-    if (!embedded) fail("Landing: no pidió ui_mode embedded");
+    if (!embedded) fail("Asesoría: no pidió ui_mode embedded");
     else {
-      if (embedded.method !== "POST") fail("Landing: el pago no usa POST");
-      if (embedded.body.slug !== "habla-18-48-meses") fail("Landing: el payload no envía slug");
+      if (embedded.method !== "POST") fail("Asesoría: el pago no usa POST");
+      if (embedded.body.slug !== "asesoria-personalizada") fail("Asesoría: el payload no envía slug");
     }
-    if (state.mounted < 1) fail("Landing: no montó la pasarela integrada");
-    if (doc.body.style.overflow !== "hidden") fail("Landing: no bloqueó el desplazamiento del fondo");
+    if (state.mounted < 1) fail("Asesoría: no montó la pasarela integrada");
+    if (doc.body.style.overflow !== "hidden") fail("Asesoría: no bloqueó el desplazamiento del fondo");
 
     close.click();
     await wait(40);
-    if (!root.hidden) fail("Landing: el cierre no ocultó el diálogo");
-    if (state.destroyed < 1) fail("Landing: no llamó a destroy() al cerrar");
-    if (doc.activeElement !== btn) fail("Landing: no devolvió el foco al botón de compra");
+    if (!root.hidden) fail("Asesoría: el cierre no ocultó el diálogo");
+    if (state.destroyed < 1) fail("Asesoría: no llamó a destroy() al cerrar");
+    if (doc.activeElement !== btn) fail("Asesoría: no devolvió el foco al botón de compra");
 
     btn.click();
     for (var j = 0; j < 40; j += 1) {
       if (doc.querySelector("[data-guia-pago-mount][data-mounted='true']")) break;
       await wait(40);
     }
-    if (state.mounted < 2) fail("Landing: no volvió a montar la pasarela al reabrir");
+    if (state.mounted < 2) fail("Asesoría: no volvió a montar la pasarela al reabrir");
     doc.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     await wait(40);
-    if (!doc.querySelector("[data-guia-pago]").hidden) fail("Landing: Escape no cerró el diálogo");
-    if (state.destroyed < 2) fail("Landing: destroy() no se llamó al pulsar Escape");
+    if (!doc.querySelector("[data-guia-pago]").hidden) fail("Asesoría: Escape no cerró el diálogo");
+    if (state.destroyed < 2) fail("Asesoría: destroy() no se llamó al pulsar Escape");
   }
 
   async function waitMounted(doc, previous) {
@@ -261,80 +255,22 @@
     return false;
   }
 
-  async function testAdvisoryToggle() {
-    var doc = await readyFrame("landing", "[data-guia-checkout][data-lv-checkout-bound='true']");
-    var win = doc.defaultView;
-    var state = win.__lvCheckoutMock;
-    if (!state) {
-      fail("Asesoría: falta el simulacro de pago de la portada");
-      return;
-    }
-    var btn = doc.querySelector("[data-guia-checkout]");
-    btn.click();
-    if (!await waitMounted(doc)) {
-      fail("Asesoría: no montó la pasarela inicial");
-      return;
-    }
-    var box = doc.querySelector("[data-guia-pago-asesoria-check]");
-    var total = doc.querySelector("[data-guia-pago-total]");
-    var note = doc.querySelector("[data-guia-pago-total-nota]");
-    if (!box) {
-      fail("Asesoría: falta la casilla");
-      return;
-    }
-    if (String(total && total.textContent || "") !== "29 €") fail("Asesoría: el total inicial no es 29 €");
-    if (String(note && note.textContent || "").indexOf("Solo la guía") === -1) {
-      fail("Asesoría: falta el texto Solo la guía");
-    }
-    var firstCalls = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; });
-    if (!firstCalls.length || firstCalls[0].body.include_advisory !== false) {
-      fail("Asesoría: el primer pago no envía include_advisory false");
-    }
-    var destroyedBefore = state.destroyed;
-    var mountedBefore = state.mounted;
-    box.click();
-    if (!box.checked) fail("Asesoría: la casilla no quedó marcada");
-    if (String(total.textContent || "") !== "98 €") fail("Asesoría: el total no pasó a 98 €");
-    if (String(note.textContent || "").indexOf("Guía + asesoría personalizada, IVA incluido") === -1) {
-      fail("Asesoría: falta el total de guía + asesoría");
-    }
-    if (!await waitMounted(doc)) fail("Asesoría: no volvió a montar la pasarela al marcar");
-    if (state.destroyed <= destroyedBefore) fail("Asesoría: no llamó a destroy() al marcar la casilla");
-    if (state.mounted <= mountedBefore) fail("Asesoría: no remontó la pasarela al marcar");
-    var withAdvisory = state.calls.filter(function (call) {
-      return call.body.ui_mode === "embedded" && call.body.include_advisory === true;
-    });
-    if (!withAdvisory.length) fail("Asesoría: no pidió include_advisory true");
-    else if (withAdvisory[withAdvisory.length - 1].body.slug !== "habla-18-48-meses") {
-      fail("Asesoría: el pago combinado no envía el slug de la guía");
-    }
-    destroyedBefore = state.destroyed;
-    mountedBefore = state.mounted;
-    box.click();
-    if (box.checked) fail("Asesoría: la casilla no se desmarcó");
-    if (String(total.textContent || "") !== "29 €") fail("Asesoría: el total no volvió a 29 €");
-    if (!await waitMounted(doc)) fail("Asesoría: no volvió a montar la pasarela al desmarcar");
-    if (state.destroyed <= destroyedBefore) fail("Asesoría: no llamó a destroy() al desmarcar");
-    if (state.mounted <= mountedBefore) fail("Asesoría: no remontó la pasarela al desmarcar");
-    var last = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; }).pop();
-    if (!last || last.body.include_advisory !== false) {
-      fail("Asesoría: al desmarcar no envió include_advisory false");
-    }
-    var mounts = doc.querySelectorAll("[data-guia-pago-mount][data-mounted='true']");
-    if (mounts.length !== 1) fail("Asesoría: hay más de un montaje activo");
-    var close = doc.querySelector(".guia-pago-cerrar");
-    if (close) close.click();
+  async function testGuideHasNoCheckout() {
+    var doc = await readyFrame("landing", "[data-guia-gratis]");
+    if (doc.querySelector("[data-guia-checkout]")) fail("Guía: no debe haber botón de pago de 29 €");
+    if ((doc.body.textContent || "").indexOf("29 €") !== -1) fail("Guía: sigue apareciendo 29 €");
+    if (!doc.querySelector("[data-guia-gratis]")) fail("Guía: falta el formulario gratuito");
   }
 
   async function testStandaloneAdvisory() {
     var doc = await readyFrame("advisory", "[data-guia-asesoria-checkout][data-lv-asesoria-bound='true']");
     var text = String(doc.body && doc.body.innerText || "");
     [
-      "Asesoría personalizada con Laura",
-      "Videollamada personalizada con Laura Vidal Pastor",
+      "Asesoría personalizada conmigo",
+      "Videollamada personalizada conmigo",
       "Núm. Colegiada 46599",
       "COLCV",
-      "Colegio Oficial de Logopedas de la Comunidad Valenciana",
+      "Colegio Oficial de Logopedas de la Comunitat Valenciana",
       "Plan de pautas por escrito",
       "14 días de seguimiento",
       "69 €",
@@ -354,7 +290,7 @@
     if (!await waitMounted(doc)) fail("Asesoría suelta: no montó la pasarela");
     var dialogText = visibleText(doc);
     if (dialogText.indexOf("69 €") === -1) fail("Asesoría suelta: el diálogo no muestra 69 €");
-    if (dialogText.indexOf("Asesoría personalizada con Laura") === -1) {
+    if (dialogText.indexOf("Asesoría personalizada conmigo") === -1) {
       fail("Asesoría suelta: el diálogo no muestra el título");
     }
     var card = doc.querySelector("[data-guia-pago-asesoria]");
@@ -410,7 +346,7 @@
       return;
     }
     var text = String(card.innerText || "");
-    if (text.indexOf("¿Quieres que Laura revise vuestro caso en directo?") === -1) {
+    if (text.indexOf("¿Quieres que revisemos vuestro caso en directo?") === -1) {
       fail(frameId + ": falta el título de la asesoría");
     }
     if (text.indexOf("69 €") === -1) fail(frameId + ": falta el precio de 69 €");
@@ -433,10 +369,10 @@
   }
 
   async function testCountryCopy(frameId, country, expected, unexpected) {
-    var doc = await readyFrame(frameId, "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var doc = await readyFrame(frameId, "[data-guia-asesoria-checkout][data-lv-asesoria-bound='true']");
     var win = doc.defaultView;
     installCheckoutMock(win, "embedded", country);
-    var btn = doc.querySelector("[data-guia-checkout]");
+    var btn = doc.querySelector("[data-guia-asesoria-checkout]");
     btn.click();
     for (var i = 0; i < 40; i += 1) {
       if (doc.querySelector("[data-guia-pago-mount][data-mounted='true']")) break;
@@ -468,35 +404,25 @@
     }
     symptom.click();
     for (var i = 0; i < 40; i += 1) {
-      if (doc.querySelector("[data-guia-checkout][data-lv-checkout-bound='true']")) break;
+      if (doc.querySelector("[data-guia-selector-result] a[href*='#desbloquear']")) break;
       await wait(40);
     }
-    var btn = doc.querySelector("[data-guia-checkout]");
-    if (!btn) {
-      fail("Selector: falta el botón de compra");
+    var link = doc.querySelector("[data-guia-selector-result] a[href*='#desbloquear']");
+    if (!link) {
+      fail("Selector: falta el enlace de desbloqueo gratuito");
       return;
     }
-    var state = installCheckoutMock(doc.defaultView, "embedded");
-    btn.click();
-    for (var j = 0; j < 40; j += 1) {
-      if (doc.querySelector("[data-guia-pago]:not([hidden])")) break;
-      await wait(40);
+    if (String(link.getAttribute("href") || "").indexOf("rotacismo-sonidos-dificiles") === -1) {
+      fail("Selector: el enlace no abre la guía elegida");
     }
-    var title = doc.querySelector("[data-guia-pago-titulo]");
-    if (!title || String(title.textContent || "").indexOf("Rotacismo") === -1) {
-      fail("Selector: el diálogo no muestra la guía elegida");
-    }
-    var embedded = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; })[0];
-    if (!embedded || embedded.body.slug !== "rotacismo-sonidos-dificiles") {
-      fail("Selector: el payload no envía el slug de rotacismo");
-    }
+    if (doc.querySelector("[data-guia-checkout]")) fail("Selector: no debe abrir el pago de la guía");
   }
 
   async function testFallback() {
-    var doc = await readyFrame("fallback", "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var doc = await readyFrame("fallback", "[data-guia-asesoria-checkout][data-lv-asesoria-bound='true']");
     var win = doc.defaultView;
     var state = installCheckoutMock(win, "hosted-fallback");
-    var btn = doc.querySelector("[data-guia-checkout]");
+    var btn = doc.querySelector("[data-guia-asesoria-checkout]");
     btn.click();
     var href = "";
     for (var i = 0; i < 40; i += 1) {
@@ -509,7 +435,7 @@
       fail("Fallback: no intentó primero el modo integrado");
     }
     if (!hosted) fail("Fallback: no pidió el modo alojado cuando faltaba client_secret");
-    else if (hosted.body.slug !== "rotacismo-sonidos-dificiles") {
+    else if (hosted.body.slug !== "asesoria-personalizada") {
       fail("Fallback: el modo alojado no envía slug");
     }
     if (href.indexOf("/guias/") === -1 || href.indexOf("compra=ok") === -1) {
@@ -519,7 +445,7 @@
 
   Promise.resolve()
     .then(testLandingModal)
-    .then(testAdvisoryToggle)
+    .then(testGuideHasNoCheckout)
     .then(function () {
       return testCountryCopy("landing-es", "ES", "Bizum, tarjeta, Apple Pay o Google Pay");
     })
@@ -530,7 +456,7 @@
     .then(testFallback)
     .then(testStandaloneAdvisory)
     .then(testAdvisoryReturn)
-    .then(function () { return testUnlockedOffer("unlocked", "[data-guia-checkout]"); })
+    .then(function () { return testUnlockedOffer("unlocked", "[data-guia-gratis]"); })
     .then(function () { return testUnlockedOffer("modulo6", "[data-guia-locked]"); })
     .then(function () {
       out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";

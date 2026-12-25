@@ -121,7 +121,7 @@ class GuiasFase1Tests(unittest.TestCase):
             self.assertIn("Course", types, name)
             self.assertIn("BreadcrumbList", types, name)
             product = next(node for node in nodes if node.get("@type") == "Product")
-            self.assertEqual(product["offers"]["price"], "29.00")
+            self.assertEqual(product["offers"]["price"], "0.00")
             self.assertEqual(product["offers"]["priceCurrency"], "EUR")
             author = product.get("author") or product.get("brand")
             self.assertEqual(author["name"], "Laura Vidal Pastor")

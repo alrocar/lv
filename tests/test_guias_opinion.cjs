@@ -32,7 +32,7 @@ test('opinion form copy is Spanish and mounts only after module 6 unlocks', () =
     '5 · Muy útil',
     '¿Qué te ha resultado más útil?',
     '¿Qué mejorarías o echarías en falta?',
-    'Autorizo a Laura a publicar mi comentario de forma anónima como testimonio en la web.',
+    'Autorizo a que se publique mi comentario de forma anónima como testimonio en la web.',
     'Enviar opinión',
     'Actualizar opinión',
     'Gracias por compartir tu opinión. Puedes actualizarla cuando quieras.',

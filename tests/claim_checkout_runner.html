@@ -76,8 +76,8 @@
       if (text.indexOf("Tu guía ya está desbloqueada.") === -1) fail("Falta la confirmación de desbloqueo: " + text);
       if (text.indexOf("enlace de acceso") === -1) fail("Falta el enlace de acceso en la confirmación");
       if (!doc.querySelector("[data-lv-access-bar]")) fail("No se aplicó la interfaz desbloqueada");
-      var locked = doc.querySelector("[data-guia-checkout]");
-      if (locked && !locked.hidden) fail("Sigue visible el botón de compra");
+      var locked = doc.querySelector("[data-guia-gratis]");
+      if (locked && !locked.hidden) fail("Sigue visible el formulario de desbloqueo");
       if (page === "modulo") {
         var wall = doc.querySelector("[data-guia-wall], .guia-wall");
         var unlocked = doc.getElementById("lv-unlocked-content");
@@ -91,13 +91,13 @@
       if (text.indexOf("El acceso ya está activado.") === -1) fail("Falta el aviso de acceso ya activado: " + text);
       if (text.indexOf("enlace") === -1) fail("El aviso no apunta al correo");
       if (doc.querySelector("[data-lv-access-bar]")) fail("No debía desbloquear sin sesión");
-      var form = doc.querySelector("[data-guia-magic]");
-      if (!form || form.hidden) fail("El formulario de enlace de acceso debe seguir disponible");
+      var form = doc.querySelector("[data-guia-gratis]");
+      if (!form || form.hidden) fail("El formulario de desbloqueo gratuito debe seguir disponible");
     } else {
       if (text.indexOf("correo") === -1) fail("El aviso de respaldo no apunta al correo: " + text);
       if (doc.querySelector("[data-lv-access-bar]")) fail("No debía desbloquear en el modo " + mode);
-      var magic = doc.querySelector("[data-guia-magic]");
-      if (magic && magic.hidden) fail("El formulario de enlace de acceso debe seguir disponible");
+      var unlock = doc.querySelector("[data-guia-gratis]");
+      if (unlock && unlock.hidden) fail("El formulario de desbloqueo gratuito debe seguir disponible");
     }
   }
 
