@@ -166,12 +166,12 @@ class GuiasSliceTests(unittest.TestCase):
 
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/guias.js?v=20261225-pago"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261225-pago"', hub)
+        self.assertIn('src="/assets/guias.js?v=20261225-pago-buho"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261225-pago-buho"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('src="/assets/guias.js?v=20261225-pago"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261225-pago"', source, name)
+            self.assertIn('src="/assets/guias.js?v=20261225-pago-buho"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261225-pago-buho"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -606,8 +606,8 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertIn("data-guia-locked", module6, slug)
             self.assertNotIn("¿Qué te ha parecido esta guía?", module6, slug)
             self.assertNotIn("data-guia-opinion", module6, slug)
-            self.assertIn('src="/assets/guias.js?v=20261225-pago"', module6, slug)
-            self.assertIn('href="/assets/guias.css?v=20261225-pago"', module6, slug)
+            self.assertIn('src="/assets/guias.js?v=20261225-pago-buho"', module6, slug)
+            self.assertIn('href="/assets/guias.css?v=20261225-pago-buho"', module6, slug)
             for other in range(2, 6):
                 shell = (ROOT / f"guias/{slug}/modulo-{other}/index.html").read_text(encoding="utf-8")
                 self.assertNotIn("data-guia-opinion", shell, f"{slug} modulo-{other}")

@@ -107,13 +107,23 @@ test('embedded checkout client keeps Spanish editorial copy and cleanup hooks', 
     'role", "dialog"',
     'aria-modal',
     'query.get("checkout") === "ok"',
-    'query.get("compra") === "ok"'
+    'query.get("compra") === "ok"',
+    'Tarjeta, Apple Pay o Google Pay',
+    'Bizum, tarjeta, Apple Pay o Google Pay',
+    '/assets/mascot/buho-saludo.webp',
+    'guia-pago-buho'
   ].forEach((phrase) => assert.ok(script.includes(phrase), phrase));
   assert.match(script, /payload\.ui_mode = "embedded"/);
   assert.match(script, /startHostedCheckout/);
   assert.doesNotMatch(script, /js\.stripe\.com\/v3\/"><\/script>/);
+  assert.doesNotMatch(script, /en España/);
+  assert.doesNotMatch(script, /Google Pay, Link/);
+  assert.doesNotMatch(script, /Link y Bizum/);
+  assert.doesNotMatch(script, /Link o Bizum/);
   assert.match(css, /\.guia-pago-dialogo/);
   assert.match(css, /border-radius:\s*0/);
+  assert.match(css, /\.guia-pago-arte[^{]*\{[^}]*background:\s*transparent/);
+  assert.match(css, /\.guia-pago-arte img[^{]*\{[^}]*mix-blend-mode:\s*multiply/);
   assert.doesNotMatch(css, /\.guia-pago[^{]*\{[^}]*border-left:\s*[34]px/);
   const visible = [
     'Preparando la pasarela segura…',
@@ -135,7 +145,7 @@ test('purchase buttons open the editorial dialog, destroy on close, and fall bac
     const stdout = await dumpDom(
       chrome,
       `http://127.0.0.1:${port}/tests/embedded_checkout_runner.html`,
-      18000
+      24000
     );
     assert.match(stdout, /<title>PASS<\/title>/, stdout.slice(0, 2200));
     assert.doesNotMatch(stdout, /<title>FAIL<\/title>/);

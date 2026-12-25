@@ -2053,6 +2053,14 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
   background: #fdf8e6;
   border-bottom: 1px solid #c8c8bf;
 }
+.guia-pago-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.guia-pago-cabecera-texto { min-width: 0; flex: 1 1 auto; }
 .guia-pago-ceja {
   display: inline-block;
   margin: 0 0 14px;
@@ -2064,10 +2072,19 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
   text-transform: uppercase;
 }
 .guia-pago-resumen h2 {
-  margin: 0 0 16px;
+  margin: 0;
   font: 700 clamp(1.45rem, 2.4vw, 2rem)/1.15 "Work Sans", "LV Work Sans", Arial, sans-serif;
   letter-spacing: -0.03em;
   color: #30302e;
+}
+.guia-pago-buho,
+.guia-pago .lv-owl.guia-pago-buho {
+  width: 64px;
+  height: auto;
+  margin: 0;
+  background: none;
+  border: 0;
+  mix-blend-mode: multiply;
 }
 .guia-pago-arte {
   display: block;
@@ -2075,9 +2092,9 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
   width: 100%;
   max-width: 280px;
   margin: 0 0 18px;
-  padding: 12px;
-  background: #fcfcf8;
-  border: 1px solid #c8c8bf;
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
 }
 .guia-pago-arte img {
@@ -2086,8 +2103,10 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
   max-width: 100%;
   height: auto;
   max-height: 148px;
-  margin: 0 auto;
+  margin: 0;
   object-fit: contain;
+  background: transparent;
+  mix-blend-mode: multiply;
 }
 .guia-pago-precio {
   margin: 0 0 18px;
@@ -2283,6 +2302,8 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
 
 @media (max-width: 919px) {
   .guia-pago-dialogo { overflow: auto; -webkit-overflow-scrolling: touch; }
+  .guia-pago-buho,
+  .guia-pago .lv-owl.guia-pago-buho { width: 52px; }
   .guia-pago-arte { max-width: 220px; }
   .guia-pago-arte img { max-height: 112px; }
   .guia-pago-incluye:not([open]) .guia-pago-incluye-cuerpo { display: none; }

@@ -7,6 +7,8 @@
 <body>
 <pre id="out">pending</pre>
 <iframe id="landing" src="/guias/habla-18-48-meses/" title="landing"></iframe>
+<iframe id="landing-es" src="/guias/habla-18-48-meses/" title="landing-es"></iframe>
+<iframe id="landing-mx" src="/guias/habla-18-48-meses/" title="landing-mx"></iframe>
 <iframe id="selector" src="/guias/" title="selector"></iframe>
 <iframe id="fallback" src="/guias/rotacismo-sonidos-dificiles/" title="fallback"></iframe>
 <script>
@@ -31,7 +33,7 @@
     return frame.contentDocument;
   }
 
-  function installCheckoutMock(win, mode) {
+  function installCheckoutMock(win, mode, country) {
     var state = {
       calls: [],
       destroyed: 0,
@@ -80,13 +82,15 @@
             ok: true,
             status: 200,
             json: function () {
-              return Promise.resolve({
+              var payload = {
                 ok: true,
                 ui_mode: "embedded",
                 client_secret: "cs_test_embedded_secret",
                 publishable_key: "pk_test_embedded",
                 session_id: "cs_test_embedded"
-              });
+              };
+              if (country) payload.country = country;
+              return Promise.resolve(payload);
             }
           });
         }
@@ -147,15 +151,20 @@
       "Pago seguro cifrado por Stripe",
       "Tus datos bancarios nunca pasan por esta web.",
       "código promocional",
-      "Bizum"
+      "Tarjeta, Apple Pay o Google Pay"
     ].forEach(function (phrase) {
       if (text.indexOf(phrase) === -1) fail("Landing: falta el texto «" + phrase + "»");
     });
     ["checkout", "embed", "loading", "feedback"].forEach(function (word) {
       if (text.toLowerCase().indexOf(word) !== -1) fail("Landing: anglicismo visible: " + word);
     });
-    if (doc.querySelectorAll("[data-guia-pago] img.lv-owl, [data-guia-pago] .lv-owl").length) {
-      fail("Landing: el diálogo no debe añadir un búho");
+    if (/\bLink\b/.test(text)) fail("Landing: el diálogo menciona Link");
+    if (text.indexOf("en España") !== -1) fail("Landing: el diálogo menciona en España");
+    if (text.indexOf("Bizum") !== -1) fail("Landing: sin país no debe mencionar Bizum");
+    var owls = doc.querySelectorAll("[data-guia-pago] img.lv-owl, [data-guia-pago] .guia-pago-buho");
+    if (owls.length !== 1) fail("Landing: el diálogo debe incluir un solo búho");
+    else if (String(owls[0].getAttribute("src") || "").indexOf("/assets/mascot/") === -1) {
+      fail("Landing: el búho del diálogo no usa la mascota de marca");
     }
     var art = doc.querySelector("[data-guia-pago-arte]");
     if (!art || String(art.getAttribute("src") || "").indexOf("habla-18-48-apertura.webp") === -1) {
@@ -186,6 +195,31 @@
     await wait(40);
     if (!doc.querySelector("[data-guia-pago]").hidden) fail("Landing: Escape no cerró el diálogo");
     if (state.destroyed < 2) fail("Landing: destroy() no se llamó al pulsar Escape");
+  }
+
+  async function testCountryCopy(frameId, country, expected, unexpected) {
+    var doc = await readyFrame(frameId, "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var win = doc.defaultView;
+    installCheckoutMock(win, "embedded", country);
+    var btn = doc.querySelector("[data-guia-checkout]");
+    btn.click();
+    for (var i = 0; i < 40; i += 1) {
+      if (doc.querySelector("[data-guia-pago-mount][data-mounted='true']")) break;
+      await wait(40);
+    }
+    var fold = doc.querySelector(".guia-pago-incluye");
+    if (fold) fold.open = true;
+    var text = visibleText(doc);
+    if (text.indexOf(expected) === -1) {
+      fail(frameId + ": falta el texto «" + expected + "»");
+    }
+    if (unexpected && text.indexOf(unexpected) !== -1) {
+      fail(frameId + ": no debe mostrar «" + unexpected + "»");
+    }
+    if (/\bLink\b/.test(text)) fail(frameId + ": el diálogo menciona Link");
+    if (text.indexOf("en España") !== -1) fail(frameId + ": el diálogo menciona en España");
+    var close = doc.querySelector(".guia-pago-cerrar");
+    if (close) close.click();
   }
 
   async function testSelectorModal() {
@@ -250,6 +284,12 @@
 
   Promise.resolve()
     .then(testLandingModal)
+    .then(function () {
+      return testCountryCopy("landing-es", "ES", "Bizum, tarjeta, Apple Pay o Google Pay");
+    })
+    .then(function () {
+      return testCountryCopy("landing-mx", "MX", "Tarjeta, Apple Pay o Google Pay", "Bizum");
+    })
     .then(testSelectorModal)
     .then(testFallback)
     .then(function () {
