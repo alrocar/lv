@@ -20,7 +20,7 @@
   --guia-muted: #787872;
   --guia-line: #e5e5e0;
   --guia-line-hover: #c8c8c0;
-  --guia-paper: #ffffff;
+  --guia-paper: #fcfcf8;
   --guia-surface: #f8f8f6;
   --guia-cta: #f2b705;
   --guia-cta-hover: #e0a800;
@@ -42,7 +42,7 @@
 
 body.lv-guias [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: light; }
 
 body.lv-guias {
   margin: 0;
@@ -1282,15 +1282,28 @@ img.lv-owl{max-width:100%}
   border-radius: 0;
   margin: 0 0 32px;
 }
-.lv-atajo-label {
+.lv-epigrafe,
+.lv-atajo-label,
+.lv-card-eyebrow,
+.lv-card-accent .lv-card-eyebrow,
+.lv-onepager-head::before,
+.lv-secuencia-kicker,
+.lv-cierre-kicker,
+.lv-secuencia-paso .lv-card-eyebrow {
   display: inline-block;
-  font: 700 13px/1.3 var(--guia-sans);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: #30302e;
-  margin: 0 0 14px;
-  padding-bottom: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   border-bottom: 7px solid #d99b00;
+  padding-bottom: 9px;
+  font-family: var(--guia-sans);
+  line-height: 1.2;
+  background: none;
+}
+.lv-atajo-label {
+  margin: 0 0 14px;
 }
 .lv-atajo ol,
 .lv-atajo ul { margin: 0; padding-left: 1.15rem; }
@@ -1434,18 +1447,10 @@ img.lv-owl{max-width:100%}
   background: #fffdf5;
 }
 .lv-card-eyebrow {
-  margin: 0 0 6px;
-  font: 700 11.5px/1.2 var(--guia-sans);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #8F6200;
+  margin: 0 0 10px;
 }
 .lv-card-accent .lv-card-eyebrow {
-  display: inline-block;
-  color: #30302e;
-  padding-bottom: 9px;
   margin-bottom: 10px;
-  border-bottom: 7px solid #d99b00;
 }
 .lv-words-pill {
   margin: 10px 0 0;
@@ -1505,14 +1510,7 @@ details.lv-profundizar > summary {
 }
 .lv-onepager-head::before {
   content: "Hoja resumen";
-  display: inline-block;
-  font: 700 10px/1.2 var(--guia-sans);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #30302e;
-  padding-bottom: 9px;
   margin: 0 0 12px;
-  border-bottom: 7px solid #d99b00;
 }
 .lv-onepager-head h2 { margin: 0 0 6px; }
 .lv-onepager-grid {
@@ -1546,8 +1544,171 @@ details.lv-profundizar > summary {
   .guia-stage { padding-left: 14px; padding-right: 14px; }
 }
 
+/* Apertura editorial, secuencia paso a paso y ficha de cierre. */
+.lv-apertura {
+  margin: 12px 0 40px;
+  padding: 8px 0 0;
+  background: #fcfcf8;
+}
+.lv-apertura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+.lv-secuencia {
+  margin: 40px 0;
+  background: #fcfcf8;
+}
+.lv-secuencia-kicker { margin: 0 0 14px; }
+.lv-secuencia h2 { margin-top: 0; }
+.lv-secuencia-layout { display: grid; gap: 20px; }
+.lv-secuencia-escenario { display: none; }
+.lv-secuencia-marco {
+  background: transparent;
+  padding: 0;
+}
+.lv-secuencia-img {
+  display: none;
+  width: 100%;
+  height: auto;
+  max-height: min(28vh, 220px);
+  object-fit: contain;
+  margin-inline: auto;
+  background: transparent;
+}
+.lv-secuencia-img.is-active { display: block; }
+.lv-secuencia-progreso {
+  margin: 0 0 8px;
+  color: #30302e;
+  font: 700 10px/1.2 var(--guia-sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.lv-secuencia-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lv-secuencia-nav button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid #30302e;
+  border-radius: 0;
+  background: #ffffff;
+  color: #30302e;
+  font: 700 12px/1 var(--guia-sans);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.lv-secuencia-nav button[aria-pressed="true"] {
+  background: #f2b705;
+  border-color: #30302e;
+}
+.lv-secuencia-pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lv-secuencia-paso {
+  padding: 8px 0 28px;
+}
+.lv-secuencia-paso h3 {
+  margin: 12px 0 8px;
+  font: 700 1.125rem/1.3 var(--guia-sans);
+  letter-spacing: -0.015em;
+  color: #30302e;
+}
+.lv-secuencia-paso-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 0;
+  background: transparent;
+}
+.lv-secuencia.is-ready .lv-secuencia-escenario {
+  display: block;
+  position: sticky;
+  top: calc(var(--guia-topbar) + 8px);
+  z-index: 3;
+  background: #fcfcf8;
+  padding: 8px 0 12px;
+}
+.lv-secuencia.is-ready .lv-secuencia-paso {
+  min-height: 58vh;
+  padding: 20px 0 36px;
+  scroll-margin-top: calc(var(--guia-topbar) + 42vh);
+}
+.lv-secuencia.is-ready .lv-secuencia-paso-img { display: none; }
+.lv-secuencia-img,
+.lv-secuencia-paso-img,
+.lv-apertura img { transition: opacity 180ms ease; }
+
+.lv-cierre {
+  margin: 36px 0;
+  padding: 22px 20px;
+  background: #ffffff;
+  border: 2px solid #30302e;
+  border-radius: 0;
+}
+.lv-cierre-kicker { margin: 0 0 12px; }
+.lv-cierre h2 { margin: 0 0 8px; }
+.lv-cierre-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+}
+.lv-cierre-box {
+  background: #fcfcf8;
+  border: 1.5px solid #30302e;
+  border-radius: 0;
+  padding: 14px;
+}
+.lv-cierre-box p { margin: 10px 0 0; }
+
+@media (min-width: 960px) {
+  .lv-secuencia.is-ready .lv-secuencia-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: 28px;
+  }
+  .lv-secuencia.is-ready .lv-secuencia-img { max-height: min(46vh, 340px); }
+  .lv-secuencia.is-ready .lv-secuencia-paso {
+    min-height: 52vh;
+    padding: 8px 0 48px;
+    scroll-margin-top: calc(var(--guia-topbar) + 24px);
+  }
+}
+
+@media (max-width: 959px) {
+  .lv-secuencia.is-ready .lv-secuencia-img { max-height: min(22vh, 168px); }
+  .lv-secuencia.is-ready .lv-secuencia-paso {
+    min-height: 46vh;
+    scroll-margin-top: calc(var(--guia-topbar) + 36vh);
+  }
+}
+
+@media (max-width: 640px) {
+  .lv-cierre-grid { grid-template-columns: 1fr; }
+  .lv-cierre { padding: 18px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-secuencia-img,
+  .lv-secuencia-paso-img,
+  .lv-apertura img { transition: none; }
+}
+
 @media print {
   .lv-onepager { break-inside: avoid; }
+  .lv-secuencia-escenario { display: none !important; }
+  .lv-secuencia-paso-img { display: block !important; }
+  .lv-secuencia-paso { min-height: 0; }
+  .lv-cierre { break-inside: avoid; }
   .guia-topbar,
   .guia-sidebar,
   .guia-rail,

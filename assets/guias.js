@@ -348,6 +348,84 @@
     paintTrackerBadges(scope, saved);
   }
 
+  function setupSecuencia(root) {
+    var scope = root || document;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scope.querySelectorAll("[data-lv-secuencia]").forEach(function (secuencia) {
+      if (secuencia.getAttribute("data-lv-secuencia-bound") === "true") return;
+      secuencia.setAttribute("data-lv-secuencia-bound", "true");
+      secuencia.classList.add("is-ready");
+
+      var pasos = Array.prototype.slice.call(secuencia.querySelectorAll("[data-lv-secuencia-paso]"));
+      var botones = Array.prototype.slice.call(secuencia.querySelectorAll("[data-lv-secuencia-btn]"));
+      var imagenes = Array.prototype.slice.call(secuencia.querySelectorAll("[data-lv-secuencia-img]"));
+      var progreso = secuencia.querySelector("[data-lv-secuencia-progreso]");
+      var total = pasos.length || 4;
+      var actual = "1";
+      var bloqueoHasta = 0;
+
+      function pintar(id) {
+        actual = String(id);
+        var indice = Number(actual);
+        if (progreso) {
+          progreso.textContent = String(indice).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+        }
+        imagenes.forEach(function (img) {
+          var activa = img.getAttribute("data-lv-secuencia-img") === actual;
+          img.classList.toggle("is-active", activa);
+          if (activa) img.removeAttribute("hidden");
+          else img.setAttribute("hidden", "");
+        });
+        botones.forEach(function (btn) {
+          var activo = btn.getAttribute("data-lv-secuencia-btn") === actual;
+          btn.setAttribute("aria-pressed", activo ? "true" : "false");
+        });
+        pasos.forEach(function (paso) {
+          paso.classList.toggle("is-active", paso.getAttribute("data-lv-secuencia-paso") === actual);
+        });
+      }
+
+      function irA(id, desplazar) {
+        pintar(id);
+        if (!desplazar) return;
+        var destino = secuencia.querySelector('[data-lv-secuencia-paso="' + id + '"]');
+        if (!destino) return;
+        bloqueoHasta = Date.now() + (reduceMotion ? 80 : 700);
+        destino.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+
+      botones.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          irA(btn.getAttribute("data-lv-secuencia-btn"), true);
+        });
+      });
+
+      if ("IntersectionObserver" in window && pasos.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (Date.now() < bloqueoHasta) return;
+          var visible = entries
+            .filter(function (entry) { return entry.isIntersecting; })
+            .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; })[0];
+          if (!visible) return;
+          var id = visible.target.getAttribute("data-lv-secuencia-paso");
+          if (id && id !== actual) pintar(id);
+        }, {
+          root: null,
+          rootMargin: window.matchMedia("(max-width: 959px)").matches
+            ? "-42% 0px -28% 0px"
+            : "-30% 0px -40% 0px",
+          threshold: [0.2, 0.45, 0.7]
+        });
+        pasos.forEach(function (paso) { observer.observe(paso); });
+      }
+
+      pintar(actual);
+    });
+  }
+
   function setupPrint(root) {
     var scope = root || document;
     scope.querySelectorAll("[data-lv-print], [data-guia-print], button.lv-print, .guia-print-btn").forEach(function (btn) {
@@ -363,6 +441,7 @@
   function initUnlockedWidgets(root) {
     setupQuiz(root);
     setupTracker(root);
+    setupSecuencia(root);
     setupPrint(root);
     setupComplete();
     renderProgress();
@@ -940,6 +1019,7 @@
     setupSpy();
     setupChallenge();
     setupQuiz();
+    setupSecuencia();
     setupComplete();
     renderProgress();
     setupGuideAccess();
