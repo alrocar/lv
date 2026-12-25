@@ -94,6 +94,14 @@
     else if (contact.getAttribute("href").indexOf("para=bebe") === -1 || contact.getAttribute("href").indexOf("motivo=bebe-entiende") === -1) {
       fail("Portada: el enlace a contacto no lleva el contexto: " + contact.getAttribute("href"));
     }
+    var valorar = doc.querySelector('.guia-selector-card a[href="#contacto-form"]');
+    if (!valorar) fail("Portada: falta Pedir valoración hacia el formulario");
+    var homeForm = doc.getElementById("contacto-form");
+    if (!homeForm || !homeForm.querySelector("[data-lv-contact-triage]")) {
+      fail("Portada: el formulario no tiene las mismas opciones que contacto");
+    } else if (homeForm.getAttribute("data-lv-triage-prefix") !== "[Bebé o peque · No se le entiende]") {
+      fail("Portada: el formulario no reflejó la selección superior: " + homeForm.getAttribute("data-lv-triage-prefix"));
+    }
     if (doc.querySelectorAll('img[src*="/assets/mascot/"]').length !== 1) {
       fail("Portada: debe haber un solo búho");
     }
