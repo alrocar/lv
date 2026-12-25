@@ -43,7 +43,12 @@ class ConversionTests(unittest.TestCase):
             self.assertIn('width="1200"', source, name)
             self.assertIn('height="901"', source, name)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('src="/wp-content/uploads/2014/08/laura-circle.png"', home)
+        self.assertIn('src="/assets/laura-retrato.webp"', home)
+        self.assertNotIn('src="/wp-content/uploads/2014/08/laura-circle.png"', home)
+        identity = (ROOT / "assets/identity.css").read_text(encoding="utf-8")
+        self.assertIn(".option-identity .portrait {\n  align-self: center;\n  padding: 0;\n  max-width: 340px;\n  background: #30302e;\n  overflow: hidden;", identity)
+        self.assertIn("object-fit: cover;", identity)
+        self.assertTrue((ROOT / "assets/laura-retrato.webp").is_file())
 
     def test_homepage_keeps_local_h1_and_elevates_online(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
