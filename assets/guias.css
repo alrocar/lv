@@ -1983,10 +1983,11 @@ details.lv-profundizar > summary {
 
 /* Pago integrado editorial: diálogo a pantalla completa, esquinas rectas. */
 body.guia-pago-abierto { overflow: hidden; }
+body.guia-pago-abierto .lv-consent { z-index: 80; }
 .guia-pago {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 100010;
   display: grid;
   place-items: stretch;
 }
@@ -2014,20 +2015,31 @@ body.guia-pago-abierto { overflow: hidden; }
 .guia-pago-cerrar {
   position: sticky;
   top: 0;
-  z-index: 3;
-  align-self: flex-end;
-  width: 44px;
-  height: 44px;
+  z-index: 4;
+  align-self: stretch;
+  width: 100%;
   min-width: 44px;
-  min-height: 44px;
-  margin: 10px 10px 0 0;
-  padding: 0;
-  border: 1px solid #c8c8bf;
+  min-height: 52px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 0;
+  border-bottom: 1px solid #c8c8bf;
   border-radius: 0;
   background: #fcfcf8;
   color: #30302e;
   font: 700 28px/1 "Work Sans", "LV Work Sans", Arial, sans-serif;
   cursor: pointer;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.guia-pago-cerrar span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c8c8bf;
 }
 .guia-pago-cerrar:hover { background: #fdf8e6; }
 .guia-pago-grid {
@@ -2099,10 +2111,27 @@ body.guia-pago-abierto { overflow: hidden; }
   padding: 12px 14px;
   cursor: pointer;
   list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
   font: 700 15px/1.35 "Work Sans", "LV Work Sans", Arial, sans-serif;
   color: #30302e;
 }
 .guia-pago-incluye > summary::-webkit-details-marker { display: none; }
+.guia-pago-incluye > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-right: 1.5px solid #8f6200;
+  border-bottom: 1.5px solid #8f6200;
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+.guia-pago-incluye[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-top: 10px;
+}
 .guia-pago-incluye-cuerpo { padding: 0 14px 16px; }
 .guia-pago-incluye h3 {
   margin: 8px 0 10px;
@@ -2144,13 +2173,16 @@ body.guia-pago-abierto { overflow: hidden; }
   font: 15px/1.45 Arial, Helvetica, sans-serif;
 }
 .guia-pago-paso-num {
-  display: inline-block;
-  align-self: start;
-  padding: 0 0 6px;
-  border-bottom: 7px solid #d99b00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #c8c8bf;
+  border-bottom: 4px solid #d99b00;
+  background: #fcfcf8;
   color: #30302e;
-  font: 700 12px/1.2 "Work Sans", "LV Work Sans", Arial, sans-serif;
-  letter-spacing: 1px;
+  font: 700 14px/1 "Work Sans", "LV Work Sans", Arial, sans-serif;
 }
 .guia-pago-autoria {
   margin: 8px 0 0;
@@ -2218,34 +2250,35 @@ body.guia-pago-abierto { overflow: hidden; }
 .guia-pago-estado { color: #30302e; font-weight: 700; }
 
 @media (min-width: 920px) {
-  .guia-pago { place-items: center; padding: 24px; }
+  .guia-pago { place-items: stretch; padding: 0; }
   .guia-pago-dialogo {
-    width: min(1120px, 100%);
-    height: min(860px, calc(100vh - 48px));
-    border: 1px solid #c8c8bf;
+    width: 100%;
+    height: 100%;
+    border: 0;
     overflow: hidden;
   }
   .guia-pago-cerrar {
-    position: absolute;
-    top: 12px;
-    right: 12px;
+    position: sticky;
+    top: 0;
+    width: 100%;
     margin: 0;
   }
   .guia-pago-grid {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    height: 100%;
+    height: calc(100% - 52px);
     overflow: hidden;
   }
   .guia-pago-resumen,
   .guia-pago-pasarela {
     overflow: auto;
-    padding: 36px 28px 32px;
+    padding: 28px 32px 32px;
   }
   .guia-pago-resumen { border-bottom: 0; border-right: 1px solid #c8c8bf; }
   .guia-pago-incluye { border: 0; background: transparent; }
   .guia-pago-incluye > summary { display: none; }
+  .guia-pago-incluye:not([open]) .guia-pago-incluye-cuerpo { display: block; }
   .guia-pago-incluye-cuerpo { padding: 0; }
-  .guia-pago-pasarela { padding-top: 48px; }
+  .guia-pago-pasarela { padding-top: 28px; }
 }
 
 @media (max-width: 919px) {

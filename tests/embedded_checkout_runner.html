@@ -129,8 +129,12 @@
     if (!close) fail("Landing: falta el botón de cierre");
     else {
       var box = close.getBoundingClientRect();
-      if (box.width < 44 || box.height < 44) fail("Landing: el cierre mide menos de 44px");
+      var mark = close.querySelector("span") || close;
+      var markBox = mark.getBoundingClientRect();
+      if (box.height < 44 || markBox.width < 44 || markBox.height < 44) fail("Landing: el cierre mide menos de 44px");
     }
+    var fold = doc.querySelector(".guia-pago-incluye");
+    if (fold) fold.open = true;
     var text = visibleText(doc);
     [
       "ACCESO COMPLETO · PAGO ÚNICO",

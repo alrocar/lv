@@ -3,7 +3,7 @@ import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = {"cdn-cgi/l/email-protection/index.html", "tests/selector_edit_runner.html", "tests/waitlist_runner.html", "tests/opinion_runner.html", "tests/claim_checkout_runner.html"}
+SKIP = {"cdn-cgi/l/email-protection/index.html", "tests/selector_edit_runner.html", "tests/waitlist_runner.html", "tests/opinion_runner.html", "tests/claim_checkout_runner.html", "tests/embedded_checkout_runner.html"}
 
 
 def html_pages():

@@ -1189,7 +1189,7 @@
           '<h2 id="guia-pago-titulo" data-guia-pago-titulo></h2>' +
           '<figure class="guia-pago-arte"><img data-guia-pago-arte src="" width="1200" height="840" alt="" decoding="async"></figure>' +
           '<p class="guia-pago-precio"><strong>29 €</strong> <span>IVA incluido · pago único, sin suscripciones ni renovaciones.</span></p>' +
-          '<details class="guia-pago-incluye" open>' +
+          '<details class="guia-pago-incluye"' + (window.matchMedia("(min-width: 920px)").matches ? " open" : "") + ">" +
             '<summary>Ver todo lo que incluye esta guía</summary>' +
             '<div class="guia-pago-incluye-cuerpo">' +
               '<h3>Qué desbloqueas al instante</h3>' +
@@ -1336,7 +1336,7 @@
     checkoutToken = token;
     checkoutBusy = true;
     btn.disabled = true;
-    setStatus(status, CHECKOUT_WAIT);
+    setStatus(status, "");
     openPagoDialog(slug, btn);
 
     requestCheckout(slug, true).then(function (result) {
