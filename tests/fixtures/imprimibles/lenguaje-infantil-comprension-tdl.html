@@ -1,0 +1,140 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 0 0 24px; border: 1px solid #e5e5e0; background: #f8f8f6; border-radius: 0; }
+.lv-print-sheet { background: #ffffff; border: 1px solid #e5e5e0; border-top: 4px solid #f2b705; padding: 26px 28px; margin: 0 0 28px; border-radius: 0; }
+.lv-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #e5e5e0; padding-bottom: 10px; margin-bottom: 14px; }
+.lv-print-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8f6200; margin: 0 0 4px; }
+.lv-print-head h2 { margin: 0; font-size: 20px; line-height: 1.25; color: #111111; }
+.lv-print-meta { font-size: 12px; color: #52524e; white-space: nowrap; }
+.lv-print-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px; }
+.lv-print-table th, .lv-print-table td { border: 1px solid #d8d8d2; padding: 7px 9px; text-align: left; vertical-align: top; }
+.lv-print-table th { background: #f8f8f6; font-weight: 700; color: #111111; }
+.lv-print-days { text-align: center; width: 34px; font-family: monospace; }
+.lv-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.lv-print-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+.lv-print-box { border: 1px solid #e5e5e0; padding: 11px 13px; border-radius: 0; }
+.lv-print-box-accent { background: #fffcf0; border-color: #f2b705; }
+.lv-print-box h3 { margin: 0 0 6px; font-size: 14px; color: #111111; }
+.lv-print-box p, .lv-print-box li { font-size: 12.5px; line-height: 1.45; margin: 0 0 4px; color: #2b2b28; }
+.lv-print-box ul, .lv-print-box ol { margin: 0; padding-left: 18px; }
+.lv-print-notes { border: 1px dashed #c8c8c0; padding: 10px 14px; margin-top: 10px; min-height: 54px; font-size: 12.5px; color: #52524e; }
+.lv-print-foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid #ecece6; font-size: 11px; color: #52524e; display: flex; justify-content: space-between; gap: 12px; }
+@media (max-width: 640px) { .lv-print-grid, .lv-print-grid-5 { grid-template-columns: 1fr; } .lv-print-head { flex-direction: column; } }
+@media print {
+  .lv-print-toolbar, .guia-topbar, .guia-sidebar, .guia-footer-nav, .guia-complete { display: none !important; }
+  .lv-print-sheet { break-after: page; border: 1px solid #cccccc; border-top: 4px solid #f2b705; margin: 0; padding: 18px 20px; }
+  .lv-print-sheet:last-of-type { break-after: auto; }
+}
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<strong>Cuatro fichas A4 listas para imprimir o guardar en PDF</strong>
+<p style="margin:4px 0 0;font-size:13px;color:#52524e;">Cada ficha salta automáticamente de página para que puedas colgarla en la nevera o llevarla a consulta y tutoría.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 · Para la nevera de casa</p>
+<h2>Guía rápida de consignas claras y reformulación</h2>
+</div>
+<span class="lv-print-meta">Guía 8 · Lenguaje y TDL</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Antes de dar una orden</h3>
+<ol>
+<li>Acércate y apaga el ruido si es posible.</li>
+<li>Di su nombre y espera su mirada.</li>
+<li>Habla en <strong>orden cronológico real</strong>: «primero…, luego…».</li>
+<li>Máximo <strong>dos pasos</strong> a la vez; marca con los dedos.</li>
+<li>Cuenta mentalmente hasta <strong>cinco</strong> antes de repetir.</li>
+</ol>
+</div>
+<div class="lv-print-box">
+<h3>Comprobar sin presionar</h3>
+<ul>
+<li>Evita: «¿Lo has entendido?»</li>
+<li>Usa: «¿Qué haces primero?» o «Enséñame por dónde empiezas».</li>
+<li>Si comete un error al hablar, <strong>reformula con calidez</strong> sin decir «así no se dice».</li>
+<li>Si se atasca con una palabra, ofrécele <strong>dos opciones</strong> reales.</li>
+</ul>
+</div>
+</div>
+<div class="lv-print-notes"><strong>Rutinas de nuestra casa donde mejor nos funciona este plan:</strong></div>
+<footer class="lv-print-foot"><span>Laura Vidal Pastor · Logopeda col. 46599</span><span>logopedavalencia.com</span></footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 · Tarjeta visual para contar historias</p>
+<h2>Cuenta tu historia en 5 pasos</h2>
+</div>
+<span class="lv-print-meta">Recortable o sobremesa</span>
+</header>
+<p style="font-size:13px;margin:0 0 10px;">Úsala mirando cuentos, tres fotos del móvil o al contar una anécdota del patio. Señala cada casilla con el dedo mientras avanzáis:</p>
+<div class="lv-print-grid-5">
+<div class="lv-print-box lv-print-box-accent"><h3>1. Quién</h3><p>¿Quién salía en la historia?</p></div>
+<div class="lv-print-box"><h3>2. Dónde</h3><p>¿En qué lugar pasó?</p></div>
+<div class="lv-print-box lv-print-box-accent"><h3>3. Qué pasó</h3><p>¿Cuál fue el problema o la sorpresa?</p></div>
+<div class="lv-print-box"><h3>4. Cómo se sintió</h3><p>¿Risa, susto, rabia, alegría?</p></div>
+<div class="lv-print-box lv-print-box-accent"><h3>5. Cómo acabó</h3><p>¿Cómo se solucionó al final?</p></div>
+</div>
+<div class="lv-print-notes"><strong>Palabras puente que podemos usar juntos:</strong> primero · después · porque · entonces · aunque · al final.</div>
+<footer class="lv-print-foot"><span>Laura Vidal Pastor · Logopeda col. 46599</span><span>logopedavalencia.com</span></footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 · Para llevar al pediatra o al logopeda</p>
+<h2>Registro de observación de comprensión y frases</h2>
+</div>
+<span class="lv-print-meta">Nombre y edad: _______________</span>
+</header>
+<table class="lv-print-table">
+<thead>
+<tr><th>Aspecto observado en las últimas 4 semanas</th><th class="lv-print-days">Sí</th><th class="lv-print-days">A veces</th><th class="lv-print-days">No</th><th>Ejemplo literal de casa</th></tr>
+</thead>
+<tbody>
+<tr><td>Sigue órdenes de 2 pasos sin gestos ni señalar</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Responde «sí» aunque no haya entendido la pregunta</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Omite artículos, nexos o confunde tiempos verbales</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Se queda buscando palabras («la cosa», «esto»)</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Le cuesta contar qué ocurrió en el patio en orden</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Antecedentes de otitis o dudas sobre su audición</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td></td></tr>
+</tbody>
+</table>
+<div class="lv-print-notes"><strong>Lenguas que se hablan en casa y notas para consulta:</strong></div>
+<footer class="lv-print-foot"><span>Laura Vidal Pastor · Logopeda col. 46599</span><span>logopedavalencia.com</span></footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 · Para preparar la tutoría y orientación</p>
+<h2>Lista de adaptaciones útiles en el colegio (Niveles II y III)</h2>
+</div>
+<span class="lv-print-meta">LOMLOE · D. 104/2018 · O. 20/2019</span>
+</header>
+<table class="lv-print-table">
+<thead>
+<tr><th>Medida de acceso o metodología</th><th class="lv-print-days">Prioridad</th><th>Acuerdo con el centro</th></tr>
+</thead>
+<tbody>
+<tr><td>Dar consignas en orden cronológico y de una en una</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Sentarlo cerca del docente, lejos de ruido y con contacto visual</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Anticipar el vocabulario clave y esquema visual antes del tema</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Enunciados cortos, una pregunta por apartado y verbo en negrita</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Lectura en voz alta de enunciados y tiempo extra en exámenes</td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td>Evaluar contenidos sin penalizar errores gramaticales en otras áreas</td><td class="lv-print-days">☐</td><td></td></tr>
+</tbody>
+</table>
+<div class="lv-print-notes"><strong>Fecha de revisión acordada con tutoría / orientación / AL:</strong></div>
+<footer class="lv-print-foot"><span>Laura Vidal Pastor · Logopeda col. 46599</span><span>logopedavalencia.com</span></footer>
+</article>
+</section>

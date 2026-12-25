@@ -1,0 +1,165 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 0 0 24px; border: 1px solid #c8c8bf; background: #fcfcf8; }
+.lv-print-sheet { background: #ffffff; border: 1px solid #c8c8bf; border-top: 4px solid #f2b705; padding: 24px 26px; margin: 0 0 28px; }
+.lv-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #c8c8bf; padding-bottom: 10px; margin-bottom: 14px; }
+.lv-print-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #565650; margin: 0 0 4px; }
+.lv-print-head h2 { margin: 0; font-size: 20px; line-height: 1.25; color: #30302e; }
+.lv-print-meta { font-size: 12px; color: #565650; white-space: nowrap; }
+.lv-print-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.lv-print-box { border: 1px solid #c8c8bf; padding: 12px 14px; background: #fcfcf8; }
+.lv-print-box-accent { border-top: 3px solid #f2b705; background: #ffffff; }
+.lv-print-box h3 { margin: 0 0 8px; font-size: 15px; color: #30302e; }
+.lv-print-box ul, .lv-print-box ol { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+.lv-print-box li { margin-bottom: 4px; }
+.lv-print-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.lv-print-table th, .lv-print-table td { border: 1px solid #c8c8bf; padding: 8px 9px; text-align: left; vertical-align: top; }
+.lv-print-table th { background: #f4f3ec; color: #30302e; font-weight: 700; }
+.lv-print-notes { border: 1px solid #c8c8bf; padding: 12px 14px; margin-top: 12px; font-size: 13.5px; line-height: 1.55; }
+@media (max-width: 640px) {
+  .lv-print-sheet { padding: 16px 14px; }
+  .lv-print-head { flex-direction: column; gap: 4px; }
+  .lv-print-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .lv-print-toolbar { display: none !important; }
+  .lv-print-sheet { border: 0; border-top: 3px solid #30302e; padding: 0 0 12px; margin: 0; page-break-after: always; break-after: page; }
+  .lv-print-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+}
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<p style="margin:0;font-weight:700;color:#30302e;">Cuatro fichas clínicas en formato A4</p>
+<p style="margin:4px 0 0;font-size:14px;color:#565650;">Pulsa el botón para imprimir en papel o elegir «Guardar como PDF» en el diálogo de impresión.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Para la nevera</p>
+<h2>Qué hacer y qué evitar en directo en casa</h2>
+</div>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Qué ayuda cada día</h3>
+<ul>
+<li>Mantén contacto visual tranquilo hasta que termine su frase.</li>
+<li>Deja una pausa real de 1 segundo antes de contestarle.</li>
+<li>Responde siempre a lo que ha contado, no a cómo lo ha dicho.</li>
+<li>Sustituye preguntas seguidas por comentarios sobre lo que está haciendo.</li>
+<li>Protege un turno de palabra cada vez en la mesa.</li>
+<li>Reserva 5 minutos diarios uno a uno sin pantallas (regla 4 comentarios por cada pregunta).</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Qué conviene evitar</h3>
+<ul>
+<li>Decir «habla despacio», «respira hondo» o «empieza otra vez».</li>
+<li>Adivinar o terminar sus palabras para «ayudarle».</li>
+<li>Apartar la mirada o poner gesto tenso durante un bloqueo.</li>
+<li>Hablar de su tartamudez en tercera persona delante de él.</li>
+<li>Elogiar solo los días sin atascos («hoy has hablado muy bien sin trabarte»).</li>
+</ul>
+</div>
+</div>
+<div class="lv-print-notes">
+<strong>Cuatro frases útiles para tener a mano:</strong><br>
+1. Si hay interrupción: «Un segundo, que estaba escuchando a [nombre]; ahora vas tú.»<br>
+2. Si se frustra: «Esa palabra se ha atascado y da rabia. Aquí te espero sin prisa.»<br>
+3. Si renuncia: «No pasa nada; cuando te apetezca me lo cuentas.»<br>
+4. Para valorar su iniciativa: «Me ha encantado cómo lo has explicado.»
+</div>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Seguimiento en casa</p>
+<h2>Registro clínico de observación (14 días)</h2>
+</div>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599</span>
+</header>
+<p style="margin:0 0 10px;font-size:13.5px;color:#565650;">Anota solo 1 o 2 momentos al día (sin hacerlo delante del niño). Esta tabla ayuda a detectar patrones reales y resulta muy útil si decides pedir valoración.</p>
+<table class="lv-print-table">
+<thead>
+<tr>
+<th>Fecha y momento</th>
+<th>Situación / con quién hablaba</th>
+<th>Tipo observado (palabra entera / sílaba / prolongación / bloqueo mudo)</th>
+<th>Tensión física o gesto (sí/no)</th>
+<th>Reacción emocional (tranquilo / frustrado / evita)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</tbody>
+</table>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Para entregar en mano</p>
+<h2>Nota breve para el colegio y la familia extensa</h2>
+</div>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>En el aula (tutora / profesorado)</h3>
+<ul>
+<li>Escuchar hasta el final sin completar sus palabras ni pedirle «despacio».</li>
+<li>Acordar con el alumno cómo prefiere leer en voz alta (por ejemplo, empezar de los primeros o lectura en pareja).</li>
+<li>En exposiciones orales, evaluar contenido sin penalizar pausas ni tiempo extra por disfluencias.</li>
+<li>Avisar a la familia si aparecen burlas o si empieza a evitar levantar la mano.</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>En casa de abuelos y familia</h3>
+<ul>
+<li>No señalar su forma de hablar ni pedirle que repita una frase bien.</li>
+<li>Mantener turnos tranquilos en la mesa sin pisarse al hablar.</li>
+<li>Responder siempre al contenido de lo que cuenta.</li>
+<li>Evitar comentar delante de él si «hoy se traba más o menos».</li>
+</ul>
+</div>
+</div>
+<div class="lv-print-notes">
+<strong>Espacio para notas personales de la familia (nombre, acuerdos concretos con el aula, teléfono):</strong><br><br><br>
+</div>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Consulta logopédica</p>
+<h2>Hoja de preparación para la primera valoración</h2>
+</div>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599 · 670 713 243</span>
+</header>
+<table class="lv-print-table">
+<tbody>
+<tr><th style="width:34%;">Edad actual y fecha aproximada de inicio</th><td>&nbsp;</td></tr>
+<tr><th>¿Cómo empezó? (progresivo / de golpe)</th><td>&nbsp;</td></tr>
+<tr><th>¿Hay antecedentes familiares de tartamudez?</th><td>&nbsp;</td></tr>
+<tr><th>Momentos donde habla con más fluidez</th><td>&nbsp;</td></tr>
+<tr><th>Momentos donde aparecen más bloqueos</th><td>&nbsp;</td></tr>
+<tr><th>¿Nota el problema o evita palabras/situaciones?</th><td>&nbsp;</td></tr>
+<tr><th>Observaciones del colegio o de otros entornos</th><td>&nbsp;</td></tr>
+<tr><th>Dos dudas principales que queremos resolver en consulta</th><td>&nbsp;</td></tr>
+</tbody>
+</table>
+</article>
+</section>

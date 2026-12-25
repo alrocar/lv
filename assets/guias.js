@@ -6,7 +6,6 @@
   var PRODUCT_SLUG = "habla-18-48-meses";
   var GUIDE_PATH = "/guias/habla-18-48-meses/";
   var PROGRESS_KEY = "lv_guia_habla_progreso";
-  var RETO_KEY = "lv_guia_habla_reto_3dias";
   var QUIZ_KEY = "lv_guia_habla_quiz_modulo1";
   var TRACKER_KEY = "lv_guia_habla_6w_v1";
   var MODULE_COUNT = 6;
@@ -124,7 +123,6 @@
     if (PRODUCT_SLUG === "habla-18-48-meses") return;
     var key = PRODUCT_SLUG.replace(/-/g, "_");
     PROGRESS_KEY = "lv_guia_" + key + "_progreso";
-    RETO_KEY = "lv_guia_" + key + "_reto_3dias";
     QUIZ_KEY = "lv_guia_" + key + "_quiz_modulo1";
     TRACKER_KEY = "lv_guia_" + key + "_6w_v1";
   }
@@ -298,46 +296,6 @@
     });
   }
 
-  function setupChallenge() {
-    var form = document.querySelector("[data-guia-reto]");
-    if (!form) return;
-    var boxes = form.querySelectorAll('input[type="checkbox"]');
-    var status = form.querySelector("[data-guia-reto-status]");
-    var refuerzo = form.querySelector("[data-guia-reto-refuerzo]");
-    var days = form.querySelectorAll("[data-guia-racha] [data-day]");
-
-    function load() {
-      var saved = readStore(RETO_KEY);
-      boxes.forEach(function (box) {
-        box.checked = Boolean(saved[box.name]);
-      });
-    }
-
-    function save() {
-      var data = {};
-      var done = 0;
-      boxes.forEach(function (box) {
-        data[box.name] = box.checked;
-        if (box.checked) done += 1;
-      });
-      writeStore(RETO_KEY, data);
-      days.forEach(function (day) {
-        day.classList.toggle("is-done", Boolean(data[day.getAttribute("data-day")]));
-      });
-      if (status) {
-        status.textContent = done === 0
-          ? "Marca cada día cuando lo hayas probado. Se guarda en este navegador."
-          : "Racha: " + done + " de 3 días. Se guarda en este navegador.";
-      }
-      if (refuerzo) refuerzo.hidden = done !== 3;
-    }
-
-    load();
-    save();
-    boxes.forEach(function (box) {
-      box.addEventListener("change", save);
-    });
-  }
 
   function setupQuiz(root) {
     var scope = root || document;
@@ -530,15 +488,34 @@
     });
   }
 
+  // Botones reales de las fichas A4: <button type="button" class="guia-button" onclick="window.print()">
+  // dentro de .lv-print-toolbar. El sanitizador elimina el onclick, así que el botón se reconoce
+  // por su sitio (la barra de impresión) y por los atributos data-* de impresión.
+  var PRINT_BUTTON_SELECTOR = "[data-lv-print], [data-guia-print], button.lv-print, .guia-print-btn, .lv-print-toolbar button, .lv-print-pack button.guia-button";
+  var printDelegationReady = false;
+
+  function printTriggerFrom(node) {
+    if (!node || node.nodeType !== 1 || typeof node.closest !== "function") return null;
+    var btn = node.closest("button, a, [role='button']");
+    if (!btn || !btn.matches(PRINT_BUTTON_SELECTOR)) return null;
+    return btn;
+  }
+
   function setupPrint(root) {
     var scope = root || document;
-    scope.querySelectorAll("[data-lv-print], [data-guia-print], button.lv-print, .guia-print-btn").forEach(function (btn) {
-      if (btn.getAttribute("data-lv-print-bound") === "true") return;
+    scope.querySelectorAll(PRINT_BUTTON_SELECTOR).forEach(function (btn) {
       btn.setAttribute("data-lv-print-bound", "true");
-      btn.addEventListener("click", function (event) {
-        event.preventDefault();
-        window.print();
-      });
+      if (!btn.hasAttribute("data-lv-print")) btn.setAttribute("data-lv-print", "");
+    });
+    if (printDelegationReady) return;
+    printDelegationReady = true;
+    // Delegación en document: funciona aunque el contenido desbloqueado se vuelva a pintar
+    // después de inicializar los widgets.
+    document.addEventListener("click", function (event) {
+      var btn = printTriggerFrom(event.target);
+      if (!btn) return;
+      event.preventDefault();
+      window.print();
     });
   }
 
@@ -572,6 +549,10 @@
         var name = attr.name.toLowerCase();
         var value = String(attr.value || "");
         if (name.indexOf("on") === 0 || value.indexOf("javascript:") === 0) {
+          // Conserva la intención de imprimir del onclick original como atributo data-*.
+          if (name === "onclick" && /^\s*(window\s*\.\s*)?print\s*\(\s*\)\s*;?\s*$/.test(value)) {
+            node.setAttribute("data-lv-print", "");
+          }
           node.removeAttribute(attr.name);
         }
       });
@@ -618,13 +599,12 @@
 
   function hasLocalGuideProgress() {
     if (completedCount(readStore(PROGRESS_KEY)) > 0) return true;
-    var reto = readStore(RETO_KEY);
     var quiz = readStore(QUIZ_KEY);
     var tracker = readStore(TRACKER_KEY);
     function anyTrue(store) {
       return Object.keys(store || {}).some(function (key) { return Boolean(store[key]); });
     }
-    return anyTrue(reto) || anyTrue(quiz) || anyTrue(tracker);
+    return anyTrue(quiz) || anyTrue(tracker);
   }
 
   function unlockedCtaHref() {
@@ -2112,6 +2092,51 @@
     if (wall) wall.hidden = true;
   }
 
+  function hideLockedShellChrome(reader) {
+    if (!reader) return;
+    var shellTldr = reader.querySelector("#tldr");
+    if (shellTldr && !shellTldr.closest("[data-guia-unlocked]")) {
+      shellTldr.hidden = true;
+    }
+    Array.prototype.slice.call(reader.children).forEach(function (child) {
+      if (child.tagName !== "P") return;
+      var text = (child.textContent || "").toLowerCase();
+      if (
+        text.indexOf("no está en el repositorio público") !== -1 ||
+        text.indexOf("se desbloquea con el acceso") !== -1 ||
+        child.hasAttribute("data-guia-locked-intro")
+      ) {
+        child.hidden = true;
+      }
+    });
+  }
+
+  function rebuildUnlockedRail(target) {
+    var railNav = document.querySelector(".guia-rail [data-guia-spy]");
+    if (!railNav || !target) return;
+    var items = [];
+    var seen = {};
+    target.querySelectorAll("section[id], details[id]").forEach(function (el) {
+      var id = el.getAttribute("id");
+      if (!id || seen[id]) return;
+      var labelEl = el.querySelector("h2, summary, .lv-atajo-label");
+      if (!labelEl) return;
+      var label = (labelEl.textContent || "").replace(/\s+/g, " ").trim();
+      if (!label) return;
+      seen[id] = true;
+      items.push({ id: id, label: label });
+    });
+    if (!items.length) return;
+    railNav.innerHTML = "";
+    items.forEach(function (item) {
+      var a = document.createElement("a");
+      a.href = "#" + item.id;
+      a.textContent = item.label;
+      railNav.appendChild(a);
+    });
+    setupSpy();
+  }
+
   function unlockProtectedContent(html, moduleId) {
     var zone = lockedZone();
     var target = unlockedTarget(zone);
@@ -2124,6 +2149,12 @@
     }
     target.hidden = false;
     target.innerHTML = sanitizeHtml(html);
+    var reader = document.querySelector(".guia-reader");
+    hideLockedShellChrome(reader);
+    if (reader && reader.querySelector(":scope > h1")) {
+      target.querySelectorAll("h1").forEach(function (dupH1) { dupH1.remove(); });
+    }
+    target.querySelectorAll(".guia-reto, [data-guia-reto]").forEach(function (el) { el.remove(); });
     if (zone) {
       zone.setAttribute("data-unlocked", "true");
       var loading = zone.querySelector("[data-guia-loading]");
@@ -2137,6 +2168,7 @@
     if (lockedEl) lockedEl.setAttribute("data-unlocked", "true");
     markModuleUnlocked(moduleId);
     initUnlockedWidgets(target);
+    rebuildUnlockedRail(target);
     mountOpinionForm();
     mountAdvisoryOffer();
   }
@@ -2259,7 +2291,6 @@
     setupTriage();
     setupDrawer();
     setupSpy();
-    setupChallenge();
     setupQuiz();
     setupSecuencia();
     setupComplete();

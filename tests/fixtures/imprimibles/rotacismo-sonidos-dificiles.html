@@ -1,0 +1,298 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  border: 1px solid #e5e5e0;
+  background: #f8f8f6;
+}
+.lv-print-sheet {
+  background: #ffffff;
+  border: 1px solid #e5e5e0;
+  border-top: 4px solid #f2b705;
+  padding: 26px 28px;
+  margin: 0 0 28px;
+}
+.lv-print-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid #e5e5e0;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.lv-print-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8f6200;
+  margin: 0 0 4px;
+}
+.lv-print-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #111111;
+}
+.lv-print-meta {
+  font-size: 12px;
+  color: #52524e;
+  white-space: nowrap;
+}
+.lv-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0 14px;
+}
+.lv-print-table th,
+.lv-print-table td {
+  border: 1px solid #d8d8d2;
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.lv-print-table th {
+  background: #f8f8f6;
+  font-weight: 700;
+  color: #111111;
+}
+.lv-print-days {
+  text-align: center;
+  width: 28px;
+  font-family: monospace;
+}
+.lv-print-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+.lv-print-box {
+  border: 1px solid #e5e5e0;
+  padding: 11px 13px;
+}
+.lv-print-box-accent {
+  background: #fffcf0;
+  border-color: #f2b705;
+}
+.lv-print-box h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #111111;
+}
+.lv-print-box p,
+.lv-print-box li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0 0 4px;
+}
+.lv-print-box ul,
+.lv-print-box ol {
+  margin: 0;
+  padding-left: 17px;
+}
+.lv-print-notes {
+  border: 1px dashed #c8c8c0;
+  padding: 10px 14px;
+  margin-top: 10px;
+  min-height: 54px;
+  font-size: 12.5px;
+  color: #52524e;
+}
+.lv-print-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ecece6;
+  font-size: 11px;
+  color: #52524e;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .lv-print-grid { grid-template-columns: 1fr; }
+  .lv-print-sheet { padding: 18px 16px; }
+  .lv-print-head { flex-direction: column; gap: 4px; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 11mm; }
+  .guia-topbar, .guia-sidebar, .guia-rail, .guia-pager, .guia-footer, .lv-print-toolbar { display: none !important; }
+  .lv-print-sheet { border: 1px solid #cccccc; border-top: 4px solid #f2b705; page-break-after: always; margin: 0; }
+  .lv-print-sheet:last-of-type { page-break-after: auto; }
+}
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<strong>Cuatro fichas A4 listas para imprimir o guardar en PDF</strong>
+<p style="margin: 4px 0 0; font-size: 14px; color: #52524e;">Incluye la Hoja resumen en una página, el registro de 5 minutos, el tablero de pares de palabras y la hoja de observación para consulta.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Hoja resumen en una página</p>
+<h2>Rotacismo y sonidos difíciles: resumen para la nevera</h2>
+</div>
+<span class="lv-print-meta">logopedavalencia.com</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Las 4 reglas de oro</h3>
+<ol>
+<li><strong>Oído antes que boca:</strong> juega con pares («pero / perro») antes de pedir repeticiones.</li>
+<li><strong>Cero fuerza en el cuello:</strong> la R sale con la punta arriba y ligera, nunca desde la garganta.</li>
+<li><strong>Un solo sonido cada vez:</strong> elige un objetivo durante 2 semanas.</li>
+<li><strong>Cinco minutos pactados al día:</strong> fuera de ese rato, solo devolución natural.</li>
+</ol>
+</div>
+<div class="lv-print-box">
+<h3>Frases modelo al vuelo</h3>
+<ul>
+<li><strong>En lugar de:</strong> «No se dice pedo, di pe-rro.»</li>
+<li><strong>Di:</strong> «¡Sí, qué perro tan grande!»</li>
+<li><strong>Puente R suave:</strong> «a-da, a-da, a-ra» suave arriba.</li>
+<li><strong>Puente grupos:</strong> «te-ren → tren», «pa-lato → plato».</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Escalera de 5 peldaños</h3>
+<ol>
+<li>Sílaba limpia (8 de cada 10 veces).</li>
+<li>Palabra suelta (pera, cara, loro, toro).</li>
+<li>Pareja de palabras (pera rica, cara limpia).</li>
+<li>Frase corta (El loro mira la pera).</li>
+<li>Dos minutos de charla pactada con señal cómplice.</li>
+</ol>
+</div>
+<div class="lv-print-box">
+<h3>Cuándo pedir valoración</h3>
+<ul>
+<li>A los 4 años cuesta entenderle fuera de casa.</li>
+<li>5 años y medio o 6 sin R o con R de garganta.</li>
+<li>Sin avances tras 4 a 6 semanas de práctica suave.</li>
+<li>Boca abierta en reposo, frenillo corto o evita hablar.</li>
+</ul>
+</div>
+</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
+<span>Guía 02 · Rotacismo y sonidos difíciles</span>
+</footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Registro de 4 semanas</p>
+<h2>Cinco minutos al día (sin pelea)</h2>
+</div>
+<span class="lv-print-meta">Sonido elegido: _______________</span>
+</header>
+<p style="font-size: 13px; margin: 0 0 8px;">Marca con una cruz cada día que hagáis los 5 minutos pactados. Parar en un acierto cuenta doble.</p>
+<table class="lv-print-table">
+<thead>
+<tr>
+<th>Semana y foco</th>
+<th class="lv-print-days">L</th>
+<th class="lv-print-days">M</th>
+<th class="lv-print-days">X</th>
+<th class="lv-print-days">J</th>
+<th class="lv-print-days">V</th>
+<th class="lv-print-days">S</th>
+<th class="lv-print-days">D</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Semana 1:</strong> Oído, devolución natural y 2 pares mínimos</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+<tr><td><strong>Semana 2:</strong> Punto arriba suave y 5 palabras de Nivel 1</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+<tr><td><strong>Semana 3:</strong> Parejas de palabras y 3 palabras reales</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+<tr><td><strong>Semana 4:</strong> Frases cortas y 2 minutos de charla pactada</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+</tbody>
+</table>
+<div class="lv-print-notes"><strong>Qué palabras han salido más fáciles esta semana:</strong></div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
+<span>Guía 02 · Rotacismo y sonidos difíciles</span>
+</footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Banco de palabras y pares</p>
+<h2>Pares mínimos y escalera de palabras puente</h2>
+</div>
+<span class="lv-print-meta">5 minutos · Tono ligero</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box">
+<h3>Pares mínimos (escuchar y señalar)</h3>
+<ul>
+<li>pero / perro</li>
+<li>caro / carro</li>
+<li>cero / cerro</li>
+<li>coro / corro</li>
+<li>casa / caza</li>
+<li>pato / plato</li>
+<li>pelo / pero</li>
+<li>codo / coro</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Escalera de R (de fácil a difícil)</h3>
+<ul>
+<li><strong>Nivel 1 (R suave):</strong> pera, cara, loro, toro, arena, pirata.</li>
+<li><strong>Nivel 2 (R final):</strong> mar, carta, puerta, tarta, parque.</li>
+<li><strong>Nivel 3 (grupos):</strong> tren, tres, primo, brazo, fresa.</li>
+<li><strong>Nivel 4 (R fuerte):</strong> rana, rosa, rueda, perro, gorra.</li>
+</ul>
+</div>
+</div>
+<div class="lv-print-notes"><strong>Tres palabras reales de casa o del trabajo para esta semana:</strong></div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
+<span>Guía 02 · Rotacismo y sonidos difíciles</span>
+</footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Preparar una valoración</p>
+<h2>Hoja de observación para llevar a consulta</h2>
+</div>
+<span class="lv-print-meta">Edad: ______</span>
+</header>
+<table class="lv-print-table">
+<thead>
+<tr>
+<th style="width: 38%;">Qué observar</th>
+<th>Anotaciones reales de esta semana</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Sonidos que cambian o faltan</strong> (ejemplos reales)</td><td></td></tr>
+<tr><td><strong>¿Se le entiende fuera de casa?</strong> (colegio, amigos, trabajo)</td><td></td></tr>
+<tr><td><strong>Cómo hace la R ahora</strong> (la omite, dice L/D, o raspa en garganta)</td><td></td></tr>
+<tr><td><strong>Respiración y descanso</strong> (boca abierta, ronquido, otitis frecuentes)</td><td></td></tr>
+<tr><td><strong>Cómo se siente al hablar</strong> (le da igual, se enfada o evita palabras)</td><td></td></tr>
+</tbody>
+</table>
+<div class="lv-print-notes"><strong>Preguntas que quiero hacerle a la logopeda:</strong></div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · logopedavalencia.com/contacto/</span>
+<span>Guía 02 · Rotacismo y sonidos difíciles</span>
+</footer>
+</article>
+</section>

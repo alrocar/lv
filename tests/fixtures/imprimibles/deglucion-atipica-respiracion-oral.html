@@ -1,0 +1,168 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 0 0 24px; border: 1px solid #e5e5e0; background: #f8f8f6; }
+.lv-print-sheet { background: #ffffff; border: 1px solid #e5e5e0; border-top: 4px solid #f2b705; padding: 26px 28px; margin: 0 0 28px; }
+.lv-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #e5e5e0; padding-bottom: 10px; margin-bottom: 14px; }
+.lv-print-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8f6200; margin: 0 0 4px; }
+.lv-print-head h2 { margin: 0; font-size: 20px; line-height: 1.25; color: #111111; }
+.lv-print-meta { font-size: 12px; color: #52524e; white-space: nowrap; }
+.lv-print-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px; }
+.lv-print-table th, .lv-print-table td { border: 1px solid #d8d8d2; padding: 7px 9px; text-align: left; vertical-align: top; }
+.lv-print-table th { background: #f8f8f6; font-weight: 700; color: #111111; }
+.lv-print-days { text-align: center; width: 28px; font-family: monospace; }
+.lv-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.lv-print-box { border: 1px solid #e5e5e0; padding: 11px 13px; }
+.lv-print-box-accent { background: #fffcf0; border-color: #f2b705; }
+.lv-print-box h3 { margin: 0 0 6px; font-size: 14px; color: #111111; }
+.lv-print-box p, .lv-print-box li { font-size: 12.5px; line-height: 1.45; margin: 0 0 4px; }
+.lv-print-box ul, .lv-print-box ol { margin: 0; padding-left: 17px; }
+.lv-print-notes { border: 1px dashed #c8c8c0; padding: 10px 14px; margin-top: 10px; min-height: 54px; font-size: 12.5px; color: #52524e; }
+.lv-print-foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid #ecece6; font-size: 11px; color: #52524e; display: flex; justify-content: space-between; gap: 12px; }
+@media (max-width: 640px) { .lv-print-grid { grid-template-columns: 1fr; } .lv-print-sheet { padding: 18px 16px; } .lv-print-head { flex-direction: column; gap: 4px; } }
+@media print { @page { size: A4 portrait; margin: 11mm; } .guia-topbar, .guia-sidebar, .guia-rail, .guia-pager, .guia-footer, .lv-print-toolbar { display: none !important; } .lv-print-sheet { border: 1px solid #cccccc; border-top: 4px solid #f2b705; page-break-after: always; margin: 0; } .lv-print-sheet:last-of-type { page-break-after: auto; } }
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<strong>Cuatro fichas A4 listas para imprimir o guardar en PDF</strong>
+<p style="margin: 4px 0 0; font-size: 14px; color: #52524e;">Incluye la Hoja resumen en una página, el registro de 4 semanas, la escalera de texturas y la hoja de coordinación para ortodoncista u otorrino.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Hoja resumen en una página</p>
+<h2>Deglución atípica y respiración oral: resumen para casa</h2>
+</div>
+<span class="lv-print-meta">logopedavalencia.com</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Las 3 reglas del reposo</h3>
+<ol>
+<li><strong>Nariz libre primero:</strong> nunca forzar labios cerrados con nariz tapada.</li>
+<li><strong>Lengua arriba:</strong> punta en las arrugas del paladar («N» suave), sin tocar dientes.</li>
+<li><strong>Labios juntos y muelas sueltas:</strong> sin apretar mandíbula ni arrugar barbilla.</li>
+</ol>
+</div>
+<div class="lv-print-box">
+<h3>Tragar agua sin empujar</h3>
+<ol>
+<li>Sorbo muy pequeño sobre la lengua.</li>
+<li>Muelas juntas con suavidad, punta arriba.</li>
+<li>Labios cerrados y relajados.</li>
+<li>Tragar hacia atrás sin mover la barbilla ni la cabeza.</li>
+</ol>
+</div>
+<div class="lv-print-box">
+<h3>Masticación diaria</h3>
+<ul>
+<li>Un bocado crujiente o fibroso cada día.</li>
+<li>Alternar muelas derechas e izquierdas.</li>
+<li>Agua solo cuando la boca ya esté vacía.</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Cuándo pedir valoración</h3>
+<ul>
+<li>Ronquido frecuente o boca abierta toda la noche.</li>
+<li>Mordida abierta o dientes que se mueven tras ortodoncia.</li>
+<li>Frenillo corto o lengua entre dientes al hablar.</li>
+<li>Sin avances tras 4 a 6 semanas en casa.</li>
+</ul>
+</div>
+</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
+<span>Guía 03 · Deglución atípica y respiración oral</span>
+</footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Registro de 4 semanas</p>
+<h2>Postura de reposo, masticación y 5 sorbos</h2>
+</div>
+<span class="lv-print-meta">Mes: _______________</span>
+</header>
+<table class="lv-print-table">
+<thead>
+<tr><th>Semana y foco</th><th class="lv-print-days">L</th><th class="lv-print-days">M</th><th class="lv-print-days">X</th><th class="lv-print-days">J</th><th class="lv-print-days">V</th><th class="lv-print-days">S</th><th class="lv-print-days">D</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Semana 1:</strong> Nariz despejada, 3 pegatinas y 2 minutos de reposo</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+<tr><td><strong>Semana 2:</strong> Un bocado crujiente diario y agua tras tragar</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+<tr><td><strong>Semana 3:</strong> Cinco sorbos conscientes frente al espejo</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+<tr><td><strong>Semana 4:</strong> Tres primeros bocados de la cena + hábito oral pactado</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td><td class="lv-print-days">☐</td></tr>
+</tbody>
+</table>
+<div class="lv-print-notes"><strong>Qué cambio se ha notado más fácil este mes:</strong></div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
+<span>Guía 03 · Deglución atípica y respiración oral</span>
+</footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Escalera de texturas</p>
+<h2>Alimentos que entrenan la boca sin peleas</h2>
+</div>
+<span class="lv-print-meta">Adaptar siempre a la edad</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box">
+<h3>Escalón 1 · Crujiente fácil</h3>
+<ul>
+<li>Colines y picos de pan</li>
+<li>Tortitas de maíz o arroz</li>
+<li>Manzana o pera en láminas finas</li>
+<li>Tostada fina untada</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Escalón 2 · Firme y fibroso</h3>
+<ul>
+<li>Pan de barra con corteza</li>
+<li>Gajos de manzana o pera firme</li>
+<li>Bastones de zanahoria (según edad)</li>
+<li>Carne jugosa en dados pequeños</li>
+</ul>
+</div>
+</div>
+<div class="lv-print-notes"><strong>Tres alimentos firmes que ya acepta bien esta semana:</strong></div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
+<span>Guía 03 · Deglución atípica y respiración oral</span>
+</footer>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Coordinación clínica</p>
+<h2>Hoja para llevar al ortodoncista, otorrino o logopeda</h2>
+</div>
+<span class="lv-print-meta">Edad: ______</span>
+</header>
+<table class="lv-print-table">
+<thead><tr><th style="width: 38%;">Qué observar</th><th>Anotaciones reales</th></tr></thead>
+<tbody>
+<tr><td><strong>Respiración habitual</strong> (día y noche, ronquido, alergias)</td><td></td></tr>
+<tr><td><strong>Postura de lengua y labios en reposo</strong> (viendo tele o leyendo)</td><td></td></tr>
+<tr><td><strong>Comida y bebida</strong> (usa agua para tragar, mastica por un lado)</td><td></td></tr>
+<tr><td><strong>Hábitos activos</strong> (uñas, lápiz, labio inferior, chupete)</td><td></td></tr>
+<tr><td><strong>Ortodoncia actual o prevista</strong> (tipo y fecha)</td><td></td></tr>
+</tbody>
+</table>
+<div class="lv-print-notes"><strong>Preguntas para la próxima revisión:</strong></div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · logopedavalencia.com/contacto/</span>
+<span>Guía 03 · Deglución atípica y respiración oral</span>
+</footer>
+</article>
+</section>

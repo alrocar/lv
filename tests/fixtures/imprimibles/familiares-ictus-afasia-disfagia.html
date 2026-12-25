@@ -1,0 +1,175 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 0 0 24px; border: 1px solid #e5e5e0; background: #f8f8f6; }
+.lv-print-sheet { background: #ffffff; border: 1px solid #e5e5e0; border-top: 4px solid #f2b705; padding: 26px 28px; margin: 0 0 28px; }
+.lv-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #e5e5e0; padding-bottom: 10px; margin-bottom: 14px; }
+.lv-print-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8f6200; margin: 0 0 4px; }
+.lv-print-head h2 { margin: 0; font-size: 20px; line-height: 1.25; color: #111111; }
+.lv-print-meta { font-size: 12px; color: #52524e; white-space: nowrap; }
+.lv-print-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px; }
+.lv-print-table th, .lv-print-table td { border: 1px solid #d8d8d2; padding: 7px 9px; text-align: left; vertical-align: top; }
+.lv-print-table th { background: #f8f8f6; font-weight: 700; color: #111111; }
+.lv-print-days { text-align: center; width: 28px; font-family: monospace; }
+.lv-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.lv-print-box { border: 1px solid #e5e5e0; padding: 11px 13px; }
+.lv-print-box-accent { background: #fffcf0; border-color: #f2b705; }
+.lv-print-box h3 { margin: 0 0 6px; font-size: 14px; color: #111111; }
+.lv-print-box p, .lv-print-box li { font-size: 12.5px; line-height: 1.45; margin: 0 0 4px; color: #2b2b28; }
+.lv-print-box ul, .lv-print-box ol { margin: 0; padding-left: 18px; }
+.lv-print-note { font-size: 12px; color: #52524e; margin: 10px 0 0; }
+@media (max-width: 640px) { .lv-print-grid { grid-template-columns: 1fr; } .lv-print-sheet { padding: 18px; } }
+@media print {
+  .lv-print-toolbar, header, nav, footer, .guia-nav, .guia-complete, .guia-topbar { display: none !important; }
+  .lv-print-sheet { border: 1px solid #cccccc; border-top: 4px solid #f2b705; margin: 0; page-break-after: always; break-after: page; }
+  .lv-print-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+}
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<strong>Cuatro fichas A4 listas para imprimir o guardar</strong>
+<p style="margin: 4px 0 0; font-size: 14px; color: #52524e;">Incluye la Hoja resumen en una página, la tarjeta de comunicación rápida para visitas y médicos, la lista de seguridad en las comidas y el diario de avances y dudas para la logopeda.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir fichas A4</button>
+</div>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Hoja resumen en una página</p>
+<h2>Familiares tras un ictus: resumen de apoyo en casa</h2>
+</div>
+<span class="lv-print-meta">logopedavalencia.com</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Conversación apoyada</h3>
+<ol>
+<li>Trato adulto siempre: habla con la persona, nunca por encima.</li>
+<li>Silencia la tele, mira de frente y hablad de uno en uno.</li>
+<li>Usa libreta y rotulador grueso para palabras clave y opciones.</li>
+<li>Verifica en corto lo que has entendido.</li>
+</ol>
+</div>
+<div class="lv-print-box">
+<h3>Afasia y disartria</h3>
+<ul>
+<li>Deja 5 segundos de margen antes de completar su frase.</li>
+<li>No hagas exámenes de vocabulario; da pista solo si la pide.</li>
+<li>En disartria: acuerda el tema y repite lo que sí entendiste.</li>
+<li>Reserva conversaciones importantes para su mejor hora.</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Seguridad al comer y beber</h3>
+<ul>
+<li>Sentado a 90 grados, bien despierto, sin tele ni charla al tragar.</li>
+<li>Bocados pequeños, boca vacía antes del siguiente y 20 a 30 min erguido.</li>
+<li>Avisa al médico o logopeda si hay tos, voz húmeda o restos en boca.</li>
+<li>No cambies texturas ni espesantes sin valoración profesional.</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Vida diaria y cuidador</h3>
+<ul>
+<li>Fomenta decisiones reales (comidas, fotos, paseos) y visitas cortas.</li>
+<li>Organiza relevos concretos cada semana para descansar tú.</li>
+<li>Mantén rehabilitación logopédica constante con metas cotidianas.</li>
+</ul>
+</div>
+</div>
+<p class="lv-print-note">Laura Vidal Pastor · Logopeda colegiada 46599 · Guía de orientación para familiares y cuidadores.</p>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Para visitas, familiares y citas médicas</p>
+<h2>Tarjeta de comunicación rápida</h2>
+</div>
+<span class="lv-print-meta">Dejar visible en el salón</span>
+</header>
+<div class="lv-print-box lv-print-box-accent" style="margin-bottom:14px;">
+<h3>Hola, gracias por tu visita y tu paciencia</h3>
+<p>Tras el ictus me cuesta encontrar algunas palabras o hablar rápido, pero <strong>sigo siendo la misma persona adulta y valoro mucho que me incluyas en la conversación</strong>. Así nos entenderemos mucho mejor:</p>
+</div>
+<div class="lv-print-grid">
+<div class="lv-print-box">
+<h3>Lo que sí me ayuda</h3>
+<ul>
+<li>Habla directamente conmigo, en tono natural y sin levantar la voz.</li>
+<li>Apaga la tele o la radio y hablad de uno en uno.</li>
+<li>Usa frases cortas y apúntame palabras clave en la libreta.</li>
+<li>Dame 5 segundos extra para responder sin meter prisa.</li>
+<li>Haz preguntas claras de sí o no para confirmar que nos entendemos.</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Lo que conviene evitar</h3>
+<ul>
+<li>Hablar de mí en tercera persona como si no estuviera.</li>
+<li>Terminar todas mis frases antes de dejarme intentarlo.</li>
+<li>Ponerme a prueba preguntándome cómo se llaman las cosas.</li>
+<li>Fingir que me has entendido si no ha sido así.</li>
+<li>Visitas muy largas o con muchas personas hablando a la vez.</li>
+</ul>
+</div>
+</div>
+<p class="lv-print-note">Puedes llevar una copia doblada en la cartera para citas médicas, cafeterías o gestiones.</p>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Para la cocina o el comedor</p>
+<h2>Lista de seguridad en las comidas</h2>
+</div>
+<span class="lv-print-meta">Revisar en cada toma</span>
+</header>
+<table class="lv-print-table">
+<thead>
+<tr><th class="lv-print-days">Sí</th><th>Comprobación de seguridad</th><th>Detalle importante</th></tr>
+</thead>
+<tbody>
+<tr><td class="lv-print-days">☐</td><td><strong>Bien despierto</strong></td><td>No ofrecer comida ni bebida si está adormilado.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>Postura a 90 grados</strong></td><td>Espalda recta, pies apoyados, cabeza nunca hacia atrás.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>Sin distracciones</strong></td><td>Televisión apagada y sin hablar mientras mastica o traga.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>Ritmo y cantidad</strong></td><td>Bocados pequeños y comprobar que la boca queda vacía antes del siguiente.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>Textura pautada</strong></td><td>Seguir solo las consistencias indicadas por su médico o logopeda.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>Después de comer</strong></td><td>Permanecer erguido 20 a 30 minutos y hacer higiene bucal completa.</td></tr>
+</tbody>
+</table>
+<div class="lv-print-box lv-print-box-accent">
+<h3>Señales de alarma (avisar al médico y a la logopeda)</h3>
+<p>Tos o carraspeo al beber o comer · Voz húmeda o «con burbujas» tras tragar · Restos guardados en los carrillos · Atragantamientos · Pérdida de peso o fiebre sin causa aparente.</p>
+</div>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Seguimiento clínico</p>
+<h2>Diario de avances y dudas para la logopeda</h2>
+</div>
+<span class="lv-print-meta">Llevar a la consulta</span>
+</header>
+<p style="font-size:13px; margin:0 0 10px;">Anota pequeños logros, momentos en los que se cansa más y cualquier incidente al hablar o tragar.</p>
+<table class="lv-print-table">
+<thead>
+<tr><th style="width:90px;">Fecha</th><th>Pequeño avance o buen momento</th><th>Dificultad observada (habla o comidas)</th><th>Duda para la logopeda</th></tr>
+</thead>
+<tbody>
+<tr><td style="height:42px;"></td><td></td><td></td><td></td></tr>
+<tr><td style="height:42px;"></td><td></td><td></td><td></td></tr>
+<tr><td style="height:42px;"></td><td></td><td></td><td></td></tr>
+<tr><td style="height:42px;"></td><td></td><td></td><td></td></tr>
+<tr><td style="height:42px;"></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<div class="lv-print-box">
+<h3>Pauta actual de comidas y medicación (confirmada por su profesional)</h3>
+<p style="margin-bottom:22px;"><strong>Líquidos / espesante:</strong> ____________________________________________________________</p>
+<p><strong>Dos metas reales que nos gustaría trabajar este mes:</strong> ________________________________</p>
+</div>
+</article>
+</section>

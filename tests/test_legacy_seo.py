@@ -6,7 +6,7 @@ import unittest
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = {"cdn-cgi/l/email-protection/index.html", "tests/selector_edit_runner.html", "tests/waitlist_runner.html", "tests/opinion_runner.html", "tests/claim_checkout_runner.html", "tests/embedded_checkout_runner.html", "tests/blog_grid_runner.html"}
+SKIP = {"cdn-cgi/l/email-protection/index.html", "tests/selector_edit_runner.html", "tests/waitlist_runner.html", "tests/opinion_runner.html", "tests/claim_checkout_runner.html", "tests/embedded_checkout_runner.html", "tests/blog_grid_runner.html", "tests/guias_print_runner.html", "tests/fixtures/imprimibles/deglucion-atipica-respiracion-oral.html", "tests/fixtures/imprimibles/dislexia-lectoescritura.html", "tests/fixtures/imprimibles/familiares-ictus-afasia-disfagia.html", "tests/fixtures/imprimibles/habla-18-48-meses.html", "tests/fixtures/imprimibles/lenguaje-infantil-comprension-tdl.html", "tests/fixtures/imprimibles/rotacismo-sonidos-dificiles.html", "tests/fixtures/imprimibles/tartamudez.html", "tests/fixtures/imprimibles/voz-disfonia-fatiga-vocal.html"}
 INTERNAL_HOSTS = {"logopedavalencia.com", "www.logopedavalencia.com"}
 
 

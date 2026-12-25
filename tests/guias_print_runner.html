@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>guias-print-runner</title>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="page" title="guia" width="390" height="800"></iframe>
+<script>
+(function () {
+  var failures = [];
+  var params = new URLSearchParams(location.search);
+  var slug = params.get("slug") || "tartamudez";
+  var frame = document.getElementById("page");
+  frame.src = "/guias/" + slug + "/imprimibles/";
+
+  function fail(message) { failures.push(message); }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  async function until(fn, timeout) {
+    var start = Date.now();
+    while (Date.now() - start < timeout) {
+      var value = fn();
+      if (value) return value;
+      await wait(100);
+    }
+    return null;
+  }
+
+  async function run() {
+    await new Promise(function (resolve) { frame.addEventListener("load", resolve, { once: true }); });
+    var doc = frame.contentDocument;
+    var win = frame.contentWindow;
+    var button = await until(function () {
+      return doc.querySelector("#lv-unlocked-content .lv-print-toolbar button, [data-guia-unlocked] .lv-print-toolbar button");
+    }, 8000);
+    if (!button) {
+      fail("no apareció el botón de imprimir de las fichas A4 de " + slug);
+      return;
+    }
+    if (button.hasAttribute("onclick")) fail("el sanitizador dejó el onclick en el botón");
+    if (!/imprimir/i.test(button.textContent)) fail("texto inesperado del botón: " + button.textContent);
+
+    var calls = 0;
+    win.print = function () { calls += 1; };
+
+    button.click();
+    await wait(50);
+    if (calls !== 1) fail("un clic en «" + button.textContent.trim() + "» llamó a window.print() " + calls + " veces (esperado 1)");
+
+    // Contenido repintado después de inicializar los widgets: el botón nuevo también debe imprimir.
+    var clone = button.cloneNode(true);
+    clone.removeAttribute("data-lv-print-bound");
+    button.parentNode.replaceChild(clone, button);
+    clone.click();
+    await wait(50);
+    if (calls !== 2) fail("tras repintar el contenido, el segundo clic no llamó a window.print() exactamente una vez (total " + calls + ")");
+
+    // Un botón cualquiera de la página no debe abrir la impresión.
+    var other = doc.querySelector("[data-lv-consent-reopen]");
+    if (other) {
+      other.click();
+      await wait(50);
+      if (calls > 2) fail("un botón ajeno a la impresión llamó a window.print()");
+    }
+  }
+
+  run().catch(function (err) { fail(String(err && err.stack || err)); }).then(function () {
+    document.getElementById("out").textContent = failures.length ? failures.join("\n") : "ok " + slug;
+    document.title = failures.length ? "FAIL" : "PASS";
+  });
+})();
+</script>
+</body>
+</html>

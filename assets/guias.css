@@ -741,35 +741,6 @@ span.guia-lock {
 .guia-quiz-feedback.is-go { color: var(--guia-ink); }
 .guia-quiz-feedback.is-stop { color: var(--guia-secondary); }
 
-.guia-reto { margin: 8px 0 20px; }
-.guia-reto label {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin: 0;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--guia-line);
-  font: 15px/1.5 var(--guia-body);
-  color: var(--guia-secondary);
-}
-.guia-reto input { margin-top: 4px; width: 16px; height: 16px; }
-.guia-reto-status { font-size: 13px; color: var(--guia-muted); margin: 10px 0 0; }
-.guia-racha {
-  display: flex;
-  gap: 12px;
-  margin: 0 0 8px;
-  font: 13px/1.3 var(--guia-body);
-  color: var(--guia-muted);
-}
-.guia-racha span.is-done { color: var(--guia-accent); font-weight: 700; }
-.guia-reto-refuerzo {
-  margin: 12px 0 0;
-  padding: 12px 14px;
-  background: var(--guia-surface);
-  border-top: 3px solid var(--guia-ink);
-  font: 15px/1.55 var(--guia-body);
-  color: var(--guia-secondary);
-}
 
 .guia-complete { margin: 28px 0 8px; }
 .guia-complete .guia-button[disabled] {
@@ -2515,4 +2486,117 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
 }
 .guia-gratis .guia-button {
   min-height: 44px;
+}
+
+/* Editorial v3: tablas clínicas adaptables, guiones/cartas, ejercicios y lectura limpia en móvil (390px) */
+.guia-reader h2 {
+  margin-top: 38px;
+  margin-bottom: 12px;
+  line-height: 1.24;
+}
+.guia-reader h3 {
+  margin-top: 22px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.guia-unlocked-content > :first-child {
+  margin-top: 12px;
+}
+
+.lv-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 18px 0 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.lv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 15px/1.55 var(--guia-body);
+  color: var(--ink);
+  min-width: 520px;
+}
+.lv-table th,
+.lv-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.lv-table th + th,
+.lv-table td + td {
+  border-left: 1px solid var(--line);
+}
+.lv-table thead th {
+  font: 700 13px/1.35 var(--guia-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #f4f3ec;
+  color: var(--ink);
+}
+.lv-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.lv-script-box,
+.lv-exercise {
+  margin: 20px 0 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+}
+.lv-exercise {
+  border-top-color: var(--yellow);
+}
+.lv-script-box .lv-card-eyebrow,
+.lv-exercise .lv-card-eyebrow {
+  margin: 0 0 6px;
+}
+.lv-script-box h3,
+.lv-exercise h3 {
+  margin-top: 0;
+}
+.lv-script-box p:last-child,
+.lv-exercise p:last-child,
+.lv-exercise ul:last-child,
+.lv-exercise ol:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .guia-topbar-inner {
+    gap: 8px;
+  }
+  .guia-wordmark {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  .guia-access-bar {
+    gap: 6px;
+  }
+  .guia-access-pill {
+    max-width: 140px;
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+  .guia-access-logout {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .lv-table {
+    font-size: 14px;
+    min-width: 460px;
+  }
+  .lv-table th,
+  .lv-table td {
+    padding: 10px 10px;
+  }
+  .lv-script-box,
+  .lv-exercise {
+    padding: 16px 14px;
+  }
 }
