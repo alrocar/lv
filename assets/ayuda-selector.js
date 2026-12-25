@@ -225,15 +225,19 @@
       unlock: true
     },
     "nino-lenguaje": {
-      kind: "soon",
-      title: "Lenguaje, vocabulario y comprensión",
-      text: "Si el aviso es vocabulario, frases o comprensión, todavía no hay guía abierta de lenguaje escolar. En el catálogo está el resto de guías. Mientras tanto, os dejo logopedia infantil y el glosario.",
-      guideHref: "/guias/#catalogo",
-      guideLabel: "Ver el catálogo de guías",
+      kind: "available",
+      title: "Lenguaje infantil, comprensión y TDL",
+      text: "Si le cuesta seguir órdenes largas, armar frases o contar su día, empezad por la guía de lenguaje infantil y TDL. El Módulo 1 está abierto: habla frente a lenguaje, qué es el TDL y por qué el bilingüismo no es la causa.",
+      primaryHref: "/guias/lenguaje-infantil-comprension-tdl/modulo-1/",
+      primaryLabel: "Empezar Módulo 1 gratis",
+      guideHref: "/guias/lenguaje-infantil-comprension-tdl/",
+      guideLabel: "Ver la guía de lenguaje infantil y TDL",
+      checkoutSlug: "lenguaje-infantil-comprension-tdl",
       pageHref: "/logopeda-infantil-valencia/",
       pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
-      glossaryLabel: "Si no entiende cuando le habláis"
+      glossaryLabel: "Si no entiende cuando le habláis",
+      unlock: true
     },
     "nino-tartamudez": {
       kind: "available",
@@ -281,15 +285,19 @@
       unlock: true
     },
     "nino-voz": {
-      kind: "soon",
-      title: "Voz y ronquera frecuente",
-      text: "Si habla ronco de forma persistente, la ficha del catálogo es voz y fatiga vocal. Mientras tanto, está la página de logopedia de la voz y la entrada de voz ronca.",
-      guideHref: "/guias/#guia-voz",
-      guideLabel: "Ver la guía de voz en el catálogo",
+      kind: "available",
+      title: "Voz, disfonía y fatiga vocal",
+      text: "Si habla ronco de forma persistente o se queda afónico a menudo, empezad por la guía de voz. El Módulo 1 está abierto: cómo funciona la voz, la regla de las 2 semanas y una autoevaluación orientativa.",
+      primaryHref: "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
+      primaryLabel: "Empezar Módulo 1 gratis",
+      guideHref: "/guias/voz-disfonia-fatiga-vocal/",
+      guideLabel: "Ver la guía de voz",
+      checkoutSlug: "voz-disfonia-fatiga-vocal",
       pageHref: "/logopeda-voz/",
       pageLabel: "Leer sobre voz",
       glossaryHref: "/glosario/mi-hijo-tiene-la-voz-ronca/",
-      glossaryLabel: "Si tiene la voz ronca"
+      glossaryLabel: "Si tiene la voz ronca",
+      unlock: true
     },
     "nino-otro": {
       kind: "contact",
@@ -329,15 +337,19 @@
       glossaryLabel: "Si hay que rehabilitar la afasia de adulto"
     },
     "adulto-voz": {
-      kind: "soon",
-      title: "Voz y fatiga vocal",
-      text: "Si te quedas afónico, fuerzas la voz o la usas en el trabajo, la ficha del catálogo es voz y fatiga vocal. Mientras tanto, está la página de logopedia de la voz.",
-      guideHref: "/guias/#guia-voz",
-      guideLabel: "Ver la guía de voz en el catálogo",
+      kind: "available",
+      title: "Voz, disfonía y fatiga vocal",
+      text: "Si te quedas afónico, fuerzas la voz o la usas en el trabajo, empieza por la guía de voz. El Módulo 1 está abierto: cómo funciona tu voz, la regla de las 2 semanas y una autoevaluación orientativa.",
+      primaryHref: "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
+      primaryLabel: "Empezar Módulo 1 gratis",
+      guideHref: "/guias/voz-disfonia-fatiga-vocal/",
+      guideLabel: "Ver la guía de voz",
+      checkoutSlug: "voz-disfonia-fatiga-vocal",
       pageHref: "/logopeda-voz/",
       pageLabel: "Leer sobre voz",
       glossaryHref: "/glosario/me-quedo-afonico-a-menudo/",
-      glossaryLabel: "Si te quedas afónico a menudo"
+      glossaryLabel: "Si te quedas afónico a menudo",
+      unlock: true
     },
     "adulto-pronunciacion": {
       kind: "available",

@@ -19,6 +19,10 @@ PUBLIC_GUIDE_URLS = [
     "https://logopedavalencia.com/guias/dislexia-lectoescritura/modulo-1/",
     "https://logopedavalencia.com/guias/familiares-ictus-afasia-disfagia/",
     "https://logopedavalencia.com/guias/familiares-ictus-afasia-disfagia/modulo-1/",
+    "https://logopedavalencia.com/guias/voz-disfonia-fatiga-vocal/",
+    "https://logopedavalencia.com/guias/voz-disfonia-fatiga-vocal/modulo-1/",
+    "https://logopedavalencia.com/guias/lenguaje-infantil-comprension-tdl/",
+    "https://logopedavalencia.com/guias/lenguaje-infantil-comprension-tdl/modulo-1/",
 ]
 
 OVERVIEW_PAGES = [
@@ -28,15 +32,17 @@ OVERVIEW_PAGES = [
     "guias/tartamudez/index.html",
     "guias/dislexia-lectoescritura/index.html",
     "guias/familiares-ictus-afasia-disfagia/index.html",
+    "guias/voz-disfonia-fatiga-vocal/index.html",
+    "guias/lenguaje-infantil-comprension-tdl/index.html",
 ]
 
 PRIORITY_PAGES = {
     "glosario/mi-hijo-no-habla-con-2-anos/index.html": "/guias/habla-18-48-meses/modulo-1/",
     "glosario/no-habla-pero-entiende-todo/index.html": "/guias/habla-18-48-meses/modulo-1/",
     "glosario/persona-mayor-se-atraganta/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
-    "glosario/me-quedo-afonico-a-menudo/index.html": "/guias/",
+    "glosario/me-quedo-afonico-a-menudo/index.html": "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
     "glosario/habla-en-casa-pero-no-en-el-colegio/index.html": "/guias/habla-18-48-meses/modulo-1/",
-    "glosario/mi-hijo-tiene-la-voz-ronca/index.html": "/guias/",
+    "glosario/mi-hijo-tiene-la-voz-ronca/index.html": "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
     "glosario/mi-hijo-escribe-al-reves/index.html": "/guias/dislexia-lectoescritura/modulo-1/",
     "glosario/habla-muy-rapido-y-no-se-le-entiende/index.html": "/guias/tartamudez/modulo-1/",
     "glosario/mi-hijo-tiene-la-lengua-pegada/index.html": "/guias/rotacismo-sonidos-dificiles/modulo-1/",
@@ -44,11 +50,11 @@ PRIORITY_PAGES = {
     "glosario/lee-pero-no-entiende-lo-que-lee/index.html": "/guias/dislexia-lectoescritura/modulo-1/",
     "glosario/mi-hijo-habla-gangoso/index.html": "/guias/deglucion-atipica-respiracion-oral/modulo-1/",
     "glosario/mi-hijo-no-mastica-la-comida/index.html": "/guias/deglucion-atipica-respiracion-oral/modulo-1/",
-    "glosario/mi-hijo-no-entiende-cuando-le-hablo/index.html": "/guias/habla-18-48-meses/modulo-1/",
+    "glosario/mi-hijo-no-entiende-cuando-le-hablo/index.html": "/guias/lenguaje-infantil-comprension-tdl/modulo-1/",
     "glosario/apraxia-del-habla-infantil/index.html": "/guias/habla-18-48-meses/modulo-1/",
     "logopeda-infantil-valencia/index.html": "/guias/",
     "logopeda-online/index.html": "/guias/",
-    "logopeda-voz/index.html": "/guias/",
+    "logopeda-voz/index.html": "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
     "logopeda-afasia/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
     "estimulacion-lenguaje-bebe/index.html": "/guias/habla-18-48-meses/modulo-1/",
     "disfemia-que-es/index.html": "/guias/tartamudez/modulo-1/",
@@ -94,9 +100,9 @@ def graph_types(payload):
 
 
 class GuiasFase1Tests(unittest.TestCase):
-    def test_sitemap_lists_all_thirteen_public_guide_urls(self):
+    def test_sitemap_lists_all_seventeen_public_guide_urls(self):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(len(PUBLIC_GUIDE_URLS), 13)
+        self.assertEqual(len(PUBLIC_GUIDE_URLS), 17)
         for url in PUBLIC_GUIDE_URLS:
             self.assertIn(f"<loc>{url}</loc>", sitemap, url)
 

@@ -699,10 +699,12 @@ class GuiaCardClickableTests(unittest.TestCase):
             "/guias/tartamudez/",
             "/guias/dislexia-lectoescritura/",
             "/guias/familiares-ictus-afasia-disfagia/",
+            "/guias/voz-disfonia-fatiga-vocal/",
+            "/guias/lenguaje-infantil-comprension-tdl/",
         ]
-        self.assertEqual(hub.count('class="guia-card"'), 7)
-        self.assertEqual(hub.count('class="guia-card-primary"'), 6)
-        self.assertEqual(hub.count(">Ver la guía</a>"), 6)
+        self.assertEqual(hub.count('class="guia-card"'), 8)
+        self.assertEqual(hub.count('class="guia-card-primary"'), 8)
+        self.assertEqual(hub.count(">Ver la guía</a>"), 8)
         for href in destinations:
             self.assertIn(
                 f'<a class="guia-card-primary" href="{href}">Ver la guía</a>',
