@@ -123,12 +123,12 @@ class GuiasSliceTests(unittest.TestCase):
 
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/guias.js?v=20261224-aviso"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261224-aviso"', hub)
+        self.assertIn('src="/assets/guias.js?v=20261224-editorial"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261224-editorial"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('src="/assets/guias.js?v=20261224-aviso"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261224-aviso"', source, name)
+            self.assertIn('src="/assets/guias.js?v=20261224-editorial"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261224-editorial"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -338,6 +338,60 @@ class GuiasSliceTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/assets/identity.css?v=20261224-hero"', home)
         self.assertNotIn("También online.", home)
+
+    def test_module1_editorial_illustrations_and_sequence(self):
+        import re
+
+        editorial = ROOT / "assets/editorial"
+        expected = [
+            "habla-18-48-apertura.webp",
+            "habla-18-48-paso-01.webp",
+            "habla-18-48-paso-02.webp",
+            "habla-18-48-paso-03.webp",
+            "habla-18-48-paso-04.webp",
+        ]
+        for name in expected:
+            path = editorial / name
+            self.assertTrue(path.is_file(), name)
+            self.assertGreater(path.stat().st_size, 0, name)
+
+        module1 = (ROOT / "guias/habla-18-48-meses/modulo-1/index.html").read_text(encoding="utf-8")
+        css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
+        self.assertIn("lv-secuencia", module1)
+        self.assertIn("data-lv-secuencia", module1)
+        self.assertIn("/assets/editorial/habla-18-48-apertura.webp", module1)
+        self.assertIn('width="1200" height="840"', module1)
+        self.assertIn('loading="eager"', module1)
+        self.assertIn("La regla de los 5 segundos en la rutina del vaso de agua", module1)
+        self.assertIn("Baja a su altura", module1)
+        self.assertIn("Cuenta cinco segundos en silencio", module1)
+        self.assertIn("Dos opciones reales", module1)
+        self.assertIn("Amplía sin corregir", module1)
+        self.assertNotIn("lv-owl", "".join(re.findall(r"<img[^>]+assets/editorial/[^>]+>", module1)))
+        secuencia = module1.split('data-lv-secuencia', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("<svg", secuencia)
+        visible = re.sub(r"<[^>]+>", " ", secuencia).lower()
+        for anglicismo in [
+            "sticky", "scroll", "click", "hover", "preview", "loading",
+            "step", "card", "layout", "observer", "feedback", "email",
+        ]:
+            self.assertNotIn(anglicismo, visible, anglicismo)
+        self.assertIn(".lv-secuencia", css)
+        self.assertIn("[data-lv-secuencia]", script)
+        self.assertIn("IntersectionObserver", script)
+        self.assertIn("prefers-reduced-motion", css)
+        self.assertIn("display: inline-block;", css)
+        self.assertIn("font-size: 10px;", css)
+        self.assertIn("letter-spacing: 1px;", css)
+        self.assertIn("border-bottom: 7px solid #d99b00;", css)
+        self.assertIn("padding-bottom: 9px;", css)
+        self.assertIn("#fcfcf8", css)
+        self.assertNotIn("width: 36px", css.split(".lv-atajo", 1)[1])
+        self.assertNotRegex(css, r"\.lv-atajo[^{]*::after")
+        self.assertNotRegex(css, r"\.lv-card-accent[^{]*::after")
+        self.assertNotRegex(css, r"\.lv-onepager[^{]*::after")
+        self.assertNotIn("prefers-color-scheme: dark", css)
 
 
 if __name__ == "__main__":
