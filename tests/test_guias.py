@@ -336,7 +336,7 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn('"Work Sans", "LV Work Sans", Arial, sans-serif', selector)
         self.assertIn("Arial, Helvetica, sans-serif", selector)
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="/assets/identity.css?v=20261224-hero"', home)
+        self.assertIn('href="/assets/identity.css?v=20261225-hero"', home)
         self.assertNotIn("También online.", home)
 
     def test_module1_editorial_illustrations_and_sequence(self):

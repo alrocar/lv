@@ -113,9 +113,10 @@
 .option-identity .text-link { font-weight: 700; }
 .option-identity .portrait {
   align-self: center;
-  padding-top: 20px;
-  max-width: 365px;
-  background: var(--ink);
+  padding: 0;
+  max-width: 340px;
+  background: #fcfcf8;
+  border: 2px solid var(--ink);
   box-shadow: none;
 }
 .option-identity .portrait::after {
@@ -127,14 +128,21 @@
   clip-path: polygon(0 0, calc(100% - var(--long-shadow)) 0, 100% var(--long-shadow), 100% 100%, var(--long-shadow) 100%, 0 calc(100% - var(--long-shadow)));
 }
 .option-identity .portrait-back { display: none; }
-.option-identity .portrait img { padding-inline: 8px; }
+.option-identity .portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 22px 28px 18px;
+  background: #fcfcf8;
+}
 .option-identity .portrait-caption {
   background: #fcfcf8;
   color: var(--ink);
   border: 0;
+  border-top: 1px solid #c8c8bf;
   border-radius: 0;
-  padding: 22px;
-  font-size: 24px;
+  padding: 16px 20px 18px;
+  font-size: 22px;
   font-weight: 700;
 }
 .option-identity .portrait-caption span { color: var(--muted); font-size: 11px; }
@@ -189,8 +197,9 @@
   .option-identity .local { font-size: 12px; }
   .option-identity .small { font-size: 10px; }
   .option-identity .actions { gap: 20px; }
-  .option-identity .portrait { max-width: 255px; box-shadow: none; padding-top: 12px; margin-bottom: 28px; }
-  .option-identity .portrait-caption { padding: 18px; font-size: 22px; }
+  .option-identity .portrait { max-width: 280px; box-shadow: none; padding: 0; margin-bottom: 28px; }
+  .option-identity .portrait img { padding: 16px 20px 14px; }
+  .option-identity .portrait-caption { padding: 14px 16px 16px; font-size: 20px; }
   .option-identity .hours strong { font-size: 24px; }
   .option-identity .hours strong span { font-size: 19px; }
   .option-identity .section { padding-block: 55px; }
@@ -229,7 +238,7 @@
 @media (max-width: 380px) {
   .option-identity { --long-shadow: 35px; }
   .option-identity h1 { font-size: 28px; padding-inline: 15px; }
-  .option-identity .portrait { max-width: 245px; }
+  .option-identity .portrait { max-width: 260px; }
 }
 
 

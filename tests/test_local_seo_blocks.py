@@ -21,6 +21,7 @@ BANNED = [
     "Da el primer paso",
     "cerca de L'Eliana",
     "cerca de L’Eliana",
+    "cerca de La Eliana",
 ]
 EDITED_COPY_PAGES = [
     "tartamudez-2/index.html",
@@ -296,9 +297,11 @@ class LocalSeoBlockTests(unittest.TestCase):
         parser = HeadingParser()
         parser.feed(home)
         self.assertEqual(parser.h1, 1)
-        self.assertIn("Soy logopeda en La Pobla de Vallbona.", home)
+        self.assertIn("Logopeda en La Pobla de Vallbona.", home)
         self.assertNotIn("(Valencia).", home)
         self.assertIn("L’Eliana", home)
+        self.assertIn("San Antonio de Benagéber", home)
+        self.assertNotIn("cerca de La Eliana", home)
         self.assertIn('href="/logopeda-voz/"', home)
         self.assertIn("Vasilisa C", home)
         self.assertIn("Arturo Argilés Casasús", home)
