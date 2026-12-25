@@ -126,11 +126,11 @@ class GuiasSliceTests(unittest.TestCase):
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
         self.assertIn('src="/assets/guias.js?v=20261224-editorial"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261224-editorial"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261225-editorial-art"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('src="/assets/guias.js?v=20261224-editorial"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261224-editorial"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261225-editorial-art"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -483,6 +483,100 @@ class GuiasSliceTests(unittest.TestCase):
                     for leak in leaks:
                         self.assertNotIn(leak, shell, leak)
             self.assertTrue((editorial / apertura).is_file(), apertura)
+
+    def test_module_two_to_six_editorial_art_files_and_mobile_css(self):
+        editorial = ROOT / "assets/editorial"
+        css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        names = [f"g{guide}-m{module}.webp" for guide in range(1, 7) for module in range(2, 7)]
+        self.assertEqual(len(names), 30)
+        payloads = []
+        for name in names:
+            path = editorial / name
+            self.assertTrue(path.is_file(), name)
+            size = path.stat().st_size
+            self.assertGreater(size, 0, name)
+            self.assertLess(size, 100 * 1024, f"{name}: {size} bytes")
+            width, height = webp_dimensions(path)
+            self.assertEqual((width, height), (1200, 840), name)
+            payloads.append(path.read_bytes())
+        self.assertEqual(len(set(payloads)), 30)
+
+        self.assertIn(".lv-editorial-art", css)
+        self.assertIn("max-width: 560px", css)
+        self.assertIn("margin: 1.75rem auto", css)
+        self.assertIn("max-height: 320px", css)
+        self.assertIn("object-fit: contain", css)
+        self.assertIn("border-radius: 0", css)
+        self.assertIn("--paper: #fcfcf8;", css)
+        self.assertIn("--line: #c8c8bf;", css)
+        self.assertIn("--muted: #565650;", css)
+        mobile = css.split("@media (max-width: 640px)", 2)[-1]
+        self.assertIn(".lv-editorial-art", mobile)
+        self.assertIn("margin: 1.25rem auto", mobile)
+        self.assertIn("padding: 0.75rem", mobile)
+        self.assertIn("max-width: 100%", mobile)
+        self.assertIn("height: auto", mobile)
+        self.assertIn("max-height: 210px", mobile)
+        self.assertIn(".lv-apertura img", mobile)
+        self.assertIn(".lv-secuencia-paso-img", mobile)
+        self.assertNotRegex(css, r"\.lv-editorial-art[^{]*\{[^}]*border-left:")
+
+    def test_public_repo_does_not_publish_paid_module_art_copy(self):
+        leaks = [
+            "Cuchara llena",
+            "Otra página",
+            "¿Llegamos ya?",
+            "PEER:",
+            "CROWD:",
+            "semana 1 · día",
+            "lv_guia_habla_6w_v1_seed",
+        ]
+        public_roots = [
+            ROOT / "guias",
+            ROOT / "assets",
+        ]
+        scanned = []
+        for folder in public_roots:
+            for path in folder.rglob("*"):
+                if path.suffix.lower() not in {".html", ".js", ".css", ".json", ".txt", ".md"}:
+                    continue
+                source = path.read_text(encoding="utf-8")
+                scanned.append(str(path.relative_to(ROOT)))
+                for leak in leaks:
+                    self.assertNotIn(leak, source, f"{path.relative_to(ROOT)}: {leak}")
+        self.assertTrue(scanned)
+        for slug in [
+            "habla-18-48-meses",
+            "rotacismo-sonidos-dificiles",
+            "deglucion-atipica-respiracion-oral",
+            "tartamudez",
+            "dislexia-lectoescritura",
+            "familiares-ictus-afasia-disfagia",
+        ]:
+            for module in range(2, 7):
+                source = (ROOT / f"guias/{slug}/modulo-{module}/index.html").read_text(encoding="utf-8")
+                self.assertIn("data-guia-locked", source)
+                self.assertIn("El contenido de pago no está en esta web pública", source)
+                self.assertNotIn(f"/assets/editorial/g{['habla-18-48-meses','rotacismo-sonidos-dificiles','deglucion-atipica-respiracion-oral','tartamudez','dislexia-lectoescritura','familiares-ictus-afasia-disfagia'].index(slug)+1}-m{module}.webp", source)
+
+
+def webp_dimensions(path):
+    data = path.read_bytes()
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise AssertionError(f"{path.name} is not a WebP file")
+    chunk = data[12:16]
+    if chunk == b"VP8X":
+        width = 1 + int.from_bytes(data[24:27], "little")
+        height = 1 + int.from_bytes(data[27:30], "little")
+        return width, height
+    if chunk == b"VP8 ":
+        width = int.from_bytes(data[26:28], "little") & 0x3FFF
+        height = int.from_bytes(data[28:30], "little") & 0x3FFF
+        return width, height
+    if chunk == b"VP8L":
+        bits = int.from_bytes(data[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    raise AssertionError(f"{path.name} has an unknown WebP chunk {chunk!r}")
 
 
 if __name__ == "__main__":
