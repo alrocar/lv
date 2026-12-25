@@ -104,7 +104,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("habla-18-48-meses", script)
         self.assertIn('credentials: "include"', script)
         self.assertIn("/checkout", script)
-        self.assertIn("const CHECKOUT_LIVE = false;", script)
+        self.assertIn("const CHECKOUT_LIVE = true;", script)
+        self.assertNotIn("const CHECKOUT_LIVE = false;", script)
         self.assertIn("Avísame cuando salga la guía completa", script)
         self.assertIn("/contacto/?para=bebe&motivo=guia-habla-18-48", script)
         self.assertIn("if (!CHECKOUT_LIVE)", script)
@@ -122,6 +123,33 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("applyEntitledUi", script)
         self.assertNotIn("/magic-link", script)
         self.assertNotIn("/content?guide=", script)
+
+    def test_checkout_live_covers_client_purchase_flow(self):
+        script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
+        self.assertIn("const CHECKOUT_LIVE = true;", script)
+        self.assertNotIn("const CHECKOUT_LIVE = false;", script)
+        self.assertIn("function applyCheckoutMode()", script)
+        self.assertIn("function setupCheckout()", script)
+        self.assertIn('var PURCHASE_LABEL = "Desbloquear guía completa · 29 €";', script)
+        self.assertIn("if (CHECKOUT_LIVE)", script)
+        self.assertIn("btn.textContent = PURCHASE_LABEL;", script)
+        self.assertIn('el.innerHTML = CHECKOUT_LIVE', script)
+        self.assertIn('link.getAttribute("data-guia-live-href")', script)
+        self.assertIn('link.getAttribute("data-guia-live-label") || PURCHASE_LABEL', script)
+        self.assertIn("Preparando el pago…", script)
+        self.assertIn('jsonFetch(GUIDE_API + "/checkout"', script)
+        self.assertIn('method: "POST"', script)
+        self.assertIn("product_slug: checkoutSlug(btn)", script)
+        self.assertIn("window.location.href = data.url;", script)
+        self.assertIn("if (!CHECKOUT_LIVE)", script)
+        landing = (ROOT / "guias/habla-18-48-meses/index.html").read_text(encoding="utf-8")
+        self.assertIn('data-guia-live-copy="Desbloquea la guía completa"', landing)
+        self.assertIn('data-guia-live-href="#desbloquear"', landing)
+        self.assertIn('data-guia-live-label="Desbloquear guía completa · 29 €"', landing)
+        self.assertIn('data-guia-checkout="habla-18-48-meses"', landing)
+        module2 = (ROOT / "guias/habla-18-48-meses/modulo-2/index.html").read_text(encoding="utf-8")
+        self.assertIn("data-guia-live-copy=", module2)
+        self.assertIn('data-guia-checkout="habla-18-48-meses"', module2)
 
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
@@ -412,7 +440,8 @@ class GuiasSliceTests(unittest.TestCase):
         script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
         selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
         editorial = ROOT / "assets/editorial"
-        self.assertIn("const CHECKOUT_LIVE = false;", script)
+        self.assertIn("const CHECKOUT_LIVE = true;", script)
+        self.assertNotIn("const CHECKOUT_LIVE = false;", script)
         for alias in [
             "apertura-escucha.webp",
             "paso-01-altura.webp",
