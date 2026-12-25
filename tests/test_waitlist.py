@@ -1,5 +1,6 @@
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import shutil
 import subprocess
 import threading
@@ -8,10 +9,10 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class WaitlistModeTests(unittest.TestCase):
-    def test_waitlist_switch_blocks_checkout_and_prefills_contacto(self):
+class CheckoutLiveTests(unittest.TestCase):
+    def test_checkout_live_starts_purchase_and_keeps_contacto_prefill(self):
         chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable") or shutil.which("chromium")
-        self.assertTrue(chrome, "Hace falta Chrome para comprobar la lista de espera")
+        self.assertTrue(chrome, "Hace falta Chrome para comprobar el pago de las guías")
 
         checkout_hits = []
 
@@ -24,7 +25,16 @@ class WaitlistModeTests(unittest.TestCase):
 
             def do_POST(self):
                 if self.path.startswith("/api/guias/checkout"):
-                    checkout_hits.append(self.path)
+                    length = int(self.headers.get("Content-Length") or 0)
+                    body = self.rfile.read(length).decode("utf-8", "replace") if length else ""
+                    checkout_hits.append({"path": self.path, "body": body})
+                    payload = json.dumps({"url": "/guias/?compra=ok"}).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(payload)))
+                    self.end_headers()
+                    self.wfile.write(payload)
+                    return
                 self.send_error(404)
 
         server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
@@ -56,7 +66,9 @@ class WaitlistModeTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
-        self.assertEqual(checkout_hits, [])
+        self.assertTrue(checkout_hits, "El flujo de compra no llamó a /api/guias/checkout")
+        bodies = " ".join(hit["body"] for hit in checkout_hits)
+        self.assertIn("habla-18-48-meses", bodies)
         self.assertIn("<title>PASS</title>", stdout, stdout[stdout.find("<pre"):stdout.find("<pre") + 1800] if "<pre" in stdout else stdout[:1800])
         self.assertNotIn("<title>FAIL</title>", stdout)
 

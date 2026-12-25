@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const CHECKOUT_LIVE = false;
+  const CHECKOUT_LIVE = true;
   var GUIDE_API = "/api/guias";
   var PRODUCT_SLUG = "habla-18-48-meses";
   var GUIDE_PATH = "/guias/habla-18-48-meses/";

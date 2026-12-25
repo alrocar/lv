@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>waitlist-runner</title>
+<title>checkout-runner</title>
 </head>
 <body>
 <pre id="out">pending</pre>
@@ -35,8 +35,12 @@
   function watchCheckout(doc) {
     var calls = [];
     var original = doc.defaultView.fetch;
-    doc.defaultView.fetch = function (url) {
-      calls.push(String(url || ""));
+    doc.defaultView.fetch = function (url, options) {
+      calls.push({
+        url: String(url || ""),
+        method: String((options && options.method) || "GET"),
+        body: String((options && options.body) || "")
+      });
       return original.apply(this, arguments);
     };
     return calls;
@@ -46,40 +50,53 @@
     var doc = await readyFrame("landing", "[data-guia-checkout][data-lv-checkout-bound='true']");
     var btn = doc.querySelector("[data-guia-checkout]");
     if (!btn) {
-      fail("Landing: falta el botón de aviso");
+      fail("Landing: falta el botón de compra");
       return;
     }
     if (btn.getAttribute("data-guia-checkout") !== "habla-18-48-meses") {
       fail("Landing: el botón perdió el identificador de la guía");
     }
-    if (String(btn.textContent || "").trim() !== "Avísame cuando salga la guía completa") {
+    if (String(btn.textContent || "").trim() !== "Desbloquear guía completa · 29 €") {
       fail("Landing: texto inicial incorrecto: " + btn.textContent);
     }
     if ((doc.body.textContent || "").indexOf("Comprar por 29 €") !== -1) {
       fail("Landing: aparece el texto antiguo de compra");
     }
-    if ((doc.body.textContent || "").indexOf("Pago seguro con Stripe") !== -1) {
-      fail("Landing: sigue prometiendo el pago inmediato");
-    }
-    if ((doc.body.textContent || "").indexOf("La guía completa abre en breve") === -1) {
-      fail("Landing: falta el aviso de apertura");
+    var precio = doc.querySelector("#precio-title");
+    if (!precio || String(precio.textContent || "").trim() !== "Desbloquea la guía completa") {
+      fail("Landing: falta el texto de compra activa");
     }
     var note = doc.querySelector("[data-guia-aviso-lanzamiento]");
-    if (!note || note.hidden) fail("Landing: falta la nota del Módulo 1");
+    if (note && !note.hidden) fail("Landing: la nota de lista de espera sigue visible");
+    var liveLink = doc.querySelector("[data-guia-live-href]");
+    if (!liveLink || liveLink.getAttribute("href") !== "#desbloquear") {
+      fail("Landing: el enlace de compra no apunta a desbloquear");
+    }
+    if (String(liveLink && liveLink.textContent || "").trim() !== "Desbloquear guía completa · 29 €") {
+      fail("Landing: el enlace de compra no muestra el precio");
+    }
     if (doc.querySelectorAll('img[src*="/assets/mascot/"]').length !== 1) {
       fail("Landing: debe haber un solo búho");
     }
     var calls = watchCheckout(doc);
     btn.click();
     await wait(400);
-    if (calls.some(function (url) { return url.indexOf("/api/guias/checkout") !== -1; })) {
-      fail("Landing: el modo lista de espera llamó al pago");
+    var checkoutCall = calls.filter(function (call) {
+      return call.url.indexOf("/api/guias/checkout") !== -1;
+    })[0];
+    if (!checkoutCall) {
+      fail("Landing: el modo de compra no llamó al pago");
+    } else {
+      if (checkoutCall.method !== "POST") fail("Landing: el pago no usa POST");
+      if (checkoutCall.body.indexOf("habla-18-48-meses") === -1) {
+        fail("Landing: el pago no envía el identificador de la guía");
+      }
     }
     var frame = document.getElementById("landing");
     var href = "";
     try { href = String((frame.contentWindow && frame.contentWindow.location.href) || ""); } catch (_) {}
-    if (href.indexOf("/contacto/") === -1 || href.indexOf("para=bebe") === -1 || href.indexOf("motivo=guia-habla-18-48") === -1) {
-      fail("Landing: no redirige al aviso de lanzamiento: " + href);
+    if (href.indexOf("/guias/") === -1 || href.indexOf("compra=ok") === -1) {
+      fail("Landing: no abre la dirección de pago: " + href);
     }
   }
 
@@ -95,15 +112,24 @@
   async function testModulo2() {
     var doc = await readyFrame("modulo2", "[data-guia-checkout][data-lv-checkout-bound='true']");
     var btn = doc.querySelector("[data-guia-checkout]");
-    if (String(btn.textContent || "").trim() !== "Avísame cuando salga la guía completa") {
+    if (String(btn.textContent || "").trim() !== "Desbloquear guía completa · 29 €") {
       fail("Módulo 2: texto inicial incorrecto: " + btn.textContent);
+    }
+    var wallTitle = doc.querySelector("[data-guia-live-copy]");
+    if (!wallTitle || String(wallTitle.textContent || "").indexOf("Desbloquea la guía completa") === -1) {
+      fail("Módulo 2: falta el texto de compra activa");
     }
     if (!doc.querySelector("[data-guia-magic]")) fail("Módulo 2: falta el acceso con el correo");
     var calls = watchCheckout(doc);
     btn.click();
-    await wait(250);
-    if (calls.some(function (url) { return url.indexOf("/api/guias/checkout") !== -1; })) {
-      fail("Módulo 2: el modo lista de espera llamó al pago");
+    await wait(400);
+    var checkoutCall = calls.filter(function (call) {
+      return call.url.indexOf("/api/guias/checkout") !== -1;
+    })[0];
+    if (!checkoutCall) {
+      fail("Módulo 2: el modo de compra no llamó al pago");
+    } else if (checkoutCall.body.indexOf("habla-18-48-meses") === -1) {
+      fail("Módulo 2: el pago no envía el identificador de la guía");
     }
   }
 
