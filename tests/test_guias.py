@@ -160,11 +160,11 @@ class GuiasSliceTests(unittest.TestCase):
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
         self.assertIn('src="/assets/guias.js?v=20261225-claim"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261225-opinion"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261225-cards"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('src="/assets/guias.js?v=20261225-claim"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261225-opinion"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261225-cards"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -600,7 +600,7 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertNotIn("¿Qué te ha parecido esta guía?", module6, slug)
             self.assertNotIn("data-guia-opinion", module6, slug)
             self.assertIn('src="/assets/guias.js?v=20261225-claim"', module6, slug)
-            self.assertIn('href="/assets/guias.css?v=20261225-opinion"', module6, slug)
+            self.assertIn('href="/assets/guias.css?v=20261225-cards"', module6, slug)
             for other in range(2, 6):
                 shell = (ROOT / f"guias/{slug}/modulo-{other}/index.html").read_text(encoding="utf-8")
                 self.assertNotIn("data-guia-opinion", shell, f"{slug} modulo-{other}")
@@ -679,6 +679,65 @@ def webp_dimensions(path):
         bits = int.from_bytes(data[21:25], "little")
         return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
     raise AssertionError(f"{path.name} has an unknown WebP chunk {chunk!r}")
+
+
+class GuiaCardClickableTests(unittest.TestCase):
+    def test_catalog_cards_use_stretched_primary_link(self):
+        hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
+        css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        destinations = [
+            "/guias/habla-18-48-meses/",
+            "/guias/rotacismo-sonidos-dificiles/",
+            "/guias/deglucion-atipica-respiracion-oral/",
+            "/guias/tartamudez/",
+            "/guias/dislexia-lectoescritura/",
+            "/guias/familiares-ictus-afasia-disfagia/",
+        ]
+        self.assertEqual(hub.count('class="guia-card"'), 7)
+        self.assertEqual(hub.count('class="guia-card-primary"'), 6)
+        self.assertEqual(hub.count(">Ver la guía</a>"), 6)
+        for href in destinations:
+            self.assertIn(
+                f'<a class="guia-card-primary" href="{href}">Ver la guía</a>',
+                hub,
+                href,
+            )
+            self.assertIn(f'<a href="{href}modulo-1/">Módulo 1 gratis</a>', hub, href)
+        self.assertNotIn('<a href="/guias/habla-18-48-meses/">Ver la guía</a>', hub)
+        self.assertIn(".guia-card { position: relative; }", css)
+        self.assertIn(".guia-card:has(.guia-card-primary) { cursor: pointer; }", css)
+        self.assertRegex(
+            css,
+            r"\.guia-card-primary::after\s*\{[^}]*content:\s*\"\";[^}]*position:\s*absolute;[^}]*inset:\s*0;[^}]*z-index:\s*1;",
+        )
+        self.assertRegex(
+            css,
+            r"\.guia-card-actions a:not\(\.guia-card-primary\)\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;",
+        )
+        self.assertIn(".guia-card:has(.guia-card-primary:focus-visible)", css)
+        self.assertIn(".lv-guias .guia-card-primary:focus-visible { outline: none; }", css)
+        self.assertIn("border-radius: 0", css)
+        self.assertIn("#30302e", css)
+        self.assertIn("#fcfcf8", css)
+        self.assertIn("#d99b00", css)
+
+    def test_other_guide_cards_are_already_full_links(self):
+        module_pages = [
+            "guias/habla-18-48-meses/index.html",
+            "guias/rotacismo-sonidos-dificiles/index.html",
+            "guias/deglucion-atipica-respiracion-oral/index.html",
+            "guias/tartamudez/index.html",
+            "guias/dislexia-lectoescritura/index.html",
+            "guias/familiares-ictus-afasia-disfagia/index.html",
+        ]
+        for name in module_pages:
+            source = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('<a class="guia-module-card', source, name)
+            self.assertNotIn('<article class="guia-card"', source, name)
+            self.assertNotIn('<div class="guia-card"', source, name)
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("guia-card", home)
+        self.assertNotIn("guia-icon-btn", home)
 
 
 if __name__ == "__main__":

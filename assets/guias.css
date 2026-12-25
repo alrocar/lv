@@ -322,9 +322,26 @@ body.lv-guias {
   text-decoration: none;
   color: inherit;
 }
+.guia-card { position: relative; }
+.guia-card:has(.guia-card-primary) { cursor: pointer; }
 .guia-card:hover,
 .guia-module-card:hover { border-color: var(--guia-line-hover); }
 .guia-card.is-match { border-color: var(--guia-bar); }
+.guia-card-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.guia-card-actions a:not(.guia-card-primary) {
+  position: relative;
+  z-index: 2;
+}
+.guia-card:has(.guia-card-primary:focus-visible) {
+  outline: 2px solid var(--guia-ink);
+  outline-offset: 2px;
+}
+.lv-guias .guia-card-primary:focus-visible { outline: none; }
 .guia-module-card.is-start {
   border-color: rgba(217, 155, 0, 0.55);
   box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.10);
@@ -1734,6 +1751,10 @@ details.lv-profundizar > summary {
   margin-top: 14px;
 }
 .guia-card-actions a { font-weight: 700; }
+.guia-soon-note a {
+  position: relative;
+  z-index: 2;
+}
 .guia-icon-btn { font: 700 16px/1 var(--guia-sans); }
 
 .lv-secuencia {
