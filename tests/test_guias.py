@@ -80,14 +80,14 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertIn("data-guia-locked", source, name)
             self.assertIn("data-lv-protected-module=", source, name)
             self.assertIn('id="lv-unlocked-content"', source, name)
-            self.assertIn("Avísame cuando salga la guía completa", source, name)
-            self.assertIn("El Módulo 1 es gratuito y ya está abierto. La guía completa abre en breve.", source, name)
-            self.assertIn("La guía completa abre en breve", source, name)
+            self.assertIn("Desbloquear guía completa · 29 €", source, name)
+            self.assertNotIn("Avísame cuando salga la guía completa", source, name)
+            self.assertNotIn("La guía completa abre en breve", source, name)
+            self.assertNotIn("data-guia-aviso-lanzamiento", source, name)
+            self.assertIn("Pago seguro con tarjeta", source, name)
             self.assertNotIn(">Pago seguro con Stripe", source, name)
-            self.assertIn("Si ya tenéis acceso de prueba, entrad con vuestro correo.", source, name)
             self.assertIn("¿Ya la tienes o tienes acceso de prueba? Entra con tu correo", source, name)
             self.assertIn('data-guia-checkout="habla-18-48-meses"', source, name)
-            self.assertNotIn("Desbloquear guía completa · 29 €", source, name)
             self.assertNotIn("Comprar por 29 €", source, name)
             self.assertIn("data-guia-magic", source, name)
             for leak in PAID_LEAKS:
@@ -106,9 +106,10 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("/checkout", script)
         self.assertIn("const CHECKOUT_LIVE = true;", script)
         self.assertNotIn("const CHECKOUT_LIVE = false;", script)
-        self.assertIn("Avísame cuando salga la guía completa", script)
-        self.assertIn("/contacto/?para=bebe&motivo=guia-habla-18-48", script)
-        self.assertIn("if (!CHECKOUT_LIVE)", script)
+        self.assertIn("Desbloquear guía completa · 29 €", script)
+        self.assertNotIn("Avísame cuando salga la guía completa", script)
+        self.assertNotIn("WAITLIST_", script)
+        self.assertNotIn("/contacto/?para=bebe&motivo=guia-habla-18-48", script)
         self.assertIn("product_slug", script)
         self.assertIn("/auth/request-link", script)
         self.assertIn("/auth/logout", script)
@@ -131,9 +132,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("function applyCheckoutMode()", script)
         self.assertIn("function setupCheckout()", script)
         self.assertIn('var PURCHASE_LABEL = "Desbloquear guía completa · 29 €";', script)
-        self.assertIn("if (CHECKOUT_LIVE)", script)
         self.assertIn("btn.textContent = PURCHASE_LABEL;", script)
-        self.assertIn('el.innerHTML = CHECKOUT_LIVE', script)
+        self.assertIn('el.innerHTML = el.getAttribute("data-guia-live-copy")', script)
         self.assertIn('link.getAttribute("data-guia-live-href")', script)
         self.assertIn('link.getAttribute("data-guia-live-label") || PURCHASE_LABEL', script)
         self.assertIn("Preparando el pago…", script)
@@ -141,7 +141,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn('method: "POST"', script)
         self.assertIn("product_slug: checkoutSlug(btn)", script)
         self.assertIn("window.location.href = data.url;", script)
-        self.assertIn("if (!CHECKOUT_LIVE)", script)
+        self.assertNotIn("if (!CHECKOUT_LIVE)", script)
+        self.assertNotIn("WAITLIST_", script)
         landing = (ROOT / "guias/habla-18-48-meses/index.html").read_text(encoding="utf-8")
         self.assertIn('data-guia-live-copy="Desbloquea la guía completa"', landing)
         self.assertIn('data-guia-live-href="#desbloquear"', landing)
@@ -153,11 +154,11 @@ class GuiasSliceTests(unittest.TestCase):
 
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/guias.js?v=20261224-editorial"', hub)
+        self.assertIn('src="/assets/guias.js?v=20261225-compra"', hub)
         self.assertIn('href="/assets/guias.css?v=20261225-editorial-art"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('src="/assets/guias.js?v=20261224-editorial"', source, name)
+            self.assertIn('src="/assets/guias.js?v=20261225-compra"', source, name)
             self.assertIn('href="/assets/guias.css?v=20261225-editorial-art"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
@@ -182,11 +183,13 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("AAP 2016", landing)
         self.assertIn("Byers-Heinlein", landing)
         self.assertIn('data-guia-checkout="habla-18-48-meses"', landing)
-        self.assertIn("Avísame cuando salga la guía completa", landing)
-        self.assertIn("El Módulo 1 es gratuito y ya está abierto. La guía completa abre en breve.", landing)
-        self.assertIn("/contacto/?para=bebe&amp;motivo=guia-habla-18-48", landing)
+        self.assertIn("Desbloquear guía completa · 29 €", landing)
+        self.assertIn('href="#desbloquear"', landing)
+        self.assertNotIn("Avísame cuando salga la guía completa", landing)
+        self.assertNotIn("La guía completa abre en breve", landing)
+        self.assertNotIn("/contacto/?para=bebe&amp;motivo=guia-habla-18-48", landing)
+        self.assertIn("Pago seguro con tarjeta", landing)
         self.assertNotIn(">Pago seguro con Stripe", landing)
-        self.assertIn("Si ya tenéis acceso de prueba, entrad con vuestro correo.", landing)
         self.assertIn("data-guia-magic", landing)
         self.assertNotIn("Comprar por 29 €", landing)
         self.assertIn("data-lv-compra-banner", landing)
@@ -228,12 +231,12 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotIn("Peque de 18 meses a 4 años", hub)
         script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
         selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/ayuda-selector.js?v=20261224-aviso"', hub)
+        self.assertIn('src="/assets/ayuda-selector.js?v=20261225-compra"', hub)
         self.assertIn("Empezar Módulo 1 gratis", selector)
-        self.assertIn("Avísame cuando salga la guía completa", selector)
+        self.assertIn("Desbloquear guía completa · 29 €", selector)
+        self.assertNotIn("Avísame cuando salga la guía completa", selector)
         self.assertIn("habla-18-48-meses", selector)
         self.assertIn("data-guia-checkout=", selector)
-        self.assertNotIn("Desbloquear guía completa · 29 €", selector)
         self.assertIn("Hablar conmigo sin compromiso", selector)
         self.assertIn("/guias/habla-18-48-meses/", selector)
         self.assertIn("bebe-consulta", selector)
@@ -490,9 +493,10 @@ class GuiasSliceTests(unittest.TestCase):
                 self.assertIn("lv-cierre", module1)
                 self.assertIn("<details", module1)
                 self.assertIn(f'data-guia-checkout="{slug}"', landing)
-                self.assertIn(f"/contacto/?para=", landing)
-                self.assertIn(f"motivo=guia-{slug}", landing)
-                self.assertIn("Avísame cuando salga la guía completa", landing)
+                self.assertIn('href="#desbloquear"', landing)
+                self.assertIn("Desbloquear guía completa · 29 €", landing)
+                self.assertNotIn(f"motivo=guia-{slug}", landing)
+                self.assertNotIn("Avísame cuando salga la guía completa", landing)
                 for i in range(1, 5):
                     name = f"{prefix}-paso-0{i}.webp"
                     self.assertTrue((editorial / name).is_file(), name)
@@ -587,6 +591,24 @@ class GuiasSliceTests(unittest.TestCase):
                 self.assertIn("data-guia-locked", source)
                 self.assertIn("El contenido de pago no está en esta web pública", source)
                 self.assertNotIn(f"/assets/editorial/g{['habla-18-48-meses','rotacismo-sonidos-dificiles','deglucion-atipica-respiracion-oral','tartamudez','dislexia-lectoescritura','familiares-ictus-afasia-disfagia'].index(slug)+1}-m{module}.webp", source)
+
+    def test_public_pages_never_show_waitlist_cta(self):
+        leftovers = []
+        for folder in (ROOT / "guias", ROOT / "assets"):
+            for path in folder.rglob("*"):
+                if path.suffix.lower() not in {".html", ".js"}:
+                    continue
+                source = path.read_text(encoding="utf-8")
+                name = str(path.relative_to(ROOT))
+                if "Avísame" in source:
+                    leftovers.append(f"{name}: Avísame")
+                if "WAITLIST_" in source:
+                    leftovers.append(f"{name}: WAITLIST_")
+                if "lista de espera" in source.lower():
+                    leftovers.append(f"{name}: lista de espera")
+                if "La guía completa abre en breve" in source:
+                    leftovers.append(f"{name}: abre en breve")
+        self.assertEqual(leftovers, [])
 
 
 def webp_dimensions(path):

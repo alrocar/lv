@@ -9,6 +9,7 @@
 <iframe id="landing" src="/guias/habla-18-48-meses/" title="landing"></iframe>
 <iframe id="modulo1" src="/guias/habla-18-48-meses/modulo-1/" title="modulo1"></iframe>
 <iframe id="modulo2" src="/guias/habla-18-48-meses/modulo-2/" title="modulo2"></iframe>
+<iframe id="selector" src="/guias/" title="selector"></iframe>
 <iframe id="contacto" src="/contacto/?para=bebe&amp;motivo=guia-habla-18-48" title="contacto"></iframe>
 <script>
 (function () {
@@ -58,6 +59,9 @@
     }
     if (String(btn.textContent || "").trim() !== "Desbloquear guía completa · 29 €") {
       fail("Landing: texto inicial incorrecto: " + btn.textContent);
+    }
+    if ((doc.body.textContent || "").indexOf("Avísame") !== -1) {
+      fail("Landing: sigue apareciendo Avísame");
     }
     if ((doc.body.textContent || "").indexOf("Comprar por 29 €") !== -1) {
       fail("Landing: aparece el texto antiguo de compra");
@@ -115,6 +119,9 @@
     if (String(btn.textContent || "").trim() !== "Desbloquear guía completa · 29 €") {
       fail("Módulo 2: texto inicial incorrecto: " + btn.textContent);
     }
+    if ((doc.body.textContent || "").indexOf("Avísame") !== -1) {
+      fail("Módulo 2: sigue apareciendo Avísame");
+    }
     var wallTitle = doc.querySelector("[data-guia-live-copy]");
     if (!wallTitle || String(wallTitle.textContent || "").indexOf("Desbloquea la guía completa") === -1) {
       fail("Módulo 2: falta el texto de compra activa");
@@ -130,6 +137,52 @@
       fail("Módulo 2: el modo de compra no llamó al pago");
     } else if (checkoutCall.body.indexOf("habla-18-48-meses") === -1) {
       fail("Módulo 2: el pago no envía el identificador de la guía");
+    }
+  }
+
+  async function testSelector() {
+    var doc = await readyFrame("selector", "[data-guia-audience='nino']");
+    var audience = doc.querySelector("[data-guia-audience='nino']");
+    if (!audience) {
+      fail("Selector: falta el paso de audiencia");
+      return;
+    }
+    audience.click();
+    await wait(80);
+    var symptom = doc.querySelector("[data-guia-symptom='nino-pronunciacion']");
+    if (!symptom) {
+      fail("Selector: falta el síntoma de pronunciación");
+      return;
+    }
+    symptom.click();
+    for (var i = 0; i < 40; i += 1) {
+      if (doc.querySelector("[data-guia-checkout][data-lv-checkout-bound='true']")) break;
+      await wait(40);
+    }
+    var btn = doc.querySelector("[data-guia-checkout]");
+    if (!btn) {
+      fail("Selector: falta el botón de compra");
+      return;
+    }
+    if (btn.getAttribute("data-guia-checkout") !== "rotacismo-sonidos-dificiles") {
+      fail("Selector: el botón perdió el identificador de la guía");
+    }
+    if (String(btn.textContent || "").trim() !== "Desbloquear guía completa · 29 €") {
+      fail("Selector: texto inicial incorrecto: " + btn.textContent);
+    }
+    if ((doc.body.textContent || "").indexOf("Avísame") !== -1) {
+      fail("Selector: sigue apareciendo Avísame");
+    }
+    var calls = watchCheckout(doc);
+    btn.click();
+    await wait(400);
+    var checkoutCall = calls.filter(function (call) {
+      return call.url.indexOf("/api/guias/checkout") !== -1;
+    })[0];
+    if (!checkoutCall) {
+      fail("Selector: el modo de compra no llamó al pago");
+    } else if (checkoutCall.body.indexOf("rotacismo-sonidos-dificiles") === -1) {
+      fail("Selector: el pago no envía el identificador de la guía");
     }
   }
 
@@ -162,6 +215,7 @@
     .then(testLanding)
     .then(testModulo1)
     .then(testModulo2)
+    .then(testSelector)
     .then(testContacto)
     .then(function () {
       out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";

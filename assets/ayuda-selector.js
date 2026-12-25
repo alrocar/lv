@@ -603,7 +603,7 @@
           html += '<a class="guia-button" href="' + unlockedCtaHref() + '">' + unlockedCtaLabel() + "</a>";
         } else {
           html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
-          html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout="' + (data.checkoutSlug || "habla-18-48-meses") + '">Avísame cuando salga la guía completa</button>';
+          html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout="' + (data.checkoutSlug || "habla-18-48-meses") + '">Desbloquear guía completa · 29 €</button>';
         }
         html += '<a class="guia-text-link" href="' + contactUrl + '">Si lo preferís, escribidme y lo vemos</a>';
       } else {
