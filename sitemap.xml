@@ -938,6 +938,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://logopedavalencia.com/guias/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://logopedavalencia.com/guias/habla-18-48-meses/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://logopedavalencia.com/guias/habla-18-48-meses/modulo-1/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://logopedavalencia.com/guias/rotacismo-sonidos-dificiles/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>

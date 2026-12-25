@@ -68,10 +68,10 @@ class MascotPlacementTests(unittest.TestCase):
             self.assertIn("buho-leyendo.webp", source, path.name)
             self.assertIn("lv-owl-cta", source, path.name)
 
-    def test_guides_stay_noindex_and_out_of_sitemap(self):
+    def test_guides_stay_noindex_and_public_urls_enter_sitemap(self):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertNotIn("https://logopedavalencia.com/guias/</loc>", sitemap)
-        self.assertNotIn("/guias/habla-18-48-meses/", sitemap)
+        self.assertIn("https://logopedavalencia.com/guias/</loc>", sitemap)
+        self.assertIn("/guias/habla-18-48-meses/", sitemap)
         for name in [
             "guias/index.html",
             "guias/habla-18-48-meses/index.html",

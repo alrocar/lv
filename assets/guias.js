@@ -14,6 +14,76 @@
   var OPEN_ARROW_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
   var PURCHASE_LABEL = "Desbloquear guía completa · 29 €";
   var guideEntitled = false;
+  var lectura50Sent = false;
+  var lectura90Sent = false;
+  var fichaVistaSent = false;
+
+  function guiaMetricSlug() {
+    var match = String(window.location.pathname || "").match(/^\/guias\/([^/]+)/);
+    return match ? match[1] : (PRODUCT_SLUG || "");
+  }
+
+  function guiaMetricSource() {
+    var path = String(window.location.pathname || "");
+    if (/\/modulo-1\/?$/.test(path)) return "m1";
+    if (/^\/guias\/[^/]+\/?$/.test(path)) return "ficha";
+    return "muro";
+  }
+
+  function sendGuiaMetric(eventName, slug, source) {
+    var payload = JSON.stringify({
+      event: eventName,
+      slug: slug || "",
+      source: source || ""
+    });
+    var sent = false;
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: "application/json" });
+        sent = navigator.sendBeacon("/api/guias/metricas", blob);
+      }
+    } catch (_) {
+      sent = false;
+    }
+    if (!sent) {
+      try {
+        fetch("/api/guias/metricas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+          credentials: "omit"
+        }).catch(function () {});
+      } catch (__) {}
+    }
+    if (typeof window.lvTrack === "function") {
+      window.lvTrack(eventName, { slug: slug || "", source: source || "" });
+    }
+  }
+
+  function setupGuideMetrics() {
+    var path = String(window.location.pathname || "");
+    if (/^\/guias\/[^/]+\/?$/.test(path) && !fichaVistaSent) {
+      fichaVistaSent = true;
+      sendGuiaMetric("guia_ficha_vista", guiaMetricSlug(), "ficha");
+    }
+    if (!/\/modulo-1\/?$/.test(path)) return;
+    function onScroll() {
+      var doc = document.documentElement;
+      var height = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      var ratio = window.scrollY / height;
+      if (!lectura50Sent && ratio >= 0.5) {
+        lectura50Sent = true;
+        sendGuiaMetric("guia_m1_lectura_50", guiaMetricSlug(), "m1");
+      }
+      if (!lectura90Sent && ratio >= 0.9) {
+        lectura90Sent = true;
+        sendGuiaMetric("guia_m1_lectura_90", guiaMetricSlug(), "m1");
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   function ready(fn) {
     if (document.readyState === "loading") {
@@ -936,6 +1006,7 @@
       if (btn.getAttribute("data-lv-checkout-bound") === "true") return;
       btn.setAttribute("data-lv-checkout-bound", "true");
       btn.addEventListener("click", function () {
+        sendGuiaMetric("guia_clic_desbloquear", checkoutSlug(btn), guiaMetricSource());
         var status = statusFor(btn);
         btn.disabled = true;
         setStatus(status, "Preparando el pago…");
@@ -1387,6 +1458,7 @@
     setupSecuencia();
     setupComplete();
     renderProgress();
+    setupGuideMetrics();
     setupGuideAccess();
   });
 })();

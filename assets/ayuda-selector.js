@@ -4,6 +4,48 @@
 
   var guideEntitled = false;
   var lastSelectorResultId = "";
+  var lastSelectorMetricId = "";
+
+  function selectorMetricSlug(id, data) {
+    if (data && data.checkoutSlug) return data.checkoutSlug;
+    var href = String((data && (data.guideHref || data.primaryHref)) || "");
+    var match = href.match(/\/guias\/([^/#]+)/);
+    if (match && match[1] && match[1] !== "") return match[1];
+    if (href.indexOf("guia-voz") !== -1 || String(id || "").indexOf("voz") !== -1) return "voz";
+    if (String(id || "").indexOf("lenguaje") !== -1) return "lenguaje";
+    return "catalogo";
+  }
+
+  function sendGuiaMetric(eventName, slug, source) {
+    var payload = JSON.stringify({
+      event: eventName,
+      slug: slug || "",
+      source: source || ""
+    });
+    var sent = false;
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: "application/json" });
+        sent = navigator.sendBeacon("/api/guias/metricas", blob);
+      }
+    } catch (_) {
+      sent = false;
+    }
+    if (!sent) {
+      try {
+        fetch("/api/guias/metricas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+          credentials: "omit"
+        }).catch(function () {});
+      } catch (__) {}
+    }
+    if (typeof window.lvTrack === "function") {
+      window.lvTrack(eventName, { slug: slug || "", source: source || "" });
+    }
+  }
   var repaintSelectorResult = null;
   var selectorContext = { audience: "", symptom: "", ask: "" };
   var AUDIENCE_LABEL = {
@@ -570,6 +612,10 @@
       var data = SELECTOR_RESULTS[id];
       if (!data || !resultHost) return;
       lastSelectorResultId = id;
+      if (lastSelectorMetricId !== id) {
+        lastSelectorMetricId = id;
+        sendGuiaMetric("selector_resultado", selectorMetricSlug(id, data), "selector");
+      }
       selectorContext.audience = audience;
       selectorContext.symptom = symptomId;
       selectorContext.ask = askChoice;

@@ -54,13 +54,14 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertNotIn("guia-preview-banner", source, name)
             self.assertNotIn("Consulta tu caso", source, name)
             sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-            self.assertNotIn("https://logopedavalencia.com/guias/</loc>", sitemap)
-            self.assertNotIn("/guias/habla-18-48-meses/", sitemap)
+            self.assertIn("https://logopedavalencia.com/guias/</loc>", sitemap)
+            self.assertIn("/guias/habla-18-48-meses/", sitemap)
 
-    def test_guides_are_absent_from_homepage_main_menu(self):
+    def test_guides_are_in_homepage_main_menu(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn('href="/guias/"', home)
-        self.assertNotIn(">Guías</a>", home)
+        self.assertIn('href="/guias/"', home)
+        self.assertIn(">Guías</a>", home)
+        self.assertNotIn('href="/glosario/"', home.split("Navegación principal", 1)[1].split("</nav>", 1)[0])
 
     def test_forbidden_policy_phrases_are_absent(self):
         for name in GUIDE_PAGES:
@@ -159,12 +160,12 @@ class GuiasSliceTests(unittest.TestCase):
 
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/guias.js?v=20261225-claim"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261225-cards"', hub)
+        self.assertIn('src="/assets/guias.js?v=20261225-metricas"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261225-fase1"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('src="/assets/guias.js?v=20261225-claim"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261225-cards"', source, name)
+            self.assertIn('src="/assets/guias.js?v=20261225-metricas"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261225-fase1"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -236,7 +237,7 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotIn("Peque de 18 meses a 4 años", hub)
         script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
         selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/ayuda-selector.js?v=20261225-compra"', hub)
+        self.assertIn('src="/assets/ayuda-selector.js?v=20261225-metricas"', hub)
         self.assertIn("Empezar Módulo 1 gratis", selector)
         self.assertIn("Desbloquear guía completa · 29 €", selector)
         self.assertNotIn("Avísame cuando salga la guía completa", selector)
@@ -599,8 +600,8 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertIn("data-guia-locked", module6, slug)
             self.assertNotIn("¿Qué te ha parecido esta guía?", module6, slug)
             self.assertNotIn("data-guia-opinion", module6, slug)
-            self.assertIn('src="/assets/guias.js?v=20261225-claim"', module6, slug)
-            self.assertIn('href="/assets/guias.css?v=20261225-cards"', module6, slug)
+            self.assertIn('src="/assets/guias.js?v=20261225-metricas"', module6, slug)
+            self.assertIn('href="/assets/guias.css?v=20261225-fase1"', module6, slug)
             for other in range(2, 6):
                 shell = (ROOT / f"guias/{slug}/modulo-{other}/index.html").read_text(encoding="utf-8")
                 self.assertNotIn("data-guia-opinion", shell, f"{slug} modulo-{other}")
