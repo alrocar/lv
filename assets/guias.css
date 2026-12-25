@@ -546,6 +546,15 @@ body.lv-guias:not(.guia-reader-page) .guia-sidebar { display: none; }
   margin-top: 3px;
   color: var(--guia-lock);
 }
+span.guia-lock {
+  display: inline-block;
+  border: 1.5px solid currentColor;
+  background:
+    linear-gradient(currentColor, currentColor) 50% 0 / 6px 5px no-repeat;
+  background-origin: content-box;
+  padding-top: 3px;
+  box-sizing: border-box;
+}
 .guia-mod-link[data-unlocked="true"] .guia-lock,
 .guia-module-card[data-unlocked="true"] .guia-icon-btn.is-locked {
   display: none;
@@ -1556,6 +1565,24 @@ details.lv-profundizar > summary {
   height: auto;
   background: transparent;
 }
+.guia-hero .lv-apertura {
+  margin: 20px 0 0;
+}
+.guia-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 0;
+  background: transparent;
+}
+.guia-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.guia-card-actions a { font-weight: 700; }
+.guia-icon-btn { font: 700 16px/1 var(--guia-sans); }
 
 .lv-secuencia {
   margin: 40px 0;

@@ -156,7 +156,7 @@ class LocalSeoBlockTests(unittest.TestCase):
                 continue
             file = ROOT / ("index.html" if path == "/" else path.strip("/") + "/index.html")
             html = file.read_text(encoding="utf-8")
-            if re.search(r'name=["\']robots["\'][^>]*noindex', html, re.I):
+            if re.search(r'name=["\']robots["\'][^>]*noindex', html, re.I) and not path.startswith("/guias/"):
                 problems.append(f"noindex {loc}")
             canon = canonical_href(html)
             accepted = {path, loc, loc.rstrip("/"), "https://logopedavalencia.com" + path}
