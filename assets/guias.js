@@ -1034,7 +1034,10 @@
   var STRIPE_JS_SRC = "https://js.stripe.com/v3/";
   var CHECKOUT_FAIL = "No he podido abrir el pago ahora. Prueba de nuevo en un momento o escríbeme al 670 713 243.";
   var CHECKOUT_WAIT = "Preparando el pago…";
+  var PAGO_METODOS_NEUTRO = "Tarjeta, Apple Pay o Google Pay";
+  var PAGO_METODOS_ES = "Bizum, tarjeta, Apple Pay o Google Pay";
   var PADLOCK_SVG = '<svg class="guia-pago-candado" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3.2" y="8" width="11.6" height="7.2" stroke="currentColor" stroke-width="1.4"/><path d="M6 8V5.8a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="1.4"/></svg>';
+  var OWL_HTML = '<img class="lv-owl guia-pago-buho" src="/assets/mascot/buho-saludo.webp" width="512" height="512" alt="" aria-hidden="true" decoding="async">';
   var embeddedCheckout = null;
   var checkoutTrigger = null;
   var checkoutBusy = false;
@@ -1142,6 +1145,18 @@
     if (mount) mount.hidden = visible;
   }
 
+  function pagoMetodosCopy(country) {
+    return String(country || "").toUpperCase() === "ES" ? PAGO_METODOS_ES : PAGO_METODOS_NEUTRO;
+  }
+
+  function setPagoMetodos(country) {
+    var copy = pagoMetodosCopy(country);
+    var paso = document.querySelector("[data-guia-pago-paso-metodos]");
+    var nota = document.querySelector("[data-guia-pago-nota-metodos]");
+    if (paso) paso.textContent = "Confirmas el pago (" + copy + ").";
+    if (nota) nota.textContent = copy + ".";
+  }
+
   function fillPagoGuide(slug) {
     var info = guideCheckoutInfo(slug);
     var title = document.querySelector("[data-guia-pago-titulo]");
@@ -1185,8 +1200,13 @@
     dialog.innerHTML =
       '<div class="guia-pago-grid">' +
         '<aside class="guia-pago-resumen">' +
-          '<p class="guia-pago-ceja">ACCESO COMPLETO · PAGO ÚNICO</p>' +
-          '<h2 id="guia-pago-titulo" data-guia-pago-titulo></h2>' +
+          '<div class="guia-pago-cabecera">' +
+            '<div class="guia-pago-cabecera-texto">' +
+              '<p class="guia-pago-ceja">ACCESO COMPLETO · PAGO ÚNICO</p>' +
+              '<h2 id="guia-pago-titulo" data-guia-pago-titulo></h2>' +
+            '</div>' +
+            OWL_HTML +
+          '</div>' +
           '<figure class="guia-pago-arte"><img data-guia-pago-arte src="" width="1200" height="840" alt="" decoding="async"></figure>' +
           '<p class="guia-pago-precio"><strong>29 €</strong> <span>IVA incluido · pago único, sin suscripciones ni renovaciones.</span></p>' +
           '<details class="guia-pago-incluye"' + (window.matchMedia("(min-width: 920px)").matches ? " open" : "") + ">" +
@@ -1202,7 +1222,7 @@
               '</ul>' +
               '<h3>Cómo funciona tras pagar</h3>' +
               '<ol class="guia-pago-pasos">' +
-                '<li><span class="guia-pago-paso-num">1</span><span>Confirmas el pago (tarjeta, Apple Pay, Google Pay, Link o Bizum en España).</span></li>' +
+                '<li><span class="guia-pago-paso-num">1</span><span data-guia-pago-paso-metodos>Confirmas el pago (' + PAGO_METODOS_NEUTRO + ').</span></li>' +
                 '<li><span class="guia-pago-paso-num">2</span><span>La guía se desbloquea automáticamente en esta misma pantalla.</span></li>' +
                 '<li><span class="guia-pago-paso-num">3</span><span>Recibes también un enlace de acceso en tu correo para volver cuando quieras.</span></li>' +
               '</ol>' +
@@ -1221,7 +1241,7 @@
           '</div>' +
           '<div class="guia-pago-mount" data-guia-pago-mount hidden></div>' +
           '<p class="guia-pago-nota">¿Tienes un código promocional? Puedes aplicarlo directamente en el resumen del pago.</p>' +
-          '<p class="guia-pago-nota">Tarjeta, Apple Pay, Google Pay, Link y Bizum en España.</p>' +
+          '<p class="guia-pago-nota" data-guia-pago-nota-metodos>' + PAGO_METODOS_NEUTRO + '.</p>' +
           '<p class="guia-pago-estado" data-guia-pago-estado hidden role="status" aria-live="polite"></p>' +
         '</section>' +
       '</div>';
@@ -1259,6 +1279,7 @@
     var root = ensurePagoDialog();
     checkoutTrigger = trigger || document.activeElement;
     fillPagoGuide(slug);
+    setPagoMetodos("");
     setPagoStatus("");
     setPagoLoading(true);
     destroyEmbeddedCheckout();
@@ -1342,6 +1363,7 @@
     requestCheckout(slug, true).then(function (result) {
       if (token !== checkoutToken) return;
       var data = result.data || {};
+      setPagoMetodos(data.country);
       if (result.response.ok && data.client_secret && data.publishable_key) {
         return mountEmbeddedCheckout(data.publishable_key, data.client_secret, token).catch(function () {
           if (token !== checkoutToken) return;
