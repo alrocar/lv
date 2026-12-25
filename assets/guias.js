@@ -9,6 +9,14 @@
   var RETO_KEY = "lv_guia_habla_reto_3dias";
   var QUIZ_KEY = "lv_guia_habla_quiz_modulo1";
   var TRACKER_KEY = "lv_guia_habla_6w_v1";
+  var WAITLIST_PARA = {
+    "habla-18-48-meses": "bebe",
+    "rotacismo-sonidos-dificiles": "nino",
+    "deglucion-atipica-respiracion-oral": "nino",
+    "tartamudez": "nino",
+    "dislexia-lectoescritura": "nino",
+    "familiares-ictus-afasia-disfagia": "familiar"
+  };
   var MODULE_COUNT = 6;
   var PAID_MODULES = ["modulo-2", "modulo-3", "modulo-4", "modulo-5", "modulo-6", "imprimibles"];
   var OPEN_ARROW_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
@@ -23,6 +31,22 @@
     } else {
       fn();
     }
+  }
+
+  function bindGuideContext() {
+    var slug = (document.body && document.body.getAttribute("data-guide")) || "";
+    if (!slug) {
+      var match = String(window.location.pathname || "").match(/^\/guias\/([^/]+)\//);
+      slug = match ? match[1] : PRODUCT_SLUG;
+    }
+    PRODUCT_SLUG = slug;
+    GUIDE_PATH = "/guias/" + PRODUCT_SLUG + "/";
+    if (PRODUCT_SLUG === "habla-18-48-meses") return;
+    var key = PRODUCT_SLUG.replace(/-/g, "_");
+    PROGRESS_KEY = "lv_guia_" + key + "_progreso";
+    RETO_KEY = "lv_guia_" + key + "_reto_3dias";
+    QUIZ_KEY = "lv_guia_" + key + "_quiz_modulo1";
+    TRACKER_KEY = "lv_guia_" + key + "_6w_v1";
   }
 
   function setupCatalogHash() {
@@ -581,7 +605,7 @@
     document.querySelectorAll(".guia-mod-link.is-locked, .guia-mod-link .guia-lock").forEach(function (node) {
       markLinkUnlocked(node.classList && node.classList.contains("guia-mod-link") ? node : node.closest(".guia-mod-link"));
     });
-    document.querySelectorAll("[data-lv-imprimibles-link], a[href='/guias/habla-18-48-meses/imprimibles/']").forEach(function (link) {
+    document.querySelectorAll("[data-lv-imprimibles-link], a[href='" + GUIDE_PATH + "imprimibles/']").forEach(function (link) {
       link.hidden = false;
       var item = link.closest("li");
       if (item) item.hidden = false;
@@ -599,7 +623,7 @@
     document.querySelectorAll("a.guia-button, a.guia-text-link").forEach(function (link) {
       var text = String(link.textContent || "");
       if (!/gratis/i.test(text)) return;
-      if (link.getAttribute("href") && link.getAttribute("href").indexOf("/guias/habla-18-48-meses/") !== 0) return;
+      if (link.getAttribute("href") && link.getAttribute("href").indexOf(GUIDE_PATH) !== 0) return;
       link.textContent = label;
       link.setAttribute("href", href);
     });
@@ -624,13 +648,13 @@
   function ensureUnlockedImprimiblesCard() {
     var section = document.getElementById("indice");
     if (!section) return;
-    if (section.querySelector('a.guia-module-card[href="/guias/habla-18-48-meses/imprimibles/"]')) return;
+    if (section.querySelector('a.guia-module-card[href="' + GUIDE_PATH + 'imprimibles/"]')) return;
     var group = document.createElement("div");
     group.className = "guia-group";
     group.textContent = "Imprimibles";
     var wrap = document.createElement("div");
     wrap.className = "guia-modules";
-    wrap.innerHTML = '<a class="guia-module-card" data-unlocked="true" href="/guias/habla-18-48-meses/imprimibles/"><div class="guia-module-top"><div><p class="guia-mod-eyebrow">Extra</p><h3>Fichas A4 imprimibles</h3></div><span class="guia-icon-btn" aria-hidden="true">' + OPEN_ARROW_SVG + '</span></div><div class="guia-module-meta"><span class="guia-tag">4 fichas A4</span><span class="guia-tag">Desbloqueado</span></div></a>';
+    wrap.innerHTML = '<a class="guia-module-card" data-unlocked="true" href="' + GUIDE_PATH + 'imprimibles/"><div class="guia-module-top"><div><p class="guia-mod-eyebrow">Extra</p><h3>Fichas A4 imprimibles</h3></div><span class="guia-icon-btn" aria-hidden="true">' + OPEN_ARROW_SVG + '</span></div><div class="guia-module-meta"><span class="guia-tag">4 fichas A4</span><span class="guia-tag">Desbloqueado</span></div></a>';
     section.appendChild(group);
     section.appendChild(wrap);
   }
@@ -748,10 +772,12 @@
 
   function waitlistHref(btn) {
     var slug = checkoutSlug(btn);
-    if (slug === PRODUCT_SLUG || slug === "guia-habla-18-48") {
+    if (slug === "habla-18-48-meses" || slug === "guia-habla-18-48") {
       return "/contacto/?para=bebe&motivo=guia-habla-18-48";
     }
-    return "/contacto/?motivo=guia-" + encodeURIComponent(slug.replace(/^guia-/, ""));
+    var clean = slug.replace(/^guia-/, "");
+    var para = WAITLIST_PARA[clean] || "nino";
+    return "/contacto/?para=" + encodeURIComponent(para) + "&motivo=guia-" + encodeURIComponent(clean);
   }
 
   function waitlistNoteHost(btn) {
@@ -832,7 +858,7 @@
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ product_slug: PRODUCT_SLUG })
+          body: JSON.stringify({ product_slug: checkoutSlug(btn) })
         })
           .then(function (result) {
             var data = result.data || {};
@@ -1012,6 +1038,7 @@
   }
 
   ready(function () {
+    bindGuideContext();
     document.addEventListener("lv-guia-selector-painted", setupCheckout);
     setupCatalogHash();
     setupTriage();

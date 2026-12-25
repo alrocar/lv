@@ -53,7 +53,9 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertNotIn("lv-sticky-cta", source, name)
             self.assertNotIn("guia-preview-banner", source, name)
             self.assertNotIn("Consulta tu caso", source, name)
-            self.assertNotIn("/guias/", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+            sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertNotIn("https://logopedavalencia.com/guias/</loc>", sitemap)
+            self.assertNotIn("/guias/habla-18-48-meses/", sitemap)
 
     def test_guides_are_absent_from_homepage_main_menu(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -201,7 +203,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn('src="/assets/ayuda-selector.js?v=20261224-aviso"', hub)
         self.assertIn("Empezar Módulo 1 gratis", selector)
         self.assertIn("Avísame cuando salga la guía completa", selector)
-        self.assertIn('data-guia-checkout="habla-18-48-meses"', selector)
+        self.assertIn("habla-18-48-meses", selector)
+        self.assertIn("data-guia-checkout=", selector)
         self.assertNotIn("Desbloquear guía completa · 29 €", selector)
         self.assertIn("Hablar conmigo sin compromiso", selector)
         self.assertIn("/guias/habla-18-48-meses/", selector)
@@ -392,6 +395,94 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotRegex(css, r"\.lv-card-accent[^{]*::after")
         self.assertNotRegex(css, r"\.lv-onepager[^{]*::after")
         self.assertNotIn("prefers-color-scheme: dark", css)
+
+    def test_catalog_base_guides_two_to_six_are_public_and_safe(self):
+        import re
+
+        guides = [
+            ("habla-18-48-meses", "habla-18-48-apertura.webp", None),
+            ("rotacismo-sonidos-dificiles", "g2-apertura.webp", "g2"),
+            ("deglucion-atipica-respiracion-oral", "g3-apertura.webp", "g3"),
+            ("tartamudez", "g4-apertura.webp", "g4"),
+            ("dislexia-lectoescritura", "g5-apertura.webp", "g5"),
+            ("familiares-ictus-afasia-disfagia", "g6-apertura.webp", "g6"),
+        ]
+        hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
+        selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
+        editorial = ROOT / "assets/editorial"
+        self.assertIn("const CHECKOUT_LIVE = false;", script)
+        for alias in [
+            "apertura-escucha.webp",
+            "paso-01-altura.webp",
+            "paso-02-pausa.webp",
+            "paso-03-opciones.webp",
+            "paso-04-eco.webp",
+        ]:
+            path = editorial / alias
+            self.assertTrue(path.is_file(), alias)
+            self.assertGreater(path.stat().st_size, 0, alias)
+
+        leaks = [
+            "Cuchara llena",
+            "lv_guia_habla_6w_v1_seed",
+            "PEER:",
+            "CROWD:",
+        ]
+        anglicismos = [
+            "sticky", "scroll", "click", "hover", "preview", "loading",
+            "step", "card", "layout", "observer", "feedback", "email",
+            "checkout", "whatsapp", "stripe", "online",
+        ]
+
+        for slug, apertura, prefix in guides:
+            landing_path = ROOT / f"guias/{slug}/index.html"
+            module_path = ROOT / f"guias/{slug}/modulo-1/index.html"
+            self.assertTrue(landing_path.is_file(), slug)
+            self.assertTrue(module_path.is_file(), f"{slug} modulo-1")
+            landing = landing_path.read_text(encoding="utf-8")
+            module1 = module_path.read_text(encoding="utf-8")
+            self.assertIn(f'href="/guias/{slug}/"', hub)
+            self.assertIn(f'href="/guias/{slug}/modulo-1/"', hub)
+            self.assertIn(f"/assets/editorial/{apertura}", hub)
+            if slug != "habla-18-48-meses":
+                self.assertIn(f"https://logopedavalencia.com/guias/{slug}/", sitemap)
+                self.assertIn(f"https://logopedavalencia.com/guias/{slug}/modulo-1/", sitemap)
+                self.assertIn(f"/guias/{slug}/", selector)
+                self.assertNotIn("<svg", landing)
+                self.assertNotIn("<svg", module1)
+                self.assertNotIn("—", landing)
+                self.assertNotIn("—", module1)
+                self.assertIn(f"/assets/editorial/{apertura}", landing)
+                self.assertIn(f"/assets/editorial/{apertura}", module1)
+                self.assertIn("lv-secuencia", module1)
+                self.assertIn("data-lv-secuencia", module1)
+                self.assertIn("lv-cierre", module1)
+                self.assertIn("<details", module1)
+                self.assertIn(f'data-guia-checkout="{slug}"', landing)
+                self.assertIn(f"/contacto/?para=", landing)
+                self.assertIn(f"motivo=guia-{slug}", landing)
+                self.assertIn("Avísame cuando salga la guía completa", landing)
+                for i in range(1, 5):
+                    name = f"{prefix}-paso-0{i}.webp"
+                    self.assertTrue((editorial / name).is_file(), name)
+                    self.assertIn(f"/assets/editorial/{name}", module1)
+                for leak in leaks:
+                    self.assertNotIn(leak, landing, leak)
+                    self.assertNotIn(leak, module1, leak)
+                for page_name, source in ((str(landing_path), landing), (str(module_path), module1)):
+                    visible = re.sub(r"<[^>]+>", " ", source).lower()
+                    for word in anglicismos:
+                        self.assertNotIn(word, visible, f"{page_name}: {word}")
+                for n in range(2, 7):
+                    shell = (ROOT / f"guias/{slug}/modulo-{n}/index.html").read_text(encoding="utf-8")
+                    self.assertIn("data-guia-locked", shell)
+                    self.assertIn("El contenido de pago no está en esta web pública", shell)
+                    self.assertNotIn("<svg", shell)
+                    for leak in leaks:
+                        self.assertNotIn(leak, shell, leak)
+            self.assertTrue((editorial / apertura).is_file(), apertura)
 
 
 if __name__ == "__main__":
