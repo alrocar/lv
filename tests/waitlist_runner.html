@@ -114,8 +114,12 @@
     if (String(liveLink && liveLink.textContent || "").trim() !== "Desbloquear gratis con tu correo") {
       fail("Landing: el enlace de desbloqueo no muestra el texto gratuito");
     }
-    var consent = form.querySelector('input[name="consent_cadence"]');
-    if (!consent || consent.checked) fail("Landing: el consentimiento de cadencia no puede ir premarcado");
+    if (form.querySelector('input[name="consent_cadence"], input[type="checkbox"]')) {
+      fail("Landing: el formulario gratuito no debe pedir casilla de correos");
+    }
+    if ((form.textContent || "").indexOf("Os enviaré el enlace de la guía y unos correos prácticos de apoyo.") === -1) {
+      fail("Landing: falta la línea de correos de apoyo");
+    }
     if (doc.querySelectorAll('img[src*="/assets/mascot/"]').length !== 1) {
       fail("Landing: debe haber un solo búho");
     }
@@ -136,7 +140,7 @@
       if (payload.guide_slug !== "habla-18-48-meses") fail("Landing: no envía guide_slug");
       if (payload.email !== "familia@example.com") fail("Landing: no envía el correo");
       if (payload.website !== "") fail("Landing: el campo trampa no va vacío");
-      if (payload.consent_cadence !== false) fail("Landing: consent_cadence debe ir desmarcado");
+      if (payload.consent_cadence !== true) fail("Landing: consent_cadence debe ir siempre activo");
       if (payload.source_path !== "/guias/habla-18-48-meses/") fail("Landing: source_path incorrecto");
     }
     if (calls.some(function (call) { return call.url.indexOf("/api/guias/checkout") !== -1; })) {
@@ -201,7 +205,7 @@
 
   async function testSelector() {
     var doc = await readyFrame("selector", "[data-guia-audience='nino']");
-    if ((doc.body.textContent || "").indexOf("Todas las guías clínicas son gratis") === -1) {
+    if ((doc.body.textContent || "").indexOf("Guías gratis de logopedia") === -1) {
       fail("Selector: falta el mensaje de gratuidad");
     }
     var audience = doc.querySelector("[data-guia-audience='nino']");

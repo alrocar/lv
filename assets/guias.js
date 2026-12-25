@@ -1646,8 +1646,6 @@
         event.preventDefault();
         var status = statusFor(form);
         var emailInput = form.querySelector('input[name="email"]');
-        var nameInput = form.querySelector('input[name="name"]');
-        var consentInput = form.querySelector('input[name="consent_cadence"]');
         var websiteInput = form.querySelector('input[name="website"]');
         var submit = form.querySelector('button[type="submit"]');
         var email = emailInput ? String(emailInput.value || "").trim() : "";
@@ -1666,8 +1664,8 @@
           body: JSON.stringify({
             email: email,
             guide_slug: PRODUCT_SLUG,
-            consent_cadence: Boolean(consentInput && consentInput.checked),
-            name: nameInput ? String(nameInput.value || "").trim() : "",
+            consent_cadence: true,
+            name: "",
             source_path: window.location.pathname,
             website: websiteInput ? String(websiteInput.value || "") : ""
           })
