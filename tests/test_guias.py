@@ -258,11 +258,13 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("Las 8 guías, todas gratis", hub)
         self.assertIn("Núm. Colegiada 46599", hub)
         self.assertIn("Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)", hub)
-        self.assertIn("Asesoría personalizada conmigo · 69 €", hub)
         self.assertIn("Soy Laura Vidal Pastor, logopeda colegiada nº 46599", hub)
         self.assertNotIn("con Laura", hub)
         self.assertNotIn("que Laura", hub)
-        self.assertIn('href="/guias/asesoria-personalizada/"', hub)
+        self.assertNotIn("69 €", hub)
+        self.assertNotIn("asesor", hub.lower())
+        self.assertNotIn('href="/guias/asesoria-personalizada/"', hub)
+        self.assertLess(hub.find('id="para-quien"'), hub.find('id="catalogo"'))
         self.assertNotIn("Ver todo el catálogo de guías", hub)
         self.assertNotIn("<details class=\"guia-catalog-fold\">", hub)
         self.assertNotIn("Adulto o familiar (ictus, voz)", hub)
@@ -309,7 +311,9 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("#30302e", css)
         self.assertNotIn("#111111", css)
         self.assertNotIn("#000000", css)
-        self.assertIn("#f8f8f6", css)
+        self.assertIn("#fcfcf8", css)
+        self.assertIn("--line: #c8c8bf;", css)
+        self.assertIn("--yellow: #f2b705;", css)
         self.assertIn("max-width: 720px", css)
         self.assertIn("#f2b705", css)
         self.assertIn("rgba(217, 155, 0, 0.45)", css)
@@ -379,8 +383,8 @@ class GuiasSliceTests(unittest.TestCase):
         guias = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
         self.assertIn(".lv-atajo {\n  background: #fffcf0;\n  border: 2px solid #30302e;", guias)
         self.assertIn("border-bottom: 7px solid #d99b00;", guias)
-        self.assertIn(".lv-compare-avoid {\n  padding: 14px 16px;\n  background: #fafaf8;\n  border-bottom: 2px solid #30302e;", guias)
-        self.assertIn(".lv-compare-try {\n  padding: 16px;\n  background: #fffdf5;", guias)
+        self.assertIn(".lv-compare-avoid {\n  padding: 14px 16px;\n  background: #fcfcf8;\n  border-bottom: 2px solid #30302e;", guias)
+        self.assertIn(".lv-compare-try {\n  padding: 16px;\n  background: #fcfcf8;", guias)
         self.assertIn("background: #30302e;\n  color: #ffffff;", guias)
         self.assertIn("background: #F2B705;\n  color: #30302e;", guias)
         self.assertNotIn("#111111", guias)
@@ -738,16 +742,16 @@ class GuiaCardClickableTests(unittest.TestCase):
         self.assertEqual(hub.count('data-guide-card='), 8)
         self.assertEqual(len(__import__("re").findall(r'class="guia-card(?:\s|")', hub)), 8)
         self.assertEqual(hub.count('class="guia-card-primary"'), 8)
-        self.assertEqual(hub.count(">Abrir la guía gratis</a>"), 8)
+        self.assertEqual(hub.count(">Abrir guía gratis</a>"), 8)
         self.assertEqual(hub.count(">Gratis</span>"), 8)
         for href in destinations:
             self.assertIn(
-                f'<a class="guia-card-primary" href="{href}">Abrir la guía gratis</a>',
+                f'<a class="guia-card-primary" href="{href}">Abrir guía gratis</a>',
                 hub,
                 href,
             )
-            self.assertIn(f'<a href="{href}modulo-1/">Empezar por el Módulo 1</a>', hub, href)
-        self.assertNotIn('<a href="/guias/habla-18-48-meses/">Abrir la guía gratis</a>', hub)
+            self.assertIn(f'<a href="{href}modulo-1/">Empezar gratis</a>', hub, href)
+        self.assertNotIn('<a href="/guias/habla-18-48-meses/">Abrir guía gratis</a>', hub)
         self.assertIn(".guia-card { position: relative; }", css)
         self.assertIn(".guia-card:has(.guia-card-primary) { cursor: pointer; }", css)
         self.assertRegex(
