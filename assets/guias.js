@@ -1049,6 +1049,14 @@
     "familiares-ictus-afasia-disfagia": {
       title: "Guía para familiares tras un ictus: afasia, disartria y disfagia",
       art: "/assets/editorial/g6-apertura.webp"
+    },
+    "voz-disfonia-fatiga-vocal": {
+      title: "Voz, disfonía y fatiga vocal",
+      art: "/assets/guias/voz-disfonia-fatiga-vocal/voz-m1-portada.webp"
+    },
+    "lenguaje-infantil-comprension-tdl": {
+      title: "Lenguaje infantil, comprensión y TDL",
+      art: "/assets/guias/lenguaje-infantil-comprension-tdl/tdl-m1-portada.webp"
     }
   };
   var STRIPE_JS_SRC = "https://js.stripe.com/v3/";
