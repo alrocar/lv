@@ -711,33 +711,184 @@
     }
   }
 
-  function showPurchaseBanners() {
-    var params = new URLSearchParams(window.location.search);
-    var compra = params.get("compra");
-    if (!compra) return;
-    var host = document.querySelector("[data-lv-compra-banner]") || document.getElementById("main-content") || document.body;
-    var banner = document.createElement("div");
-    banner.setAttribute("role", "status");
-    if (compra === "ok") {
-      banner.className = "guia-compra-banner is-ok";
-      banner.innerHTML = "<p><strong>El acceso ya está activado.</strong> Abrid el enlace mágico que os ha llegado al correo, o pedid uno nuevo más abajo. Si no lo veis, mirad también en spam.</p>";
-    } else if (compra === "cancelada") {
-      banner.className = "guia-compra-banner is-cancel";
-      banner.innerHTML = "<p>El pago se ha cancelado. Podéis volver a desbloquear la guía cuando queráis, sin prisa.</p>";
-    } else {
-      return;
-    }
+  var CLAIM_SESSION_RE = /^cs_[a-zA-Z0-9_]{8,120}$/;
+  var CLAIM_RETRY_MS = 1500;
+  var CLAIM_MAX_ATTEMPTS = 10;
+  var CLAIM_WINDOW_MS = 15000;
+  var CLAIM_COPY = {
+    activating: "<p>Activando tu acceso a la guía…</p>",
+    success: "<p><strong>Tu guía ya está desbloqueada.</strong> Ya puedes leer todos los módulos y descargar las fichas. También te hemos enviado un enlace de acceso a tu correo para entrar desde otros dispositivos.</p>",
+    already: "<p>El acceso ya está activado. Abre el enlace que te ha llegado al correo o pide uno nuevo más abajo.</p>",
+    fallback: "<p>No he podido dejar el acceso abierto en esta página. Abre el enlace que te ha llegado al correo o pide uno nuevo más abajo.</p>",
+    expired: "<p>El acceso desde esta página ya no se puede activar. Abre el enlace que te ha llegado al correo o pide uno nuevo más abajo.</p>"
+  };
+
+  function waitMs(ms) {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  function compraBannerHost() {
+    return document.querySelector("[data-lv-compra-banner]") ||
+      document.querySelector(".guia-compra-banner") ||
+      document.getElementById("main-content") ||
+      document.body;
+  }
+
+  function setCompraBanner(kind, html) {
+    var host = compraBannerHost();
+    var className = "guia-compra-banner " + (kind === "cancel" ? "is-cancel" : "is-ok");
     if (host.hasAttribute && host.hasAttribute("data-lv-compra-banner")) {
       host.hidden = false;
-      host.className = banner.className;
-      host.innerHTML = banner.innerHTML;
-      return;
+      host.className = className;
+      host.setAttribute("role", "status");
+      host.innerHTML = html;
+      return host;
     }
+    var existing = document.querySelector(".guia-compra-banner");
+    if (existing) {
+      existing.className = className;
+      existing.setAttribute("role", "status");
+      existing.innerHTML = html;
+      existing.hidden = false;
+      return existing;
+    }
+    var banner = document.createElement("div");
+    banner.className = className;
+    banner.setAttribute("role", "status");
+    banner.innerHTML = html;
     var wrap = document.createElement("div");
     wrap.className = "guia-wrap";
     wrap.appendChild(banner);
     if (host.firstChild) host.insertBefore(wrap, host.firstChild);
     else host.appendChild(wrap);
+    return banner;
+  }
+
+  function showPurchaseBanners() {
+    var params = new URLSearchParams(window.location.search);
+    var compra = params.get("compra");
+    if (!compra) return;
+    if (compra === "ok") {
+      setCompraBanner("ok", CLAIM_COPY.already);
+    } else if (compra === "cancelada") {
+      setCompraBanner("cancel", "<p>El pago se ha cancelado. Podéis volver a desbloquear la guía cuando queráis, sin prisa.</p>");
+    }
+  }
+
+  function checkoutSessionIdFromUrl() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("compra") !== "ok") return "";
+    var sessionId = String(params.get("session_id") || "").trim();
+    return CLAIM_SESSION_RE.test(sessionId) ? sessionId : "";
+  }
+
+  function stripCheckoutSessionFromUrl() {
+    var url = new URL(window.location.href);
+    if (!url.searchParams.has("session_id")) return;
+    url.searchParams.delete("session_id");
+    var search = url.searchParams.toString();
+    var next = url.pathname + (search ? "?" + search : "") + url.hash;
+    window.history.replaceState(window.history.state, "", next);
+  }
+
+  function claimCheckoutOnce(sessionId) {
+    return jsonFetch(GUIDE_API + "/auth/claim-checkout", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId })
+    });
+  }
+
+  function claimCheckoutSession(sessionId) {
+    var started = Date.now();
+    var attempts = 0;
+
+    function attempt() {
+      attempts += 1;
+      return claimCheckoutOnce(sessionId).then(function (result) {
+        var pending = result.response.status === 202;
+        var elapsed = Date.now() - started;
+        if (pending && attempts < CLAIM_MAX_ATTEMPTS && elapsed < CLAIM_WINDOW_MS) {
+          return waitMs(CLAIM_RETRY_MS).then(attempt);
+        }
+        return result;
+      });
+    }
+
+    return attempt();
+  }
+
+  function applyUnlockedAccess(data) {
+    applyEntitledUi(data);
+    if (!onGuidePath()) return Promise.resolve();
+    var moduleId = protectedModule();
+    if (moduleId) return fetchProtectedContent(moduleId);
+    return Promise.resolve();
+  }
+
+  function loadGuideAccessFromMe() {
+    return jsonFetch(GUIDE_API + "/me", { credentials: "include" })
+      .then(function (result) {
+        var data = result.data || {};
+        if (!isEntitled(data)) {
+          if (onGuidePath()) showLockedState();
+          return data;
+        }
+        return applyUnlockedAccess(data).then(function () { return data; });
+      })
+      .catch(function () {
+        if (onGuidePath()) showLockedState();
+        return {};
+      });
+  }
+
+  function finishCheckoutClaim(result) {
+    var status = result && result.response ? result.response.status : 0;
+    var data = (result && result.data) || {};
+    if (status === 200 && data.authenticated === true) {
+      setCompraBanner("ok", CLAIM_COPY.success);
+      return applyUnlockedAccess(data);
+    }
+    if (status === 409) {
+      return jsonFetch(GUIDE_API + "/me", { credentials: "include" })
+        .then(function (me) {
+          var session = me.data || {};
+          if (session.authenticated === true && isEntitled(session)) {
+            setCompraBanner("ok", CLAIM_COPY.success);
+            return applyUnlockedAccess(session);
+          }
+          setCompraBanner("ok", CLAIM_COPY.already);
+          if (onGuidePath()) showLockedState();
+        })
+        .catch(function () {
+          setCompraBanner("ok", CLAIM_COPY.already);
+          if (onGuidePath()) showLockedState();
+        });
+    }
+    if (status === 410) {
+      setCompraBanner("ok", CLAIM_COPY.expired);
+    } else {
+      setCompraBanner("ok", CLAIM_COPY.fallback);
+    }
+    return loadGuideAccessFromMe();
+  }
+
+  function startCheckoutClaim(sessionId) {
+    setCompraBanner("ok", CLAIM_COPY.activating);
+    if (onGuidePath() && protectedModule()) showLoadingState();
+    return claimCheckoutSession(sessionId)
+      .then(function (result) {
+        stripCheckoutSessionFromUrl();
+        return finishCheckoutClaim(result);
+      })
+      .catch(function () {
+        stripCheckoutSessionFromUrl();
+        setCompraBanner("ok", CLAIM_COPY.fallback);
+        return loadGuideAccessFromMe();
+      });
   }
 
   function checkoutButtons() {
@@ -1208,23 +1359,20 @@
     if (!onGuiasPath()) return Promise.resolve();
     setupCheckout();
     setupMagicLink();
-    if (onGuidePath()) showPurchaseBanners();
 
-    return jsonFetch(GUIDE_API + "/me", { credentials: "include" })
-      .then(function (result) {
-        var data = result.data || {};
-        if (!isEntitled(data)) {
-          if (onGuidePath()) showLockedState();
-          return;
-        }
-        applyEntitledUi(data);
-        if (!onGuidePath()) return;
-        var moduleId = protectedModule();
-        if (moduleId) return fetchProtectedContent(moduleId);
-      })
-      .catch(function () {
-        if (onGuidePath()) showLockedState();
-      });
+    var sessionId = checkoutSessionIdFromUrl();
+    if (sessionId) return startCheckoutClaim(sessionId);
+    if (new URLSearchParams(window.location.search).has("session_id")) {
+      stripCheckoutSessionFromUrl();
+    }
+
+    showPurchaseBanners();
+    return loadGuideAccessFromMe().then(function (data) {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("compra") === "ok" && isEntitled(data)) {
+        setCompraBanner("ok", CLAIM_COPY.success);
+      }
+    });
   }
 
   ready(function () {
