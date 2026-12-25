@@ -1566,14 +1566,14 @@ details.lv-profundizar > summary {
 .lv-secuencia-layout { display: grid; gap: 20px; }
 .lv-secuencia-escenario { display: none; }
 .lv-secuencia-marco {
-  background: #ffffff;
-  padding: 8px 0 0;
+  background: transparent;
+  padding: 0;
 }
 .lv-secuencia-img {
   display: none;
   width: 100%;
   height: auto;
-  max-height: min(38vh, 280px);
+  max-height: min(28vh, 220px);
   object-fit: contain;
   margin-inline: auto;
   background: transparent;
@@ -1638,8 +1638,9 @@ details.lv-profundizar > summary {
   padding: 8px 0 12px;
 }
 .lv-secuencia.is-ready .lv-secuencia-paso {
-  min-height: 46vh;
-  padding: 28px 0 40px;
+  min-height: 58vh;
+  padding: 20px 0 36px;
+  scroll-margin-top: calc(var(--guia-topbar) + 42vh);
 }
 .lv-secuencia.is-ready .lv-secuencia-paso-img { display: none; }
 .lv-secuencia-img,
@@ -1669,8 +1670,26 @@ details.lv-profundizar > summary {
 }
 .lv-cierre-box p { margin: 10px 0 0; }
 
-@media (min-width: 800px) {
-  .lv-secuencia.is-ready .lv-secuencia-img { max-height: min(42vh, 320px); }
+@media (min-width: 960px) {
+  .lv-secuencia.is-ready .lv-secuencia-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: 28px;
+  }
+  .lv-secuencia.is-ready .lv-secuencia-img { max-height: min(46vh, 340px); }
+  .lv-secuencia.is-ready .lv-secuencia-paso {
+    min-height: 52vh;
+    padding: 8px 0 48px;
+    scroll-margin-top: calc(var(--guia-topbar) + 24px);
+  }
+}
+
+@media (max-width: 959px) {
+  .lv-secuencia.is-ready .lv-secuencia-img { max-height: min(22vh, 168px); }
+  .lv-secuencia.is-ready .lv-secuencia-paso {
+    min-height: 46vh;
+    scroll-margin-top: calc(var(--guia-topbar) + 36vh);
+  }
 }
 
 @media (max-width: 640px) {

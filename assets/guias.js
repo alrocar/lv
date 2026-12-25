@@ -393,7 +393,7 @@
         bloqueoHasta = Date.now() + (reduceMotion ? 80 : 700);
         destino.scrollIntoView({
           behavior: reduceMotion ? "auto" : "smooth",
-          block: "center"
+          block: "start"
         });
       }
 
@@ -414,7 +414,9 @@
           if (id && id !== actual) pintar(id);
         }, {
           root: null,
-          rootMargin: "-28% 0px -42% 0px",
+          rootMargin: window.matchMedia("(max-width: 959px)").matches
+            ? "-42% 0px -28% 0px"
+            : "-30% 0px -40% 0px",
           threshold: [0.2, 0.45, 0.7]
         });
         pasos.forEach(function (paso) { observer.observe(paso); });
