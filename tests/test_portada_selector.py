@@ -91,7 +91,7 @@ class PortadaSelectorTests(unittest.TestCase):
         self.assertIn("Logopeda en La Pobla de Vallbona.", home)
         self.assertNotIn("Soy logopeda en La Pobla de Vallbona.", home)
         self.assertNotIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
-        self.assertIn("Colegiada 46599", home)
+        self.assertIn("Colegiada 46599 (COLCV)", home)
         self.assertIn("Consulta y videollamada", home)
         self.assertNotIn("Soy Laura Vidal Pastor. Atiendo en consulta", home)
         self.assertNotIn('portrait-caption">Laura Vidal Pastor', home)

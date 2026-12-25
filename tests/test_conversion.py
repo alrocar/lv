@@ -57,7 +57,7 @@ class ConversionTests(unittest.TestCase):
         self.assertNotIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
         self.assertIn("Soy logopeda. Atiendo en consulta a familias de La Pobla de Vallbona, L’Eliana y San Antonio de Benagéber, y también por videollamada.", home)
         self.assertNotIn("Soy Laura Vidal Pastor. Atiendo en consulta", home)
-        self.assertIn("Colegiada 46599", home)
+        self.assertIn("Colegiada 46599 (COLCV)", home)
         self.assertIn("Consulta y videollamada", home)
         self.assertIn('class="brand" href="/" aria-label="Laura Vidal Pastor, inicio">Laura Vidal Pastor', home)
         self.assertNotIn('portrait-caption">Laura Vidal Pastor', home)
@@ -211,11 +211,13 @@ class ConversionTests(unittest.TestCase):
             "portabilidad",
         ]:
             self.assertIn(needle, page)
+        self.assertIn("Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)", page)
         for banned in ["CIF", "NIF", "46001", "1B", "Cloudflare", "Turnstile", "Google", "gmail.com"]:
             self.assertNotIn(banned, page)
         aviso = (ROOT / "aviso-legal/index.html").read_text(encoding="utf-8")
         self.assertIn("Laura Vidal Pastor, Logopeda", aviso)
         self.assertIn("Núm. Colegiada: 46599", aviso)
+        self.assertIn("Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)", aviso)
         self.assertIn("La Pobla de Vallbona, Valencia", aviso)
         self.assertIn("670 713 243", aviso)
         self.assertIn("/contacto/", aviso)
@@ -228,6 +230,26 @@ class ConversionTests(unittest.TestCase):
         for name in UPDATED_FOOTERS:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('href="/politica-de-privacidad/"', source, name)
+
+    def test_colcv_is_named_beside_registration_number(self):
+        college = "Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)"
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        about = (ROOT / "logopeda-laura-vidal-pastor/index.html").read_text(encoding="utf-8")
+        aviso = (ROOT / "aviso-legal/index.html").read_text(encoding="utf-8")
+        hero = home.split('<section class="hero wrap"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(hero.count("Laura Vidal Pastor"), 1)
+        self.assertIn("Colegiada 46599 (COLCV)", hero)
+        self.assertIn("Consulta y videollamada", hero)
+        self.assertNotIn('portrait-caption">Laura Vidal Pastor', home)
+        self.assertIn(college, home)
+        self.assertIn("Núm. Colegiada: 46599", home)
+        self.assertIn(college, about)
+        self.assertIn("Núm. Colegiada: 46599", about)
+        self.assertIn(college, aviso)
+        self.assertIn("Núm. Colegiada: 46599", aviso)
+        footer = home.split("<footer", 1)[1]
+        self.assertIn(college, footer)
+        self.assertIn("Núm. Colegiada: 46599", footer)
 
     def test_stray_parkinson_json_ld_is_gone_from_unrelated_pages(self):
         for name in [
