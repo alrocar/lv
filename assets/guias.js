@@ -877,8 +877,261 @@
       (zone && zone.querySelector("#lv-unlocked-content, [data-guia-unlocked]"));
   }
 
+  var OPINION_MAX = 1500;
+  var OPINION_SCORES = [
+    { value: 1, label: "1 · Poco útil" },
+    { value: 2, label: "2 · Algo útil" },
+    { value: 3, label: "3 · Útil" },
+    { value: 4, label: "4 · Bastante útil" },
+    { value: 5, label: "5 · Muy útil" }
+  ];
+
+  function hideOpinionForm() {
+    document.querySelectorAll("[data-guia-opinion]").forEach(function (card) {
+      card.remove();
+    });
+  }
+
+  function clipOpinionText(value) {
+    return String(value || "").slice(0, OPINION_MAX);
+  }
+
+  function selectedOpinionRating(form) {
+    var pressed = form.querySelector('[data-guia-opinion-rating][aria-pressed="true"]');
+    var value = pressed ? Number(pressed.getAttribute("data-guia-opinion-rating")) : 0;
+    return Number.isInteger(value) && value >= 1 && value <= 5 ? value : 0;
+  }
+
+  function paintOpinionRating(form, rating) {
+    form.querySelectorAll("[data-guia-opinion-rating]").forEach(function (btn) {
+      var value = Number(btn.getAttribute("data-guia-opinion-rating"));
+      var selected = value === rating;
+      btn.setAttribute("aria-pressed", selected ? "true" : "false");
+      btn.classList.toggle("is-selected", selected);
+    });
+  }
+
+  function setOpinionStatus(card, message, kind) {
+    var status = card.querySelector("[data-guia-opinion-status]");
+    if (!status) return;
+    status.hidden = !message;
+    status.textContent = message || "";
+    status.classList.toggle("is-error", kind === "error");
+    status.classList.toggle("is-ok", kind === "ok");
+  }
+
+  function applySavedOpinion(card, opinion) {
+    var form = card.querySelector("[data-guia-opinion-form]");
+    var saved = card.querySelector("[data-guia-opinion-saved]");
+    var submit = card.querySelector("[data-guia-opinion-submit]");
+    if (!form || !opinion) return;
+    var rating = Number(opinion.rating);
+    if (Number.isInteger(rating) && rating >= 1 && rating <= 5) {
+      paintOpinionRating(form, rating);
+    }
+    var useful = form.querySelector('[name="most_useful"]');
+    var improvements = form.querySelector('[name="improvements"]');
+    var allow = form.querySelector('[name="allow_testimonial"]');
+    if (useful) useful.value = clipOpinionText(opinion.most_useful);
+    if (improvements) improvements.value = clipOpinionText(opinion.improvements);
+    if (allow) allow.checked = opinion.allow_testimonial === true;
+    if (saved) saved.hidden = false;
+    if (submit) submit.textContent = "Actualizar opinión";
+    card.setAttribute("data-submitted", "true");
+  }
+
+  function loadOpinion(card) {
+    jsonFetch(GUIDE_API + "/opinion?slug=" + encodeURIComponent(PRODUCT_SLUG), {
+      credentials: "include"
+    }).then(function (result) {
+      var data = result.data || {};
+      if (!result.response.ok || data.ok !== true) return;
+      if (data.submitted === true && data.opinion) applySavedOpinion(card, data.opinion);
+    }).catch(function () {});
+  }
+
+  function bindOpinionForm(card) {
+    var form = card.querySelector("[data-guia-opinion-form]");
+    var submit = card.querySelector("[data-guia-opinion-submit]");
+    if (!form || form.getAttribute("data-guia-opinion-bound") === "true") return;
+    form.setAttribute("data-guia-opinion-bound", "true");
+    form.querySelectorAll("[data-guia-opinion-rating]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        paintOpinionRating(form, Number(btn.getAttribute("data-guia-opinion-rating")));
+        setOpinionStatus(card, "", "");
+      });
+    });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var rating = selectedOpinionRating(form);
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        setOpinionStatus(card, "Elige una puntuación del 1 al 5 antes de enviar.", "error");
+        return;
+      }
+      var useful = form.querySelector('[name="most_useful"]');
+      var improvements = form.querySelector('[name="improvements"]');
+      var allow = form.querySelector('[name="allow_testimonial"]');
+      var payload = {
+        slug: PRODUCT_SLUG,
+        rating: rating,
+        most_useful: clipOpinionText(useful && useful.value),
+        improvements: clipOpinionText(improvements && improvements.value),
+        allow_testimonial: Boolean(allow && allow.checked)
+      };
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Enviando…";
+      }
+      setOpinionStatus(card, "Enviando tu opinión…", "");
+      jsonFetch(GUIDE_API + "/opinion", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (result) {
+        var data = result.data || {};
+        if (submit) submit.disabled = false;
+        if (result.response.ok && data.ok === true && data.saved === true) {
+          applySavedOpinion(card, payload);
+          setOpinionStatus(card, "Opinión guardada. Gracias por compartirla.", "ok");
+          return;
+        }
+        if (submit) {
+          submit.textContent = card.getAttribute("data-submitted") === "true"
+            ? "Actualizar opinión"
+            : "Enviar opinión";
+        }
+        if (result.response.status === 401 || result.response.status === 403) {
+          setOpinionStatus(card, "Hace falta entrar con tu acceso a la guía para guardar la opinión.", "error");
+          return;
+        }
+        setOpinionStatus(card, "No he podido guardar tu opinión ahora. Prueba de nuevo en un momento.", "error");
+      }).catch(function () {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = card.getAttribute("data-submitted") === "true"
+            ? "Actualizar opinión"
+            : "Enviar opinión";
+        }
+        setOpinionStatus(card, "No he podido guardar tu opinión ahora. Prueba de nuevo en un momento.", "error");
+      });
+    });
+  }
+
+  function mountOpinionForm() {
+    if (!guideEntitled) return;
+    if (protectedModule() !== "modulo-6") return;
+    var zone = document.querySelector("[data-guia-locked]") || lockedZone();
+    var unlocked = (zone && zone.getAttribute("data-unlocked") === "true") ||
+      document.body.getAttribute("data-unlocked") === "true";
+    if (!zone || !unlocked) return;
+    if (document.querySelector("[data-guia-opinion]")) return;
+
+    var card = document.createElement("section");
+    card.className = "guia-opinion";
+    card.setAttribute("data-guia-opinion", "");
+    card.setAttribute("aria-labelledby", "guia-opinion-title");
+
+    var title = document.createElement("h2");
+    title.id = "guia-opinion-title";
+    title.textContent = "¿Qué te ha parecido esta guía?";
+    var lead = document.createElement("p");
+    lead.className = "guia-opinion-lead";
+    lead.textContent = "Tu opinión me ayuda a mejorarla para otras familias. Te llevará menos de un minuto.";
+    var saved = document.createElement("p");
+    saved.className = "guia-opinion-saved";
+    saved.setAttribute("data-guia-opinion-saved", "");
+    saved.hidden = true;
+    saved.textContent = "Gracias por compartir tu opinión. Puedes actualizarla cuando quieras.";
+
+    var form = document.createElement("form");
+    form.setAttribute("data-guia-opinion-form", "");
+    form.setAttribute("novalidate", "");
+
+    var fieldset = document.createElement("fieldset");
+    var legend = document.createElement("legend");
+    legend.textContent = "Del 1 al 5";
+    var ratingWrap = document.createElement("div");
+    ratingWrap.className = "guia-opinion-rating";
+    ratingWrap.setAttribute("role", "radiogroup");
+    ratingWrap.setAttribute("aria-label", "Puntuación de la guía, del 1 al 5");
+    OPINION_SCORES.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-guia-opinion-rating", String(item.value));
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", item.label);
+      var score = document.createElement("span");
+      score.textContent = String(item.value);
+      var hint = document.createElement("span");
+      hint.textContent = item.label;
+      btn.appendChild(score);
+      btn.appendChild(hint);
+      ratingWrap.appendChild(btn);
+    });
+    fieldset.appendChild(legend);
+    fieldset.appendChild(ratingWrap);
+
+    function addTextarea(name, labelText) {
+      var wrap = document.createElement("div");
+      var label = document.createElement("label");
+      label.setAttribute("for", "guia-opinion-" + name);
+      label.textContent = labelText;
+      var area = document.createElement("textarea");
+      area.id = "guia-opinion-" + name;
+      area.name = name;
+      area.maxLength = OPINION_MAX;
+      area.rows = 4;
+      wrap.appendChild(label);
+      wrap.appendChild(area);
+      return wrap;
+    }
+
+    var checkWrap = document.createElement("label");
+    checkWrap.className = "guia-opinion-check";
+    var check = document.createElement("input");
+    check.type = "checkbox";
+    check.name = "allow_testimonial";
+    var checkText = document.createElement("span");
+    checkText.textContent = "Autorizo a Laura a publicar mi comentario de forma anónima como testimonio en la web.";
+    checkWrap.appendChild(check);
+    checkWrap.appendChild(checkText);
+
+    var submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "guia-button";
+    submit.setAttribute("data-guia-opinion-submit", "");
+    submit.textContent = "Enviar opinión";
+
+    var status = document.createElement("p");
+    status.className = "guia-opinion-status";
+    status.setAttribute("data-guia-opinion-status", "");
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    status.hidden = true;
+
+    form.appendChild(fieldset);
+    form.appendChild(addTextarea("most_useful", "¿Qué te ha resultado más útil?"));
+    form.appendChild(addTextarea("improvements", "¿Qué mejorarías o echarías en falta?"));
+    form.appendChild(checkWrap);
+    form.appendChild(submit);
+    form.appendChild(status);
+
+    card.appendChild(title);
+    card.appendChild(lead);
+    card.appendChild(saved);
+    card.appendChild(form);
+
+    var target = unlockedTarget(zone);
+    if (target && target.parentNode) target.parentNode.insertBefore(card, target.nextSibling);
+    else zone.appendChild(card);
+    bindOpinionForm(card);
+    loadOpinion(card);
+  }
+
   function showLockedState() {
     var zone = lockedZone();
+    hideOpinionForm();
     if (!zone) return;
     var loading = zone.querySelector("[data-guia-loading]");
     var wall = zone.querySelector("[data-guia-wall], .guia-wall");
@@ -917,8 +1170,11 @@
       if (wall) wall.hidden = true;
       if (fade) fade.hidden = true;
     }
+    var lockedEl = document.querySelector("[data-guia-locked]");
+    if (lockedEl) lockedEl.setAttribute("data-unlocked", "true");
     markModuleUnlocked(moduleId);
     initUnlockedWidgets(target);
+    mountOpinionForm();
   }
 
   function fetchProtectedContent(moduleId) {

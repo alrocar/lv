@@ -154,12 +154,12 @@ class GuiasSliceTests(unittest.TestCase):
 
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/guias.js?v=20261225-compra"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261225-editorial-art"', hub)
+        self.assertIn('src="/assets/guias.js?v=20261225-opinion"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261225-opinion"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
-            self.assertIn('src="/assets/guias.js?v=20261225-compra"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261225-editorial-art"', source, name)
+            self.assertIn('src="/assets/guias.js?v=20261225-opinion"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261225-opinion"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -553,6 +553,52 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn(".lv-apertura img", mobile)
         self.assertIn(".lv-secuencia-paso-img", mobile)
         self.assertNotRegex(css, r"\.lv-editorial-art[^{]*\{[^}]*border-left:")
+
+    def test_opinion_form_contract_stays_private_until_module_six_unlocks(self):
+        script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        self.assertIn("/opinion?slug=", script)
+        self.assertIn('GUIDE_API + "/opinion"', script)
+        self.assertIn('credentials: "include"', script)
+        self.assertIn("¿Qué te ha parecido esta guía?", script)
+        self.assertIn("Tu opinión me ayuda a mejorarla para otras familias. Te llevará menos de un minuto.", script)
+        self.assertIn("1 · Poco útil", script)
+        self.assertIn("5 · Muy útil", script)
+        self.assertIn("¿Qué te ha resultado más útil?", script)
+        self.assertIn("¿Qué mejorarías o echarías en falta?", script)
+        self.assertIn("Autorizo a Laura a publicar mi comentario de forma anónima como testimonio en la web.", script)
+        self.assertIn("Enviar opinión", script)
+        self.assertIn("Actualizar opinión", script)
+        self.assertIn("Gracias por compartir tu opinión. Puedes actualizarla cuando quieras.", script)
+        self.assertIn("rating: rating", script)
+        self.assertIn("Number.isInteger(rating)", script)
+        self.assertIn('protectedModule() !== "modulo-6"', script)
+        self.assertIn("mountOpinionForm()", script)
+        opinion_copy = script.split("var OPINION_MAX", 1)[1].split("function showLockedState", 1)[0]
+        self.assertNotIn("feedback", opinion_copy.lower())
+        self.assertIn(".guia-opinion", css)
+        self.assertIn("border-radius: 0", css)
+        self.assertNotRegex(css, r"\.guia-opinion[^{]*\{[^}]*border-left:")
+        slugs = [
+            "habla-18-48-meses",
+            "rotacismo-sonidos-dificiles",
+            "deglucion-atipica-respiracion-oral",
+            "tartamudez",
+            "dislexia-lectoescritura",
+            "familiares-ictus-afasia-disfagia",
+        ]
+        for slug in slugs:
+            module6 = (ROOT / f"guias/{slug}/modulo-6/index.html").read_text(encoding="utf-8")
+            self.assertIn('data-module="6"', module6, slug)
+            self.assertIn('data-lv-protected-module="modulo-6"', module6, slug)
+            self.assertIn("data-guia-locked", module6, slug)
+            self.assertNotIn("¿Qué te ha parecido esta guía?", module6, slug)
+            self.assertNotIn("data-guia-opinion", module6, slug)
+            self.assertIn('src="/assets/guias.js?v=20261225-opinion"', module6, slug)
+            self.assertIn('href="/assets/guias.css?v=20261225-opinion"', module6, slug)
+            for other in range(2, 6):
+                shell = (ROOT / f"guias/{slug}/modulo-{other}/index.html").read_text(encoding="utf-8")
+                self.assertNotIn("data-guia-opinion", shell, f"{slug} modulo-{other}")
 
     def test_public_repo_does_not_publish_paid_module_art_copy(self):
         leaks = [
