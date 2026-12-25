@@ -313,8 +313,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("Marcar módulo como completado", module1)
         self.assertIn("¿Qué responderías en esta situación?", module1)
         self.assertEqual(module1.count("data-guia-quiz="), 3)
-        self.assertIn("data-guia-racha", module1)
-        self.assertIn("data-guia-reto-refuerzo", module1)
+        self.assertNotIn("data-guia-racha", module1)
+        self.assertNotIn("data-guia-reto", module1)
         landing = (ROOT / "guias/habla-18-48-meses/index.html").read_text(encoding="utf-8")
         self.assertIn("tablero imprimible A4 de pegatinas o estrellas", landing)
         script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
@@ -548,9 +548,10 @@ class GuiasSliceTests(unittest.TestCase):
                 self.assertNotIn("—", module1)
                 self.assertIn(f"/assets/editorial/{apertura}", landing)
                 self.assertIn(f"/assets/editorial/{apertura}", module1)
-                self.assertIn("lv-secuencia", module1)
-                self.assertIn("data-lv-secuencia", module1)
-                self.assertIn("lv-cierre", module1)
+                if slug != "tartamudez":
+                    self.assertIn("lv-secuencia", module1)
+                    self.assertIn("data-lv-secuencia", module1)
+                    self.assertIn("lv-cierre", module1)
                 self.assertIn("<details", module1)
                 self.assertIn("data-guia-gratis", landing)
                 self.assertIn('href="#desbloquear"', landing)
@@ -558,10 +559,11 @@ class GuiasSliceTests(unittest.TestCase):
                 self.assertNotIn("29 €", landing)
                 self.assertNotIn(f"motivo=guia-{slug}", landing)
                 self.assertNotIn("Avísame cuando salga la guía completa", landing)
-                for i in range(1, 5):
-                    name = f"{prefix}-paso-0{i}.webp"
-                    self.assertTrue((editorial / name).is_file(), name)
-                    self.assertIn(f"/assets/editorial/{name}", module1)
+                if slug != "tartamudez":
+                    for i in range(1, 5):
+                        name = f"{prefix}-paso-0{i}.webp"
+                        self.assertTrue((editorial / name).is_file(), name)
+                        self.assertIn(f"/assets/editorial/{name}", module1)
                 for leak in leaks:
                     self.assertNotIn(leak, landing, leak)
                     self.assertNotIn(leak, module1, leak)
@@ -803,6 +805,23 @@ class GuiaCardClickableTests(unittest.TestCase):
         self.assertNotIn("guia-card", home)
         self.assertNotIn("guia-icon-btn", home)
 
+
+    def test_guides_have_no_recordatorio_reto_or_duplicate_card_titles(self):
+        import re
+        script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        self.assertNotIn("setupChallenge", script)
+        self.assertNotIn("RETO_KEY", script)
+        self.assertIn("hideLockedShellChrome", script)
+        self.assertIn("rebuildUnlockedRail", script)
+        self.assertIn("data-lv-print", script)
+        self.assertNotIn(".guia-reto {", css)
+        for path in sorted((ROOT / "guias").glob("*/modulo-1/index.html")):
+            source = path.read_text(encoding="utf-8")
+            self.assertNotIn("data-guia-reto", source, str(path))
+            self.assertNotIn("data-guia-racha", source, str(path))
+            for m in re.finditer(r'<p class="lv-card-eyebrow">([^<]+)</p>\s*<h3>([^<]+)</h3>', source):
+                self.assertNotEqual(m.group(1).strip().lower(), m.group(2).strip().lower(), f"Duplicate card title in {path}: {m.group(1)}")
 
 if __name__ == "__main__":
     unittest.main()

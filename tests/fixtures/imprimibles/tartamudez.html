@@ -1,31 +1,37 @@
 <section class="lv-print-pack" id="imprimibles">
 <style>
-.lv-print-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 0 0 24px; border: 1px solid #e5e5e0; background: #f8f8f6; }
-.lv-print-sheet { background: #ffffff; border: 1px solid #e5e5e0; border-top: 4px solid #f2b705; padding: 26px 28px; margin: 0 0 28px; }
-.lv-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #e5e5e0; padding-bottom: 10px; margin-bottom: 14px; }
-.lv-print-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8f6200; margin: 0 0 4px; }
-.lv-print-head h2 { margin: 0; font-size: 20px; line-height: 1.25; color: #111111; }
-.lv-print-meta { font-size: 12px; color: #52524e; white-space: nowrap; }
-.lv-print-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px; }
-.lv-print-table th, .lv-print-table td { border: 1px solid #d8d8d2; padding: 7px 9px; text-align: left; vertical-align: top; }
-.lv-print-table th { background: #f8f8f6; font-weight: 700; color: #111111; }
-.lv-print-days { text-align: center; width: 28px; font-family: monospace; }
-.lv-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
-.lv-print-box { border: 1px solid #e5e5e0; padding: 11px 13px; }
-.lv-print-box-accent { background: #fffcf0; border-color: #f2b705; }
-.lv-print-box h3 { margin: 0 0 6px; font-size: 14px; color: #111111; }
-.lv-print-box p, .lv-print-box li { font-size: 12.5px; line-height: 1.45; margin: 0 0 4px; }
-.lv-print-box ul, .lv-print-box ol { margin: 0; padding-left: 17px; }
-.lv-print-notes { border: 1px dashed #c8c8c0; padding: 10px 14px; margin-top: 10px; min-height: 54px; font-size: 12.5px; color: #52524e; }
-.lv-print-foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid #ecece6; font-size: 11px; color: #52524e; display: flex; justify-content: space-between; gap: 12px; }
-@media (max-width: 640px) { .lv-print-grid { grid-template-columns: 1fr; } .lv-print-sheet { padding: 18px 16px; } .lv-print-head { flex-direction: column; gap: 4px; } }
-@media print { @page { size: A4 portrait; margin: 11mm; } .guia-topbar, .guia-sidebar, .guia-rail, .guia-pager, .guia-footer, .lv-print-toolbar { display: none !important; } .lv-print-sheet { border: 1px solid #cccccc; border-top: 4px solid #f2b705; page-break-after: always; margin: 0; } .lv-print-sheet:last-of-type { page-break-after: auto; } }
+.lv-print-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 0 0 24px; border: 1px solid #c8c8bf; background: #fcfcf8; }
+.lv-print-sheet { background: #ffffff; border: 1px solid #c8c8bf; border-top: 4px solid #f2b705; padding: 24px 26px; margin: 0 0 28px; }
+.lv-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #c8c8bf; padding-bottom: 10px; margin-bottom: 14px; }
+.lv-print-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #565650; margin: 0 0 4px; }
+.lv-print-head h2 { margin: 0; font-size: 20px; line-height: 1.25; color: #30302e; }
+.lv-print-meta { font-size: 12px; color: #565650; white-space: nowrap; }
+.lv-print-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.lv-print-box { border: 1px solid #c8c8bf; padding: 12px 14px; background: #fcfcf8; }
+.lv-print-box-accent { border-top: 3px solid #f2b705; background: #ffffff; }
+.lv-print-box h3 { margin: 0 0 8px; font-size: 15px; color: #30302e; }
+.lv-print-box ul, .lv-print-box ol { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+.lv-print-box li { margin-bottom: 4px; }
+.lv-print-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.lv-print-table th, .lv-print-table td { border: 1px solid #c8c8bf; padding: 8px 9px; text-align: left; vertical-align: top; }
+.lv-print-table th { background: #f4f3ec; color: #30302e; font-weight: 700; }
+.lv-print-notes { border: 1px solid #c8c8bf; padding: 12px 14px; margin-top: 12px; font-size: 13.5px; line-height: 1.55; }
+@media (max-width: 640px) {
+  .lv-print-sheet { padding: 16px 14px; }
+  .lv-print-head { flex-direction: column; gap: 4px; }
+  .lv-print-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .lv-print-toolbar { display: none !important; }
+  .lv-print-sheet { border: 0; border-top: 3px solid #30302e; padding: 0 0 12px; margin: 0; page-break-after: always; break-after: page; }
+  .lv-print-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+}
 </style>
 
 <div class="lv-print-toolbar">
 <div>
-<strong>Cuatro fichas A4 listas para imprimir o guardar en PDF</strong>
-<p style="margin: 4px 0 0; font-size: 14px; color: #52524e;">Incluye la Hoja resumen en una página, el registro diario de momentos fáciles y tensos, la nota breve para el colegio y abuelos, y la hoja de preparación para consulta.</p>
+<p style="margin:0;font-weight:700;color:#30302e;">Cuatro fichas clínicas en formato A4</p>
+<p style="margin:4px 0 0;font-size:14px;color:#565650;">Pulsa el botón para imprimir en papel o elegir «Guardar como PDF» en el diálogo de impresión.</p>
 </div>
 <button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en PDF</button>
 </div>
@@ -33,126 +39,127 @@
 <article class="lv-print-sheet">
 <header class="lv-print-head">
 <div>
-<p class="lv-print-eyebrow">Ficha 1 de 4 · Hoja resumen en una página</p>
-<h2>Tartamudez en infancia y adultos: resumen para casa</h2>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Para la nevera</p>
+<h2>Qué hacer y qué evitar en directo en casa</h2>
 </div>
-<span class="lv-print-meta">logopedavalencia.com</span>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599</span>
 </header>
 <div class="lv-print-grid">
 <div class="lv-print-box lv-print-box-accent">
-<h3>Las 4 reglas de oro en familia</h3>
-<ol>
-<li>Nunca digas «respira», «cálmate» ni «ve despacio».</li>
-<li>Baja tu velocidad y deja 1 segundo de pausa al responder.</li>
-<li>Mira tranquilo, no termines sus frases y responde al contenido.</li>
-<li>Cinco minutos diarios uno a uno sin móvil y turnos claros.</li>
-</ol>
-</div>
-<div class="lv-print-box">
-<h3>Si se frustra o le imitan</h3>
+<h3>Qué ayuda cada día</h3>
 <ul>
-<li>Valida sin drama: «Qué rabia cuando una palabra se atasca, te espero».</li>
-<li>Evita fingir que no ha pasado nada si él lo nombra.</li>
-<li>Prepara una respuesta corta y tranquila para el colegio.</li>
+<li>Mantén contacto visual tranquilo hasta que termine su frase.</li>
+<li>Deja una pausa real de 1 segundo antes de contestarle.</li>
+<li>Responde siempre a lo que ha contado, no a cómo lo ha dicho.</li>
+<li>Sustituye preguntas seguidas por comentarios sobre lo que está haciendo.</li>
+<li>Protege un turno de palabra cada vez en la mesa.</li>
+<li>Reserva 5 minutos diarios uno a uno sin pantallas (regla 4 comentarios por cada pregunta).</li>
 </ul>
 </div>
 <div class="lv-print-box">
-<h3>Para adolescentes y adultos</h3>
+<h3>Qué conviene evitar</h3>
 <ul>
-<li>Inicio suave de la voz al empezar la frase.</li>
-<li>Si hay bloqueo: frenar medio segundo y soltar tensión.</li>
-<li>Un pequeño reto real cada semana contra la evitación.</li>
-</ul>
-</div>
-<div class="lv-print-box">
-<h3>Cuándo pedir valoración</h3>
-<ul>
-<li>Tensión física en cara o cuello, o bloqueos mudos.</li>
-<li>Más de 6 meses sin mejora o aumento brusco.</li>
-<li>Frustración, evitación o antecedentes familiares.</li>
-<li>En adultos: cuando limita el trabajo o las relaciones.</li>
+<li>Decir «habla despacio», «respira hondo» o «empieza otra vez».</li>
+<li>Adivinar o terminar sus palabras para «ayudarle».</li>
+<li>Apartar la mirada o poner gesto tenso durante un bloqueo.</li>
+<li>Hablar de su tartamudez en tercera persona delante de él.</li>
+<li>Elogiar solo los días sin atascos («hoy has hablado muy bien sin trabarte»).</li>
 </ul>
 </div>
 </div>
-<footer class="lv-print-foot">
-<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
-<span>Guía 04 · Tartamudez</span>
-</footer>
+<div class="lv-print-notes">
+<strong>Cuatro frases útiles para tener a mano:</strong><br>
+1. Si hay interrupción: «Un segundo, que estaba escuchando a [nombre]; ahora vas tú.»<br>
+2. Si se frustra: «Esa palabra se ha atascado y da rabia. Aquí te espero sin prisa.»<br>
+3. Si renuncia: «No pasa nada; cuando te apetezca me lo cuentas.»<br>
+4. Para valorar su iniciativa: «Me ha encantado cómo lo has explicado.»
+</div>
 </article>
 
 <article class="lv-print-sheet">
 <header class="lv-print-head">
 <div>
-<p class="lv-print-eyebrow">Ficha 2 de 4 · Registro de 2 semanas</p>
-<h2>Momentos fáciles y momentos más tensos</h2>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Seguimiento en casa</p>
+<h2>Registro clínico de observación (14 días)</h2>
 </div>
-<span class="lv-print-meta">Sin contar repeticiones</span>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599</span>
 </header>
-<p style="font-size: 13px; margin: 0 0 8px;">Anota situaciones (cansancio, prisas, emoción, calma) en vez de contar sílabas. Ayuda a ver qué baja la tensión.</p>
+<p style="margin:0 0 10px;font-size:13.5px;color:#565650;">Anota solo 1 o 2 momentos al día (sin hacerlo delante del niño). Esta tabla ayuda a detectar patrones reales y resulta muy útil si decides pedir valoración.</p>
 <table class="lv-print-table">
-<thead><tr><th>Día</th><th>Momento donde habló más cómodo</th><th>Momento de más tensión o bloqueo</th><th>Qué ayudó</th></tr></thead>
+<thead>
+<tr>
+<th>Fecha y momento</th>
+<th>Situación / con quién hablaba</th>
+<th>Tipo observado (palabra entera / sílaba / prolongación / bloqueo mudo)</th>
+<th>Tensión física o gesto (sí/no)</th>
+<th>Reacción emocional (tranquilo / frustrado / evita)</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Lunes</td><td></td><td></td><td></td></tr>
-<tr><td>Martes</td><td></td><td></td><td></td></tr>
-<tr><td>Miércoles</td><td></td><td></td><td></td></tr>
-<tr><td>Jueves</td><td></td><td></td><td></td></tr>
-<tr><td>Viernes</td><td></td><td></td><td></td></tr>
-<tr><td>Sábado / Domingo</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
 </tbody>
 </table>
-<footer class="lv-print-foot">
-<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
-<span>Guía 04 · Tartamudez</span>
-</footer>
 </article>
 
 <article class="lv-print-sheet">
 <header class="lv-print-head">
 <div>
-<p class="lv-print-eyebrow">Ficha 3 de 4 · Para entregar en el colegio y a abuelos</p>
-<h2>Cinco gestos sencillos que ayudan mucho cuando hablo</h2>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Para entregar en mano</p>
+<h2>Nota breve para el colegio y la familia extensa</h2>
 </div>
-<span class="lv-print-meta">Recortar o fotocopiar</span>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599</span>
 </header>
-<div class="lv-print-box lv-print-box-accent" style="margin-bottom: 12px;">
-<h3>Cómo puedes ayudarme cada día</h3>
-<ol>
-<li><strong>Escúchame hasta el final</strong> sin terminar mis palabras ni adivinar lo que voy a decir.</li>
-<li><strong>No me pidas que vaya despacio ni que respire hondo:</strong> eso me pone más nervioso.</li>
-<li><strong>Mírame con naturalidad</strong> mientras hablo, igual que a cualquier otra persona.</li>
-<li><strong>Dame un segundo extra</strong> cuando me toque responder en clase o en la mesa.</li>
-<li><strong>En el colegio, pregúntame en privado</strong> si prefiero salir voluntario o cómo me siento más cómodo leyendo en voz alta.</li>
-</ol>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>En el aula (tutora / profesorado)</h3>
+<ul>
+<li>Escuchar hasta el final sin completar sus palabras ni pedirle «despacio».</li>
+<li>Acordar con el alumno cómo prefiere leer en voz alta (por ejemplo, empezar de los primeros o lectura en pareja).</li>
+<li>En exposiciones orales, evaluar contenido sin penalizar pausas ni tiempo extra por disfluencias.</li>
+<li>Avisar a la familia si aparecen burlas o si empieza a evitar levantar la mano.</li>
+</ul>
 </div>
-<div class="lv-print-notes"><strong>Nota de la familia para el tutor o familiares:</strong></div>
-<footer class="lv-print-foot">
-<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
-<span>Guía 04 · Tartamudez</span>
-</footer>
+<div class="lv-print-box">
+<h3>En casa de abuelos y familia</h3>
+<ul>
+<li>No señalar su forma de hablar ni pedirle que repita una frase bien.</li>
+<li>Mantener turnos tranquilos en la mesa sin pisarse al hablar.</li>
+<li>Responder siempre al contenido de lo que cuenta.</li>
+<li>Evitar comentar delante de él si «hoy se traba más o menos».</li>
+</ul>
+</div>
+</div>
+<div class="lv-print-notes">
+<strong>Espacio para notas personales de la familia (nombre, acuerdos concretos con el aula, teléfono):</strong><br><br><br>
+</div>
 </article>
 
 <article class="lv-print-sheet">
 <header class="lv-print-head">
 <div>
-<p class="lv-print-eyebrow">Ficha 4 de 4 · Preparar una valoración</p>
-<h2>Hoja de observación para la primera consulta</h2>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Consulta logopédica</p>
+<h2>Hoja de preparación para la primera valoración</h2>
 </div>
-<span class="lv-print-meta">Edad: ______</span>
+<span class="lv-print-meta">Laura Vidal Pastor · Col. 46599 · 670 713 243</span>
 </header>
 <table class="lv-print-table">
-<thead><tr><th style="width: 38%;">Qué observar</th><th>Anotaciones reales</th></tr></thead>
 <tbody>
-<tr><td><strong>Desde cuándo se nota</strong> (y si va por rachas)</td><td></td></tr>
-<tr><td><strong>Qué suele aparecer</strong> (repeticiones, prolongaciones, bloqueos)</td><td></td></tr>
-<tr><td><strong>Tensión física visible</strong> (cara, labios, parpadeo, aire)</td><td></td></tr>
-<tr><td><strong>Reacción emocional</strong> (indiferencia, enfado, cambia palabras)</td><td></td></tr>
-<tr><td><strong>Antecedentes en la familia</strong> (si alguien tartamudeó de pequeño o adulto)</td><td></td></tr>
+<tr><th style="width:34%;">Edad actual y fecha aproximada de inicio</th><td>&nbsp;</td></tr>
+<tr><th>¿Cómo empezó? (progresivo / de golpe)</th><td>&nbsp;</td></tr>
+<tr><th>¿Hay antecedentes familiares de tartamudez?</th><td>&nbsp;</td></tr>
+<tr><th>Momentos donde habla con más fluidez</th><td>&nbsp;</td></tr>
+<tr><th>Momentos donde aparecen más bloqueos</th><td>&nbsp;</td></tr>
+<tr><th>¿Nota el problema o evita palabras/situaciones?</th><td>&nbsp;</td></tr>
+<tr><th>Observaciones del colegio o de otros entornos</th><td>&nbsp;</td></tr>
+<tr><th>Dos dudas principales que queremos resolver en consulta</th><td>&nbsp;</td></tr>
 </tbody>
 </table>
-<div class="lv-print-notes"><strong>Dudas principales que queremos resolver en consulta:</strong></div>
-<footer class="lv-print-foot">
-<span>Laura Vidal Pastor · Logopeda Col. 46599 · logopedavalencia.com/contacto/</span>
-<span>Guía 04 · Tartamudez</span>
-</footer>
 </article>
 </section>
