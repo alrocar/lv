@@ -530,15 +530,34 @@
     });
   }
 
+  // Botones reales de las fichas A4: <button type="button" class="guia-button" onclick="window.print()">
+  // dentro de .lv-print-toolbar. El sanitizador elimina el onclick, así que el botón se reconoce
+  // por su sitio (la barra de impresión) y por los atributos data-* de impresión.
+  var PRINT_BUTTON_SELECTOR = "[data-lv-print], [data-guia-print], button.lv-print, .guia-print-btn, .lv-print-toolbar button, .lv-print-pack button.guia-button";
+  var printDelegationReady = false;
+
+  function printTriggerFrom(node) {
+    if (!node || node.nodeType !== 1 || typeof node.closest !== "function") return null;
+    var btn = node.closest("button, a, [role='button']");
+    if (!btn || !btn.matches(PRINT_BUTTON_SELECTOR)) return null;
+    return btn;
+  }
+
   function setupPrint(root) {
     var scope = root || document;
-    scope.querySelectorAll("[data-lv-print], [data-guia-print], button.lv-print, .guia-print-btn").forEach(function (btn) {
-      if (btn.getAttribute("data-lv-print-bound") === "true") return;
+    scope.querySelectorAll(PRINT_BUTTON_SELECTOR).forEach(function (btn) {
       btn.setAttribute("data-lv-print-bound", "true");
-      btn.addEventListener("click", function (event) {
-        event.preventDefault();
-        window.print();
-      });
+      if (!btn.hasAttribute("data-lv-print")) btn.setAttribute("data-lv-print", "");
+    });
+    if (printDelegationReady) return;
+    printDelegationReady = true;
+    // Delegación en document: funciona aunque el contenido desbloqueado se vuelva a pintar
+    // después de inicializar los widgets.
+    document.addEventListener("click", function (event) {
+      var btn = printTriggerFrom(event.target);
+      if (!btn) return;
+      event.preventDefault();
+      window.print();
     });
   }
 
@@ -572,6 +591,10 @@
         var name = attr.name.toLowerCase();
         var value = String(attr.value || "");
         if (name.indexOf("on") === 0 || value.indexOf("javascript:") === 0) {
+          // Conserva la intención de imprimir del onclick original como atributo data-*.
+          if (name === "onclick" && /^\s*(window\s*\.\s*)?print\s*\(\s*\)\s*;?\s*$/.test(value)) {
+            node.setAttribute("data-lv-print", "");
+          }
           node.removeAttribute(attr.name);
         }
       });

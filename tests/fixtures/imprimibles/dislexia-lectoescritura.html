@@ -1,0 +1,189 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; margin: 0 0 24px; border: 1px solid #e5e5e0; background: #f8f8f6; }
+.lv-print-sheet { background: #ffffff; border: 1px solid #e5e5e0; border-top: 4px solid #f2b705; padding: 26px 28px; margin: 0 0 28px; }
+.lv-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #e5e5e0; padding-bottom: 10px; margin-bottom: 14px; }
+.lv-print-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8f6200; margin: 0 0 4px; }
+.lv-print-head h2 { margin: 0; font-size: 20px; line-height: 1.25; color: #111111; }
+.lv-print-meta { font-size: 12px; color: #52524e; white-space: nowrap; }
+.lv-print-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px; }
+.lv-print-table th, .lv-print-table td { border: 1px solid #d8d8d2; padding: 7px 9px; text-align: left; vertical-align: top; }
+.lv-print-table th { background: #f8f8f6; font-weight: 700; color: #111111; }
+.lv-print-days { text-align: center; width: 28px; font-family: monospace; }
+.lv-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.lv-print-box { border: 1px solid #e5e5e0; padding: 11px 13px; }
+.lv-print-box-accent { background: #fffcf0; border-color: #f2b705; }
+.lv-print-box h3 { margin: 0 0 6px; font-size: 14px; color: #111111; }
+.lv-print-box p, .lv-print-box li { font-size: 12.5px; line-height: 1.45; margin: 0 0 4px; color: #2b2b28; }
+.lv-print-box ul, .lv-print-box ol { margin: 0; padding-left: 18px; }
+.lv-print-note { font-size: 12px; color: #52524e; margin: 10px 0 0; }
+@media (max-width: 640px) { .lv-print-grid { grid-template-columns: 1fr; } .lv-print-sheet { padding: 18px; } }
+@media print {
+  .lv-print-toolbar, header, nav, footer, .guia-nav, .guia-complete, .guia-topbar { display: none !important; }
+  .lv-print-sheet { border: 1px solid #cccccc; border-top: 4px solid #f2b705; margin: 0; page-break-after: always; break-after: page; }
+  .lv-print-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+}
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<strong>Cuatro fichas A4 listas para imprimir o guardar</strong>
+<p style="margin: 4px 0 0; font-size: 14px; color: #52524e;">Incluye la Hoja resumen en una página, el plan de 10 minutos diarios sin drama, los juegos orales para el coche y el guion de adaptaciones para la reunión con el colegio.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir fichas A4</button>
+</div>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Hoja resumen en una página</p>
+<h2>Dislexia y lectoescritura: resumen para casa y colegio</h2>
+</div>
+<span class="lv-print-meta">logopedavalencia.com</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Oído lector sin papel (5 min)</h3>
+<ol>
+<li>Rimas disparatadas en el coche o la cena.</li>
+<li>Ladrón de sílabas: quitar la primera sílaba («zapato» sin «za»).</li>
+<li>Veo-veo por sonido real (<em>ssss</em>, <em>mmmm</em>), no por nombre de letra.</li>
+<li>El robot: juntar sonidos de palabras cortas (<em>s-o-l</em>).</li>
+</ol>
+</div>
+<div class="lv-print-box">
+<h3>Lectura diaria sin drama (10 min)</h3>
+<ul>
+<li>Usa avisador de 10 minutos y para en buen momento.</li>
+<li>Alterna frases (lectura compartida) o lee tú primero (lectura en eco).</li>
+<li>Regla de 3 segundos: si se atasca, dale la palabra con calma.</li>
+<li>Separa el placer: léele en voz alta o pon audiolibros cada semana.</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Escritura y ortografía</h3>
+<ul>
+<li>Divide en dos fases: primero ideas sin corregir, luego revisar 2 o 3 palabras.</li>
+<li>Cero copias repetitivas; usa familias de palabras y dibujos breves.</li>
+<li>Tarjeta a la vista con sus 5 palabras más dudosas.</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Colegio y cuándo consultar</h3>
+<ul>
+<li>Pide tiempo extra, no leer por sorpresa, letra clara y valorar contenido.</li>
+<li>Consulta si hay gran lentitud persistente, muchas omisiones o rechazo escolar.</li>
+</ul>
+</div>
+</div>
+<p class="lv-print-note">Laura Vidal Pastor · Logopeda colegiada 46599 · Material de apoyo para familias.</p>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Rutina semanal</p>
+<h2>Plan de 10 minutos diarios de lectura sin drama</h2>
+</div>
+<span class="lv-print-meta">Semana del ____ / ____</span>
+</header>
+<p style="font-size:13px; margin:0 0 10px;">Marca el formato elegido cada día. El objetivo es acabar antes del cansancio, nunca forzar páginas extra.</p>
+<table class="lv-print-table">
+<thead>
+<tr><th>Día</th><th>Texto elegido por el niño</th><th>Formato (compartida / eco / audio)</th><th class="lv-print-days">10 m</th><th>Qué ha ido bien hoy</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Lunes</strong></td><td></td><td></td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td><strong>Martes</strong></td><td></td><td></td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td><strong>Miércoles</strong></td><td></td><td></td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td><strong>Jueves</strong></td><td></td><td></td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td><strong>Viernes</strong></td><td></td><td></td><td class="lv-print-days">☐</td><td></td></tr>
+<tr><td><strong>Fin de sem.</strong></td><td>Lectura por placer o audiolibro</td><td>Solo disfrutar</td><td class="lv-print-days">☐</td><td></td></tr>
+</tbody>
+</table>
+<div class="lv-print-box lv-print-box-accent">
+<h3>Recordatorio en la mesa</h3>
+<p>1. Aviso de tiempo visible (10 minutos). · 2. Si se atasca, cuento hasta 3 y le doy la palabra. · 3. Al terminar, comento la historia antes que los fallos.</p>
+</div>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Para la guantera o la nevera</p>
+<h2>Juegos orales de sonidos para el coche (sin papel)</h2>
+</div>
+<span class="lv-print-meta">5 minutos al día</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box">
+<h3>1. Rimas disparatadas</h3>
+<p><strong>Consigna:</strong> «¿Qué rima con... aunque sea inventado?»</p>
+<ul>
+<li>Camión (melón, botón, dragón)</li>
+<li>Ventana (manzana, rana, campana)</li>
+<li>Castillo (anillo, cepillo, amarillo)</li>
+<li>Maleta (cometa, bicicleta, croqueta)</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>2. El ladrón de sílabas</h3>
+<p><strong>Consigna:</strong> «Si quitamos el primer trocito, ¿qué queda?»</p>
+<ul>
+<li>Za-pato → pato · Ca-misa → misa</li>
+<li>Pe-lota → lota · Bo-tella → tella</li>
+<li>Ma-leta → leta · Co-nejo → nejo</li>
+<li>Al final: quitar la última («mesa» sin «sa»).</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>3. Veo-veo por sonido real</h3>
+<p><strong>Consigna:</strong> alarga el sonido, no digas el nombre de la letra.</p>
+<ul>
+<li>«Empieza por <em>sssss</em>» (silla, sol, semáforo)</li>
+<li>«Empieza por <em>mmmmm</em>» (mano, moto, mesa)</li>
+<li>«Empieza por <em>fffff</em>» (faro, fresa, foco)</li>
+<li>«Empieza por <em>lllll</em>» (luna, lápiz, libro)</li>
+</ul>
+</div>
+<div class="lv-print-box lv-print-box-accent">
+<h3>4. El robot que habla a trocitos</h3>
+<p><strong>Consigna:</strong> «Adivina qué dice el robot» (y luego os cambiáis).</p>
+<ul>
+<li>Nivel fácil: <em>s-o-l, p-a-n, m-a-r, l-u-z</em></li>
+<li>Nivel medio: <em>m-a-n-o, l-u-n-a, p-a-t-o, s-o-p-a</em></li>
+<li>Nivel reto: <em>t-r-e-n, f-l-o-r, p-l-a-t-o, b-r-u-j-a</em></li>
+</ul>
+</div>
+</div>
+</article>
+
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Reunión con el colegio</p>
+<h2>Guion de adaptaciones para la tutoría</h2>
+</div>
+<span class="lv-print-meta">Enfoque colaborador</span>
+</header>
+<p style="font-size:13px; margin:0 0 10px;">Marca los tres o cuatro ajustes prioritarios para llevar a la reunión con el tutor o el departamento de orientación.</p>
+<table class="lv-print-table">
+<thead>
+<tr><th class="lv-print-days">Sí</th><th>Medida de acceso en el aula</th><th>Cómo ayuda al alumno</th></tr>
+</thead>
+<tbody>
+<tr><td class="lv-print-days">☐</td><td><strong>Tiempo extra en pruebas escritas</strong> (aprox. 25 % más)</td><td>Permite demostrar lo que sabe sin bloquearse por el reloj.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>No leer en voz alta por sorpresa</strong></td><td>Se pacta el fragmento el día antes o participa de forma voluntaria.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>Exámenes legibles y claros</strong></td><td>Letra amplia, buen espacio, enunciados cortos y una pregunta por punto.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>No penalizar ortografía en otras áreas</strong></td><td>En ciencias, sociales o matemáticas se evalúa el conocimiento del tema.</td></tr>
+<tr><td class="lv-print-days">☐</td><td><strong>Apoyo oral o reducción de copia</strong></td><td>Completar de palabra una pregunta bloqueada y evitar copiar enunciados largos.</td></tr>
+</tbody>
+</table>
+<div class="lv-print-box">
+<h3>Notas de la reunión y acuerdos (revisión en 4 a 6 semanas)</h3>
+<p style="margin-bottom:26px;"><strong>Lo que mejor se le da y le motiva:</strong> ________________________________________________</p>
+<p style="margin-bottom:26px;"><strong>Acuerdos con el centro:</strong> ___________________________________________________________</p>
+<p><strong>Fecha de revisión acordada:</strong> ______ / ______ / ________</p>
+</div>
+</article>
+</section>

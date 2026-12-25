@@ -1,0 +1,312 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  border: 1px solid #e5e5e0;
+  background: #f8f8f6;
+}
+.lv-print-sheet {
+  background: #ffffff;
+  border: 1px solid #e5e5e0;
+  border-top: 4px solid #f2b705;
+  padding: 26px 28px;
+  margin: 0 0 28px;
+}
+.lv-print-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid #e5e5e0;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.lv-print-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8f6200;
+  margin: 0 0 4px;
+}
+.lv-print-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #111111;
+}
+.lv-print-meta {
+  font-size: 12px;
+  color: #52524e;
+  white-space: nowrap;
+}
+.lv-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0 14px;
+}
+.lv-print-table th,
+.lv-print-table td {
+  border: 1px solid #d8d8d2;
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.lv-print-table th {
+  background: #f8f8f6;
+  font-weight: 700;
+  color: #111111;
+}
+.lv-print-days {
+  text-align: center;
+  width: 48px;
+  font-family: monospace;
+}
+.lv-print-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+.lv-print-box {
+  border: 1px solid #e5e5e0;
+  padding: 11px 13px;
+}
+.lv-print-box-accent {
+  background: #fffcf0;
+  border-color: #f2b705;
+}
+.lv-print-box h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #111111;
+}
+.lv-print-box p,
+.lv-print-box li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0 0 4px;
+}
+.lv-print-box ul,
+.lv-print-box ol {
+  margin: 0;
+  padding-left: 17px;
+}
+.lv-print-notes {
+  border: 1px dashed #c8c8c0;
+  padding: 10px 14px;
+  margin-top: 10px;
+  min-height: 54px;
+  font-size: 12.5px;
+  color: #52524e;
+}
+.lv-print-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ecece6;
+  font-size: 11px;
+  color: #52524e;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .lv-print-grid { grid-template-columns: 1fr; }
+  .lv-print-sheet { padding: 18px 16px; }
+  .lv-print-head { flex-direction: column; gap: 4px; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 11mm; }
+  .guia-topbar, .guia-sidebar, .guia-rail, .guia-pager, .guia-footer, .lv-print-toolbar {
+    display: none !important;
+  }
+  body, .guia-reader-shell, .guia-reader {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .lv-print-sheet {
+    border: none;
+    border-top: 3px solid #f2b705;
+    padding: 0 0 6mm;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .lv-print-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<strong>4 fichas imprimibles en A4</strong>
+<p class="guia-muted" style="margin:4px 0 0;">Listas para tu escritorio, la sala de profesores o tu primera cita médica. En la ventana de impresión puedes elegir «Guardar como documento».</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en A4</button>
+</div>
+
+<!-- FICHA 1: RUTINA TVSO 5 MINUTOS -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Calentamiento y enfriamiento</p>
+<h2>Rutina de 5 minutos (tracto vocal semiocluido)</h2>
+</div>
+<span class="lv-print-meta">Voz, disfonía y fatiga vocal</span>
+</header>
+
+<div class="lv-print-grid">
+<div class="lv-print-box">
+<h3>Antes de empezar (3–5 minutos)</h3>
+<ol>
+<li><strong>Soltar (30 s):</strong> dos giros lentos de hombros hacia atrás y bostezo suave con mandíbula relajada.</li>
+<li><strong>Tubo en agua a 2–3 cm (2 min):</strong> pajita de 4–6 mm en vaso a media altura. Burbujas suaves y continuas en nota cómoda (60 s) y sirenas pequeñas arriba y abajo (60 s). Sin inflar mejillas ni salpicar.</li>
+<li><strong>Sin agua (alternativa):</strong> vibración labial «brrr» o consonante «vvvv» suave durante 2 minutos.</li>
+<li><strong>Paso al habla (1 min):</strong> zumbido «mmm» sintiendo cosquilleo en labios → «mmm-buenos días», «mmm-empezamos».</li>
+</ol>
+</div>
+<div class="lv-print-box lv-print-box-accent">
+<h3>Al terminar la jornada (2–3 minutos)</h3>
+<ol>
+<li><strong>Descarga suave (90 s):</strong> tubo en agua a solo <strong>1–2 cm</strong> haciendo deslizamientos lentos desde tono medio hacia tu tono más grave y cómodo.</li>
+<li><strong>Suspiro sonoro (30 s):</strong> tres suspiros muy suaves bajando el volumen (nunca en susurro tenso).</li>
+<li><strong>Cierre (30 s):</strong> un sorbo pequeño de agua y silencio respirando por la nariz.</li>
+</ol>
+<p><strong>Para y reajusta si notas:</strong> picor, tos seca, tensión en cuello o mareo. Reduce profundidad y volumen.</p>
+</div>
+</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · logopedavalencia.com</span>
+<span>Ficha 1 · Rutina TVSO 5 min</span>
+</footer>
+</article>
+
+<!-- FICHA 2: REGISTRO SEMANAL -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Seguimiento personal</p>
+<h2>Registro semanal de fatiga vocal y detonantes</h2>
+</div>
+<span class="lv-print-meta">Semana del ____ / ____</span>
+</header>
+<p style="font-size:12.5px;margin:0 0 8px;">Puntúa tu fatiga o esfuerzo al final del día de <strong>0 (voz libre)</strong> a <strong>10 (voz agotada)</strong> y marca qué influyó ese día.</p>
+<table class="lv-print-table">
+<thead>
+<tr>
+<th>Día</th>
+<th class="lv-print-days">Horas voz</th>
+<th class="lv-print-days">Fatiga 0–10</th>
+<th>Agua / Vapor / TVSO</th>
+<th>Detonantes (ruido, carraspeo, reflujo, catarro)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Lunes</td><td></td><td></td><td>☐ Agua &nbsp; ☐ Vapor &nbsp; ☐ TVSO</td><td></td></tr>
+<tr><td>Martes</td><td></td><td></td><td>☐ Agua &nbsp; ☐ Vapor &nbsp; ☐ TVSO</td><td></td></tr>
+<tr><td>Miércoles</td><td></td><td></td><td>☐ Agua &nbsp; ☐ Vapor &nbsp; ☐ TVSO</td><td></td></tr>
+<tr><td>Jueves</td><td></td><td></td><td>☐ Agua &nbsp; ☐ Vapor &nbsp; ☐ TVSO</td><td></td></tr>
+<tr><td>Viernes</td><td></td><td></td><td>☐ Agua &nbsp; ☐ Vapor &nbsp; ☐ TVSO</td><td></td></tr>
+<tr><td>Sábado</td><td></td><td></td><td>☐ Agua &nbsp; ☐ Vapor &nbsp; ☐ TVSO</td><td></td></tr>
+<tr><td>Domingo</td><td></td><td></td><td>☐ Agua &nbsp; ☐ Vapor &nbsp; ☐ TVSO</td><td></td></tr>
+</tbody>
+</table>
+<div class="lv-print-notes"><strong>Patrón que he detectado esta semana:</strong> (¿empeora por la mañana o al final de la tarde? ¿qué día descansó mejor mi voz?)</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · logopedavalencia.com</span>
+<span>Ficha 2 · Registro semanal</span>
+</footer>
+</article>
+
+<!-- FICHA 3: LISTA DE CONTROL AULA / TRABAJO -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Jornada laboral y aula</p>
+<h2>Lista de control para proteger tu voz trabajando</h2>
+</div>
+<span class="lv-print-meta">Voz, disfonía y fatiga vocal</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box">
+<h3>Antes de empezar</h3>
+<ul>
+<li>☐ Botella de agua a temperatura ambiente preparada en la mesa.</li>
+<li>☐ 3–5 minutos de calentamiento (tubo en agua, «brrr» o «mmm»).</li>
+<li>☐ Comprobar micrófono o amplificador si el espacio es grande o ruidoso.</li>
+<li>☐ Si trabajas con auriculares: un solo oído o volumen moderado.</li>
+</ul>
+<h3>Durante la clase o llamadas</h3>
+<ul>
+<li>☐ Señal visual acordada antes de hablar; esperar 5 segundos de silencio.</li>
+<li>☐ Hablar mirando de frente (nunca hacia la pizarra).</li>
+<li>☐ Sorbos pequeños cada 20–30 minutos; cero carraspeo.</li>
+</ul>
+</div>
+<div class="lv-print-box lv-print-box-accent">
+<h3>Entre bloques y al terminar</h3>
+<ul>
+<li>☐ Regla 50 / 5: 5 minutos de silencio real entre horas de habla.</li>
+<li>☐ Micro-pausas de 30–60 s alternando explicación con actividad del grupo.</li>
+<li>☐ Enfriamiento vocal de 2 minutos al cerrar la jornada.</li>
+<li>☐ En días secos: 5 minutos de vapor de agua tibia al llegar a casa.</li>
+<li>☐ Cena ligera al menos 2–3 horas antes de acostarte si notas voz tomada por la mañana.</li>
+</ul>
+</div>
+</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · logopedavalencia.com</span>
+<span>Ficha 3 · Lista de control laboral</span>
+</footer>
+</article>
+
+<!-- FICHA 4: DERIVACIÓN AL OTORRINOLARINGÓLOGO -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Seguridad clínica</p>
+<h2>Señales de derivación al otorrinolaringólogo y preparación de cita</h2>
+</div>
+<span class="lv-print-meta">Regla de las 2 semanas</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Cuándo pedir exploración laríngea sin esperar</h3>
+<ul>
+<li>☐ Ronquera o cambio de voz que dura <strong>más de 15 días</strong> sin catarro activo.</li>
+<li>☐ Tabaquismo actual o pasado con disfonía persistente.</li>
+<li>☐ Dolor al tragar, dolor reflejo en un oído o bulto en el cuello.</li>
+<li>☐ Dificultad para respirar o ruido al coger aire (atención urgente).</li>
+<li>☐ Pérdida brusca de voz tras un grito (reposo absoluto hasta valoración).</li>
+</ul>
+</div>
+<div class="lv-print-box">
+<h3>Datos útiles para llevar a tu consulta</h3>
+<ul>
+<li><strong>Fecha de inicio:</strong> __________________________</li>
+<li><strong>Puntuación VHI-10 orientativa:</strong> _____ / 40</li>
+<li><strong>¿Mejora el fin de semana?</strong> ☐ Sí &nbsp; ☐ No</li>
+<li><strong>Síntomas matutinos (reflujo/sequedad):</strong> ☐ Sí &nbsp; ☐ No</li>
+<li><strong>Medicación habitual:</strong> ______________________</li>
+</ul>
+</div>
+</div>
+<div class="lv-print-notes"><strong>Dudas que quiero preguntar al otorrinolaringólogo o a la logopeda:</strong></div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · Tel. 670 713 243 · logopedavalencia.com</span>
+<span>Ficha 4 · Derivación y consulta</span>
+</footer>
+</article>
+</section>

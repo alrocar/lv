@@ -1,0 +1,368 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  border: 1px solid #e5e5e0;
+  background: #f8f8f6;
+}
+.lv-print-sheet {
+  background: #ffffff;
+  border: 1px solid #e5e5e0;
+  border-top: 4px solid #f2b705;
+  padding: 26px 28px;
+  margin: 0 0 28px;
+}
+.lv-print-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid #e5e5e0;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.lv-print-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8f6200;
+  margin: 0 0 4px;
+}
+.lv-print-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #111111;
+}
+.lv-print-meta {
+  font-size: 12px;
+  color: #52524e;
+  white-space: nowrap;
+}
+.lv-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0 14px;
+}
+.lv-print-table th,
+.lv-print-table td {
+  border: 1px solid #d8d8d2;
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.lv-print-table th {
+  background: #f8f8f6;
+  font-weight: 700;
+  color: #111111;
+}
+.lv-print-days {
+  text-align: center;
+  width: 28px;
+  font-family: monospace;
+}
+.lv-print-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+.lv-print-box {
+  border: 1px solid #e5e5e0;
+  padding: 11px 13px;
+}
+.lv-print-box-accent {
+  background: #fffcf0;
+  border-color: #f2b705;
+}
+.lv-print-box h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #111111;
+}
+.lv-print-box p,
+.lv-print-box li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0 0 4px;
+}
+.lv-print-box ul,
+.lv-print-box ol {
+  margin: 0;
+  padding-left: 17px;
+}
+.lv-print-notes {
+  border: 1px dashed #c8c8c0;
+  padding: 10px 14px;
+  margin-top: 10px;
+  min-height: 54px;
+  font-size: 12.5px;
+  color: #52524e;
+}
+.lv-print-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ecece6;
+  font-size: 11px;
+  color: #52524e;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .lv-print-grid { grid-template-columns: 1fr; }
+  .lv-print-sheet { padding: 18px 16px; }
+  .lv-print-head { flex-direction: column; gap: 4px; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 11mm; }
+  .guia-topbar, .guia-sidebar, .guia-rail, .guia-pager, .guia-footer, .lv-print-toolbar {
+    display: none !important;
+  }
+  body, .guia-reader-shell, .guia-reader {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .lv-print-sheet {
+    border: none;
+    border-top: 3px solid #f2b705;
+    padding: 0 0 6mm;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .lv-print-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+</style>
+
+<div class="lv-print-toolbar">
+<div>
+<strong>4 fichas imprimibles en A4</strong>
+<p class="guia-muted" style="margin:4px 0 0;">Listas para pegar en la nevera o llevar al pediatra o logopeda. En la ventana de impresión puedes elegir «Guardar como documento».</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en A4</button>
+</div>
+
+<!-- FICHA 1: HOJA RESUMEN -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 1 de 4 · Hoja resumen para la nevera</p>
+<h2>Toda la guía en una página (18–48 meses)</h2>
+</div>
+<span class="lv-print-meta">Resumen rápido</span>
+</header>
+
+<div class="lv-print-grid">
+<div class="lv-print-box lv-print-box-accent">
+<h3>Las 4 reglas de oro</h3>
+<ol>
+<li><strong>Espera 5 segundos</strong> en silencio antes de dar o ayudar.</li>
+<li><strong>Sigue su foco:</strong> habla de lo que mira, no hagas exámenes.</li>
+<li><strong>Añade una palabra</strong> a su intento, sin pedir «dilo bien».</li>
+<li><strong>10 minutos al día</strong> en una rutina que ya existe (baño, cena, coche o cuento).</li>
+</ol>
+</div>
+
+<div class="lv-print-box">
+<h3>En lugar de → Prueba esto</h3>
+<ul>
+<li><strong>✕</strong> «¿Qué color es? Di agua.»<br><strong>✓</strong> «¡Agua fría! Quieres más agua.»</li>
+<li><strong>✕</strong> «¿Qué quieres merendar?»<br><strong>✓</strong> «¿Plátano o pan?» (enseñando ambos).</li>
+<li><strong>✕</strong> «No te entiendo, habla bien.»<br><strong>✓</strong> «Enséñamelo, ven. ¡Ah, la galleta!»</li>
+</ul>
+</div>
+
+<div class="lv-print-box">
+<h3>En 4 momentos del día</h3>
+<ul>
+<li><strong>Baño:</strong> juguetes de uno en uno; espuma + pausa.</li>
+<li><strong>Cena:</strong> servir poco a poco; un pequeño olvido (cuchara).</li>
+<li><strong>Cuento:</strong> no leer entero; señalar, sonidos y pausas.</li>
+<li><strong>Suelo:</strong> cocinita, animales, rampa, plastilina o caja.</li>
+</ul>
+</div>
+
+<div class="lv-print-box">
+<h3>20 palabras que abren frases</h3>
+<p><strong>Acciones:</strong> abrir, dar, comer, beber, dormir, caer, subir, bajar, parar, mirar, ayudar, lavar.</p>
+<p><strong>Comodines:</strong> más, otro, no está, ya está, aquí, arriba, dentro, fuera.</p>
+</div>
+</div>
+
+<div class="lv-print-box" style="margin-top:10px;">
+<h3>Señales para consultar sin esperar</h3>
+<p><strong>A cualquier edad:</strong> si pierde palabras, gestos o contacto que ya tenía, o parece no oír bien.</p>
+<p><strong>18 m:</strong> menos de 3 palabras o no señala para compartir · <strong>24 m:</strong> no junta 2 palabras o menos de 50 · <strong>30 m:</strong> casi solo palabras sueltas o no entendéis la mitad · <strong>36 m:</strong> no conversa 2 turnos o fuera de casa le entienden poco · <strong>48 m:</strong> no hace frases de 4 palabras ni cuenta algo sencillo.</p>
+</div>
+
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · La Pobla de Vallbona y consulta por videollamada</span>
+<span>logopedavalencia.com · 670 713 243</span>
+</footer>
+</article>
+
+<!-- FICHA 2: REGISTRO 6 SEMANAS -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 2 de 4 · Para la nevera</p>
+<h2>Registro de 6 semanas · 10 minutos al día</h2>
+</div>
+<span class="lv-print-meta">Habla 18–48 meses</span>
+</header>
+<p style="font-size:12.5px;margin:0 0 8px;">Marca una X cada día que practiques 5–10 minutos en una rutina habitual. Objetivo realista: <strong>4 o más días por semana</strong>.</p>
+<table class="lv-print-table">
+<thead>
+<tr>
+<th>Semana y foco</th>
+<th class="lv-print-days">L</th>
+<th class="lv-print-days">M</th>
+<th class="lv-print-days">X</th>
+<th class="lv-print-days">J</th>
+<th class="lv-print-days">V</th>
+<th class="lv-print-days">S</th>
+<th class="lv-print-days">D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sem 1 · Esperar y seguir:</strong> 5 segundos de silencio antes de dar o ayudar; mira lo mismo que el niño.</td>
+<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td><strong>Sem 2 · Comentarios y +1 palabra:</strong> 3 comentarios por cada pregunta; devuelve su intento con una palabra más.</td>
+<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td><strong>Sem 3 · Pequeños olvidos y elecciones:</strong> sirve poco a poco, ofrece «¿A o B?» con objetos a la vista.</td>
+<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td><strong>Sem 4 · Cuento conversado:</strong> 5 min comentando dibujos sin leer entero; sonidos, pausas y frases cortas.</td>
+<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td><strong>Sem 5 · Juego en el suelo + verbos:</strong> cocinita, animales, coches, plastilina o caja marcando 3 acciones.</td>
+<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td><strong>Sem 6 · Entorno tranquilo y balance:</strong> comidas sin tele de fondo, encadenar turnos y revisión final.</td>
+<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+</tbody>
+</table>
+<div class="lv-print-notes">
+<strong>Palabras o gestos nuevos esta semana (anota también aproximaciones como «aúa» o «pa»):</strong>
+</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · La Pobla de Vallbona (Valencia)</span>
+<span>logopedavalencia.com · 670 713 243</span>
+</footer>
+</article>
+
+<!-- FICHA 3: CHULETA DE RUTINAS -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 3 de 4 · Chuleta rápida</p>
+<h2>Guiones en 4 rutinas diarias: Di esto / Evita esto</h2>
+</div>
+<span class="lv-print-meta">Rutinas cotidianas</span>
+</header>
+<div class="lv-print-grid">
+<div class="lv-print-box">
+<h3>1. Baño</h3>
+<p><strong>Di esto:</strong> guarda juguetes en un cubo, saca uno y espera. «¡Pato al agua! ¿Mano o pie?»</p>
+<p><strong>Evita:</strong> echar todo de golpe o preguntar «¿qué color es el pato?».</p>
+</div>
+<div class="lv-print-box">
+<h3>2. Cena y merienda</h3>
+<p><strong>Di esto:</strong> sirve 3 trozos y deja el resto a la vista. «¿Plátano o pan?» / «¡No está el tenedor!»</p>
+<p><strong>Evita:</strong> dar todo listo antes de que pida o exigir «di por favor» como peaje.</p>
+</div>
+<div class="lv-print-box">
+<h3>3. Coche y calle</h3>
+<p><strong>Di esto:</strong> comenta lo que él señala («¡Perro corre!») o frena una canción conocida para que complete.</p>
+<p><strong>Evita:</strong> interrogatorios seguidos («¿qué es eso? ¿cómo hace? di rojo»).</p>
+</div>
+<div class="lv-print-box">
+<h3>4. Cuento</h3>
+<p><strong>Di esto:</strong> sigue la página que le interesa, haz sonidos («¡pum!, ¡ñam!»), espera y amplía su idea.</p>
+<p><strong>Evita:</strong> leer todo el texto de corrido mientras intenta pasar la hoja.</p>
+</div>
+</div>
+<div class="lv-print-box" style="margin-top:10px;">
+<h3>20 palabras clave para repetir esta semana (más útiles que colores o números)</h3>
+<p><strong>Acciones:</strong> abrir · dar · comer · beber · dormir · caer · subir · bajar · parar · mirar · ayudar · lavar</p>
+<p><strong>Comodines:</strong> más · otro · no está · ya está · aquí · arriba · dentro · fuera</p>
+</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599</span>
+<span>logopedavalencia.com · 670 713 243</span>
+</footer>
+</article>
+
+<!-- FICHA 4: LISTA PARA PEDIATRA / LOGOPEDA -->
+<article class="lv-print-sheet">
+<header class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 4 de 4 · Para llevar al pediatra o logopeda</p>
+<h2>Lista de hitos y señales de alerta (18–48 meses)</h2>
+</div>
+<span class="lv-print-meta">Seguimiento</span>
+</header>
+<p style="font-size:12.5px;margin:0 0 8px;">Marca las casillas que se cumplan hoy. <strong>A cualquier edad:</strong> consulta si pierde palabras/gestos o sospechas que no oye bien.</p>
+<table class="lv-print-table">
+<thead>
+<tr>
+<th style="width:92px;">Edad</th>
+<th>Señales que aconsejan pedir valoración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>18 meses</strong></td>
+<td>☐ Menos de 3 palabras además de mamá/papá · ☐ No señala para compartir · ☐ No sigue órdenes sencillas sin gestos · ☐ Poco contacto visual o no responde a su nombre.</td>
+</tr>
+<tr>
+<td><strong>24 meses</strong></td>
+<td>☐ No junta 2 palabras con sentido («más agua») · ☐ Menos de ~50 palabras · ☐ No señala dibujos/partes del cuerpo · ☐ Pocos gestos comunicativos.</td>
+</tr>
+<tr>
+<td><strong>30 meses</strong></td>
+<td>☐ Casi solo palabras sueltas · ☐ No usa frases de 2 palabras con acción · ☐ No sigue órdenes de 2 pasos · ☐ En casa entendéis menos de la mitad.</td>
+</tr>
+<tr>
+<td><strong>36 meses</strong></td>
+<td>☐ No conversa en 2 turnos seguidos · ☐ No pregunta qué/quién/dónde · ☐ Fuera de casa entienden poco (&lt;75 %) · ☐ Frustración frecuente al hablar.</td>
+</tr>
+<tr>
+<td><strong>48 meses</strong></td>
+<td>☐ No hace frases de 4+ palabras · ☐ No cuenta algo sencillo del día · ☐ Difícil de entender para desconocidos · ☐ Le cuesta seguir juego compartido.</td>
+</tr>
+</tbody>
+</table>
+<div class="lv-print-notes">
+<strong>Notas de 3 días para la consulta:</strong> (1) Nº aprox. de palabras (sumando valenciano y castellano): ______ · (2) Cómo pide lo que quiere: ____________________ · (3) Qué entiende sin gestos: ____________________ · (4) Dos vídeos cortos de 30 s listos en el móvil: ☐ Sí.
+</div>
+<footer class="lv-print-foot">
+<span>Laura Vidal Pastor · Logopeda Col. 46599 · Llamada informativa sin compromiso: 670 713 243</span>
+<span>logopedavalencia.com/contacto/</span>
+</footer>
+</article>
+</section>
