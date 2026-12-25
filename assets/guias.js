@@ -13,6 +13,8 @@
   var PAID_MODULES = ["modulo-2", "modulo-3", "modulo-4", "modulo-5", "modulo-6", "imprimibles"];
   var OPEN_ARROW_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
   var PURCHASE_LABEL = "Desbloquear guía completa · 29 €";
+  var ADVISORY_SLUG = "asesoria-personalizada";
+  var ADVISORY_PATH = "/guias/asesoria-personalizada/";
   var guideEntitled = false;
   var lectura50Sent = false;
   var lectura90Sent = false;
@@ -743,6 +745,7 @@
     unlockSidebar();
     hidePurchasePrompts();
     rewriteUnlockedCtas();
+    mountAdvisoryOffer();
   }
 
   function renderAccessBar(email) {
@@ -901,6 +904,7 @@
     if (!onGuidePath()) return Promise.resolve();
     var moduleId = protectedModule();
     if (moduleId) return fetchProtectedContent(moduleId);
+    mountAdvisoryOffer();
     return Promise.resolve();
   }
 
@@ -980,7 +984,23 @@
       document.querySelector("[data-guia-paywall-status], [data-lv-paywall-status]");
   }
 
+  function isAdvisorySlug(slug) {
+    return String(slug || "") === ADVISORY_SLUG;
+  }
+
+  function isAdvisoryPage() {
+    return String(window.location.pathname || "").indexOf(ADVISORY_PATH) === 0;
+  }
+
+  function originGuideSlug() {
+    if (GUIDE_CHECKOUT[PRODUCT_SLUG]) return PRODUCT_SLUG;
+    var params = new URLSearchParams(window.location.search);
+    var fromQuery = String(params.get("guia") || params.get("guide_slug") || "").trim();
+    return GUIDE_CHECKOUT[fromQuery] ? fromQuery : "";
+  }
+
   function checkoutSlug(btn) {
+    if (btn && btn.hasAttribute("data-guia-asesoria-checkout")) return ADVISORY_SLUG;
     var slug = String((btn && btn.getAttribute("data-guia-checkout")) || "").trim();
     if (!slug) slug = PRODUCT_SLUG;
     return slug;
@@ -1054,25 +1074,44 @@
   var pagoScrollY = 0;
 
   function guideCheckoutInfo(slug) {
+    if (isAdvisorySlug(slug)) {
+      return {
+        title: "Asesoría personalizada con Laura",
+        art: "/assets/editorial/habla-18-48-apertura.webp"
+      };
+    }
     return GUIDE_CHECKOUT[slug] || {
       title: "Guía práctica",
       art: "/assets/editorial/habla-18-48-apertura.webp"
     };
   }
 
-  function checkoutPayload(slug, embedded) {
+  function checkoutPayload(slug, embedded, options) {
+    var extra = options || {};
     var payload = { slug: slug, product_slug: slug };
     if (embedded) payload.ui_mode = "embedded";
+    if (isAdvisorySlug(slug)) {
+      if (extra.guideSlug) payload.guide_slug = extra.guideSlug;
+    } else {
+      payload.include_advisory = extra.includeAdvisory === true;
+    }
     return payload;
   }
 
-  function requestCheckout(slug, embedded) {
+  function requestCheckout(slug, embedded, options) {
     return jsonFetch(GUIDE_API + "/checkout", {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(checkoutPayload(slug, embedded))
+      body: JSON.stringify(checkoutPayload(slug, embedded, options))
     });
+  }
+
+  function currentCheckoutOptions(slug) {
+    if (isAdvisorySlug(slug)) {
+      return { guideSlug: originGuideSlug() };
+    }
+    return { includeAdvisory: pagoAdvisoryChecked() };
   }
 
   function loadStripeJs() {
@@ -1165,17 +1204,68 @@
     if (nota) nota.textContent = copy + ".";
   }
 
+  function pagoAdvisoryChecked() {
+    var box = document.querySelector("[data-guia-pago-asesoria-check]");
+    var card = document.querySelector("[data-guia-pago-asesoria]");
+    if (!box || (card && card.hidden)) return false;
+    return Boolean(box.checked);
+  }
+
+  function setPagoAdvisoryVisible(visible) {
+    var card = document.querySelector("[data-guia-pago-asesoria]");
+    var box = document.querySelector("[data-guia-pago-asesoria-check]");
+    if (card) card.hidden = !visible;
+    if (box && !visible) box.checked = false;
+  }
+
+  function updatePagoTotal() {
+    var dialog = pagoDialog();
+    var slug = (dialog && dialog.getAttribute("data-guia-pago-slug")) || "";
+    var total = document.querySelector("[data-guia-pago-total]");
+    var note = document.querySelector("[data-guia-pago-total-nota]");
+    if (isAdvisorySlug(slug)) {
+      if (total) total.textContent = "69 €";
+      if (note) note.textContent = "Asesoría personalizada, IVA incluido · pago único.";
+      return;
+    }
+    var withAdvisory = pagoAdvisoryChecked();
+    if (total) total.textContent = withAdvisory ? "98 €" : "29 €";
+    if (note) {
+      note.textContent = withAdvisory
+        ? "Guía + asesoría personalizada, IVA incluido"
+        : "Solo la guía";
+    }
+  }
+
   function fillPagoGuide(slug) {
     var info = guideCheckoutInfo(slug);
+    var advisory = isAdvisorySlug(slug);
     var title = document.querySelector("[data-guia-pago-titulo]");
     var art = document.querySelector("[data-guia-pago-arte]");
+    var eyebrow = document.querySelector("[data-guia-pago-ceja]");
+    var guideIncludes = document.querySelector("[data-guia-pago-incluye-guia]");
+    var advisoryIncludes = document.querySelector("[data-guia-pago-incluye-asesoria]");
+    var artFigure = document.querySelector(".guia-pago-arte");
     if (title) title.textContent = info.title;
+    if (eyebrow) {
+      eyebrow.textContent = advisory
+        ? "ASESORÍA PERSONALIZADA · PAGO ÚNICO"
+        : "ACCESO COMPLETO · PAGO ÚNICO";
+    }
     if (art) {
       art.src = info.art;
       art.alt = "";
     }
+    if (artFigure) artFigure.hidden = advisory;
+    if (guideIncludes) guideIncludes.hidden = advisory;
+    if (advisoryIncludes) {
+      advisoryIncludes.hidden = !advisory;
+      if (advisory && window.matchMedia("(min-width: 920px)").matches) advisoryIncludes.open = true;
+    }
+    setPagoAdvisoryVisible(!advisory);
     var dialog = pagoDialog();
     if (dialog) dialog.setAttribute("data-guia-pago-slug", slug);
+    updatePagoTotal();
   }
 
   function ensurePagoDialog() {
@@ -1210,14 +1300,21 @@
         '<aside class="guia-pago-resumen">' +
           '<div class="guia-pago-cabecera">' +
             '<div class="guia-pago-cabecera-texto">' +
-              '<p class="guia-pago-ceja">ACCESO COMPLETO · PAGO ÚNICO</p>' +
+              '<p class="guia-pago-ceja" data-guia-pago-ceja>ACCESO COMPLETO · PAGO ÚNICO</p>' +
               '<h2 id="guia-pago-titulo" data-guia-pago-titulo></h2>' +
             '</div>' +
             OWL_HTML +
           '</div>' +
           '<figure class="guia-pago-arte"><img data-guia-pago-arte src="" width="1200" height="840" alt="" decoding="async"></figure>' +
-          '<p class="guia-pago-precio"><strong>29 €</strong> <span>IVA incluido · pago único, sin suscripciones ni renovaciones.</span></p>' +
-          '<details class="guia-pago-incluye"' + (window.matchMedia("(min-width: 920px)").matches ? " open" : "") + ">" +
+          '<p class="guia-pago-precio"><strong data-guia-pago-total>29 €</strong> <span data-guia-pago-total-nota>Solo la guía</span></p>' +
+          '<label class="guia-pago-asesoria" data-guia-pago-asesoria>' +
+            '<input type="checkbox" data-guia-pago-asesoria-check>' +
+            '<span>' +
+              '<strong>Añadir asesoría personalizada con Laura (+69 €)</strong>' +
+              '<span class="guia-pago-asesoria-copy">Videollamada individual, plan de pautas por escrito y 14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios en casa.</span>' +
+            '</span>' +
+          '</label>' +
+          '<details class="guia-pago-incluye" data-guia-pago-incluye-guia' + (window.matchMedia("(min-width: 920px)").matches ? " open" : "") + ">" +
             '<summary>Ver todo lo que incluye esta guía</summary>' +
             '<div class="guia-pago-incluye-cuerpo">' +
               '<h3>Qué desbloqueas al instante</h3>' +
@@ -1235,8 +1332,29 @@
                 '<li><span class="guia-pago-paso-num">3</span><span>Recibes también un enlace de acceso en tu correo para volver cuando quieras.</span></li>' +
               '</ol>' +
               '<div class="guia-pago-autoria">' +
-                '<p>Elaborada por <strong>Laura Vidal Pastor</strong> · Logopeda colegiada n.º 46599 (Valencia)</p>' +
+                '<p>Elaborada por <strong>Laura Vidal Pastor</strong> · Logopeda colegiada n.º 46599 · COLCV (Colegio Oficial de Logopedas de la Comunidad Valenciana)</p>' +
                 '<p>¿Tienes dudas antes o después? Escríbeme a <a href="mailto:laura.vidal.pastor@gmail.com">laura.vidal.pastor@gmail.com</a> o al <a href="tel:+34670713243">670 713 243</a>.</p>' +
+              '</div>' +
+            '</div>' +
+          '</details>' +
+          '<details class="guia-pago-incluye" data-guia-pago-incluye-asesoria hidden' + (window.matchMedia("(min-width: 920px)").matches ? " open" : "") + ">" +
+            '<summary>Ver todo lo que incluye esta asesoría</summary>' +
+            '<div class="guia-pago-incluye-cuerpo">' +
+              '<h3>Qué incluye</h3>' +
+              '<ul class="guia-pago-lista">' +
+                '<li>Videollamada personalizada con Laura Vidal Pastor · Núm. Colegiada 46599 · COLCV</li>' +
+                '<li>Plan de pautas por escrito para casa</li>' +
+                '<li>14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios</li>' +
+              '</ul>' +
+              '<h3>Cómo funciona tras pagar</h3>' +
+              '<ol class="guia-pago-pasos">' +
+                '<li><span class="guia-pago-paso-num">1</span><span data-guia-pago-paso-metodos>Confirmas el pago (' + PAGO_METODOS_NEUTRO + ').</span></li>' +
+                '<li><span class="guia-pago-paso-num">2</span><span>Recibes un correo con las instrucciones para reservar la videollamada.</span></li>' +
+                '<li><span class="guia-pago-paso-num">3</span><span>Durante 14 días puedes escribir para resolver dudas y ajustar las pautas.</span></li>' +
+              '</ol>' +
+              '<div class="guia-pago-autoria">' +
+                '<p><strong>Laura Vidal Pastor</strong> · Núm. Colegiada 46599 · COLCV</p>' +
+                '<p>Colegio Oficial de Logopedas de la Comunidad Valenciana. Si lo prefieres, escríbeme a <a href="mailto:laura.vidal.pastor@gmail.com">laura.vidal.pastor@gmail.com</a> o al <a href="tel:+34670713243">670 713 243</a>.</p>' +
               '</div>' +
             '</div>' +
           '</details>' +
@@ -1262,6 +1380,12 @@
     root.addEventListener("click", function (event) {
       if (event.target && event.target.closest("[data-guia-pago-cerrar]")) closePagoDialog();
     });
+    var advisoryCheck = root.querySelector("[data-guia-pago-asesoria-check]");
+    if (advisoryCheck) {
+      advisoryCheck.addEventListener("change", function () {
+        refreshEmbeddedCheckoutForAdvisory();
+      });
+    }
     dialog.addEventListener("keydown", function (event) {
       if (event.key !== "Tab") return;
       var items = pagoFocusables(dialog);
@@ -1287,6 +1411,9 @@
     var root = ensurePagoDialog();
     checkoutTrigger = trigger || document.activeElement;
     fillPagoGuide(slug);
+    var advisoryCheck = root.querySelector("[data-guia-pago-asesoria-check]");
+    if (advisoryCheck) advisoryCheck.checked = false;
+    updatePagoTotal();
     setPagoMetodos("");
     setPagoStatus("");
     setPagoLoading(true);
@@ -1326,7 +1453,7 @@
   function startHostedCheckout(slug, btn, status) {
     setStatus(status, CHECKOUT_WAIT);
     setPagoStatus("Te llevo a la pasarela segura…");
-    return requestCheckout(slug, false).then(function (result) {
+    return requestCheckout(slug, false, currentCheckoutOptions(slug)).then(function (result) {
       var data = result.data || {};
       if (result.response.ok && data.url) {
         window.location.href = data.url;
@@ -1358,17 +1485,8 @@
     });
   }
 
-  function startEmbeddedCheckout(btn) {
-    var slug = checkoutSlug(btn);
-    var status = statusFor(btn);
-    var token = checkoutToken + 1;
-    checkoutToken = token;
-    checkoutBusy = true;
-    btn.disabled = true;
-    setStatus(status, "");
-    openPagoDialog(slug, btn);
-
-    requestCheckout(slug, true).then(function (result) {
+  function mountCheckoutSession(slug, btn, status, token) {
+    return requestCheckout(slug, true, currentCheckoutOptions(slug)).then(function (result) {
       if (token !== checkoutToken) return;
       var data = result.data || {};
       setPagoMetodos(data.country);
@@ -1383,6 +1501,35 @@
       if (token !== checkoutToken) return;
       return startHostedCheckout(slug, btn, status);
     });
+  }
+
+  function startEmbeddedCheckout(btn) {
+    var slug = checkoutSlug(btn);
+    var status = statusFor(btn);
+    var token = checkoutToken + 1;
+    checkoutToken = token;
+    checkoutBusy = true;
+    btn.disabled = true;
+    setStatus(status, "");
+    openPagoDialog(slug, btn);
+    return mountCheckoutSession(slug, btn, status, token);
+  }
+
+  function refreshEmbeddedCheckoutForAdvisory() {
+    var root = pagoDialog();
+    if (!root || root.hidden) return;
+    var slug = root.getAttribute("data-guia-pago-slug") || PRODUCT_SLUG;
+    if (isAdvisorySlug(slug)) return;
+    updatePagoTotal();
+    var token = checkoutToken + 1;
+    checkoutToken = token;
+    checkoutBusy = true;
+    destroyEmbeddedCheckout();
+    setPagoLoading(true);
+    setPagoStatus("");
+    var btn = checkoutTrigger;
+    var status = btn ? statusFor(btn) : null;
+    return mountCheckoutSession(slug, btn, status, token);
   }
 
   function setupCheckoutDialogKeys() {
@@ -1407,6 +1554,19 @@
       btn.addEventListener("click", function () {
         if (checkoutBusy) return;
         sendGuiaMetric("guia_clic_desbloquear", checkoutSlug(btn), guiaMetricSource());
+        startEmbeddedCheckout(btn);
+      });
+    });
+    setupAdvisoryCheckout();
+  }
+
+  function setupAdvisoryCheckout() {
+    document.querySelectorAll("[data-guia-asesoria-checkout]").forEach(function (btn) {
+      if (btn.getAttribute("data-lv-asesoria-bound") === "true") return;
+      btn.setAttribute("data-lv-asesoria-bound", "true");
+      btn.addEventListener("click", function () {
+        if (checkoutBusy) return;
+        sendGuiaMetric("guia_clic_desbloquear", ADVISORY_SLUG, guiaMetricSource());
         startEmbeddedCheckout(btn);
       });
     });
@@ -1724,11 +1884,62 @@
     else zone.appendChild(card);
     bindOpinionForm(card);
     loadOpinion(card);
+    mountAdvisoryOffer();
+  }
+
+  function hideAdvisoryOffer() {
+    document.querySelectorAll("[data-guia-asesoria]").forEach(function (card) {
+      card.remove();
+    });
+  }
+
+  function advisoryOfferHost() {
+    var reader = document.querySelector(".guia-reader");
+    if (reader) return reader;
+    var indice = document.getElementById("indice");
+    if (indice) return indice;
+    return document.getElementById("main-content") || document.body;
+  }
+
+  function mountAdvisoryOffer() {
+    if (!guideEntitled || isAdvisoryPage()) return;
+    if (!GUIDE_CHECKOUT[PRODUCT_SLUG]) return;
+    if (document.querySelector("[data-guia-asesoria]")) {
+      setupAdvisoryCheckout();
+      return;
+    }
+    var zone = document.querySelector("[data-guia-locked]") || lockedZone();
+    if (zone) {
+      var unlocked = zone.getAttribute("data-unlocked") === "true" ||
+        document.body.getAttribute("data-unlocked") === "true";
+      if (!unlocked) return;
+    }
+
+    var card = document.createElement("section");
+    card.className = "guia-asesoria";
+    card.setAttribute("data-guia-asesoria", "");
+    card.setAttribute("aria-labelledby", "guia-asesoria-title");
+    card.innerHTML =
+      '<p class="guia-asesoria-ceja">Asesoría personalizada</p>' +
+      '<h2 id="guia-asesoria-title">¿Quieres que Laura revise vuestro caso en directo?</h2>' +
+      '<p class="guia-asesoria-precio">Asesoría personalizada (videollamada + pautas por escrito + 14 días de seguimiento) — 69 €</p>' +
+      '<p>Videollamada individual con Laura Vidal Pastor, logopeda colegiada n.º 46599 del Colegio Oficial de Logopedas de la Comunidad Valenciana (COLCV). Recibiréis un plan de pautas por escrito y 14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios en casa.</p>' +
+      '<button type="button" class="guia-button" data-guia-asesoria-checkout="1">Pedir asesoría personalizada · 69 €</button>';
+
+    var host = advisoryOfferHost();
+    var opinion = document.querySelector("[data-guia-opinion]");
+    var pager = host.querySelector(".guia-pager");
+    if (opinion && opinion.parentNode) opinion.parentNode.insertBefore(card, opinion.nextSibling);
+    else if (pager && pager.parentNode) pager.parentNode.insertBefore(card, pager.nextSibling);
+    else if (host.id === "indice" && host.parentNode) host.parentNode.insertBefore(card, host.nextSibling);
+    else host.appendChild(card);
+    setupAdvisoryCheckout();
   }
 
   function showLockedState() {
     var zone = lockedZone();
     hideOpinionForm();
+    hideAdvisoryOffer();
     if (!zone) return;
     var loading = zone.querySelector("[data-guia-loading]");
     var wall = zone.querySelector("[data-guia-wall], .guia-wall");
@@ -1772,6 +1983,7 @@
     markModuleUnlocked(moduleId);
     initUnlockedWidgets(target);
     mountOpinionForm();
+    mountAdvisoryOffer();
   }
 
   function fetchProtectedContent(moduleId) {
@@ -1801,10 +2013,70 @@
     });
   }
 
+  var ADVISORY_CLAIM_COPY = {
+    activating: "<p>Confirmando el pago de la asesoría…</p>",
+    success: "<p><strong>Pago recibido.</strong> Te he enviado un correo con las instrucciones para reservar la videollamada. Si quieres, escríbeme ya por WhatsApp al <a href=\"https://wa.me/34670713243\">670 713 243</a> o a <a href=\"mailto:laura.vidal.pastor@gmail.com\">laura.vidal.pastor@gmail.com</a>.</p>",
+    already: "<p>El pago de la asesoría ya está confirmado. Revisa el correo con las instrucciones para reservar la videollamada, o escríbeme por WhatsApp al 670 713 243.</p>",
+    fallback: "<p>No he podido confirmar el pago en esta página. Revisa el correo con las instrucciones o escríbeme por WhatsApp al 670 713 243.</p>",
+    expired: "<p>La confirmación desde esta página ya no está disponible. Revisa el correo con las instrucciones o escríbeme por WhatsApp al 670 713 243.</p>"
+  };
+
+  function showAdvisoryPurchaseBanners() {
+    var flag = purchaseReturnFlag();
+    if (flag === "ok") {
+      setCompraBanner("ok", ADVISORY_CLAIM_COPY.success);
+    } else if (flag === "cancelada") {
+      setCompraBanner("cancel", "<p>El pago se ha cancelado. Podéis pedir la asesoría cuando queráis, sin prisa.</p>");
+    }
+  }
+
+  function finishAdvisoryCheckoutClaim(result) {
+    var status = result && result.response ? result.response.status : 0;
+    if (status === 200) {
+      setCompraBanner("ok", ADVISORY_CLAIM_COPY.success);
+      return Promise.resolve();
+    }
+    if (status === 409) {
+      setCompraBanner("ok", ADVISORY_CLAIM_COPY.already);
+      return Promise.resolve();
+    }
+    if (status === 410) {
+      setCompraBanner("ok", ADVISORY_CLAIM_COPY.expired);
+    } else {
+      setCompraBanner("ok", ADVISORY_CLAIM_COPY.fallback);
+    }
+    return Promise.resolve();
+  }
+
+  function startAdvisoryCheckoutClaim(sessionId) {
+    setCompraBanner("ok", ADVISORY_CLAIM_COPY.activating);
+    return claimCheckoutSession(sessionId)
+      .then(function (result) {
+        stripCheckoutSessionFromUrl();
+        return finishAdvisoryCheckoutClaim(result);
+      })
+      .catch(function () {
+        stripCheckoutSessionFromUrl();
+        setCompraBanner("ok", ADVISORY_CLAIM_COPY.fallback);
+      });
+  }
+
+  function setupAdvisoryAccess() {
+    var sessionId = checkoutSessionIdFromUrl();
+    if (sessionId) return startAdvisoryCheckoutClaim(sessionId);
+    if (new URLSearchParams(window.location.search).has("session_id")) {
+      stripCheckoutSessionFromUrl();
+    }
+    showAdvisoryPurchaseBanners();
+    return Promise.resolve();
+  }
+
   function setupGuideAccess() {
     if (!onGuiasPath()) return Promise.resolve();
     setupCheckout();
     setupMagicLink();
+
+    if (isAdvisoryPage()) return setupAdvisoryAccess();
 
     var sessionId = checkoutSessionIdFromUrl();
     if (sessionId) return startCheckoutClaim(sessionId);

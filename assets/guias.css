@@ -1959,6 +1959,7 @@ details.lv-profundizar > summary {
   .lv-consent,
   .guia-print-hide,
   .guia-opinion,
+  .guia-asesoria,
   .guia-pago,
   .lv-owl-cta { display: none !important; }
   body.lv-guias { background: #fff; }
@@ -2118,6 +2119,90 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
   margin: 0 0 4px;
   font: 700 32px/1.1 "Work Sans", "LV Work Sans", Arial, sans-serif;
   letter-spacing: -0.03em;
+}
+.guia-pago-asesoria {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid #c8c8bf;
+  border-radius: 0;
+  background: #fcfcf8;
+  color: #30302e;
+  cursor: pointer;
+}
+.guia-pago-asesoria input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  accent-color: #d99b00;
+}
+.guia-pago-asesoria strong {
+  display: block;
+  margin: 0 0 6px;
+  font: 700 15px/1.35 "Work Sans", "LV Work Sans", Arial, sans-serif;
+}
+.guia-pago-asesoria-copy {
+  display: block;
+  color: #52524e;
+  font: 14px/1.45 Arial, Helvetica, sans-serif;
+}
+.guia-asesoria {
+  margin: 36px 0 8px;
+  padding: 22px 20px;
+  background: #fcfcf8;
+  border: 1px solid #c8c8bf;
+  border-radius: 0;
+  color: #30302e;
+}
+.guia-asesoria-ceja {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 0 0 9px;
+  border-bottom: 7px solid #d99b00;
+  color: #30302e;
+  font: 700 10px/1.2 "Work Sans", "LV Work Sans", Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.guia-asesoria h2 {
+  margin: 0 0 10px;
+  font: 700 1.35rem/1.25 "Work Sans", "LV Work Sans", Arial, sans-serif;
+  letter-spacing: -0.02em;
+  color: #30302e;
+}
+.guia-asesoria p {
+  margin: 0 0 12px;
+  font: 15px/1.55 Arial, Helvetica, sans-serif;
+  color: #52524e;
+}
+.guia-asesoria-precio {
+  color: #30302e;
+  font-weight: 700;
+}
+.guia-asesoria .guia-button { margin-top: 4px; }
+.guia-asesoria-incluye {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.guia-asesoria-incluye li {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 0 0 0 18px;
+  color: #30302e;
+  font: 15px/1.45 Arial, Helvetica, sans-serif;
+}
+.guia-asesoria-incluye li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 7px;
+  height: 7px;
+  background: #d99b00;
 }
 .guia-pago-incluye {
   margin: 0;
