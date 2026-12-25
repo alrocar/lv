@@ -72,8 +72,9 @@ class MascotPlacementTests(unittest.TestCase):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("https://logopedavalencia.com/guias/</loc>", sitemap)
         self.assertIn("/guias/habla-18-48-meses/", sitemap)
+        hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('name="robots"', hub)
         for name in [
-            "guias/index.html",
             "guias/habla-18-48-meses/index.html",
             "guias/habla-18-48-meses/modulo-1/index.html",
             "guias/habla-18-48-meses/modulo-2/index.html",

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>blog-grid</title>
+</head>
+<body>
+<iframe id="blog" src="/blog/" title="blog"></iframe>
+<pre id="result">PENDING</pre>
+<script>
+function fail(message) {
+  document.getElementById("result").textContent = "FAIL " + message;
+  document.title = "FAIL";
+}
+function pass() {
+  document.getElementById("result").textContent = "PASS";
+  document.title = "PASS";
+}
+var frame = document.getElementById("blog");
+frame.addEventListener("load", function () {
+  var doc = frame.contentDocument;
+  var posts = doc.querySelectorAll(".et_pb_blog_grid[data-columns] .et_pb_post");
+  if (posts.length < 120) {
+    fail("faltan artículos: " + posts.length);
+    return;
+  }
+  var hidden = [];
+  posts.forEach(function (post, index) {
+    var style = frame.contentWindow.getComputedStyle(post);
+    if (style.opacity !== "1" || style.visibility === "hidden" || style.display === "none") {
+      hidden.push(index + ":" + style.opacity + "/" + style.visibility);
+    }
+  });
+  if (hidden.length) {
+    fail("artículos ocultos " + hidden.slice(0, 5).join(","));
+    return;
+  }
+  var grid = doc.querySelector(".et_pb_blog_grid[data-columns]");
+  var gridStyle = frame.contentWindow.getComputedStyle(grid);
+  if (gridStyle.display !== "grid") {
+    fail("la rejilla no es grid: " + gridStyle.display);
+    return;
+  }
+  pass();
+});
+</script>
+</body>
+</html>

@@ -2407,21 +2407,6 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-.guia-hero-hub {
-  padding: 36px 0 20px;
-  background: #fcfcf8;
-  border-bottom: 2px solid #30302e;
-}
-.guia-hero-hub h1 {
-  max-width: none;
-  margin-bottom: 12px;
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-.guia-hero-hub .guia-lead { margin-bottom: 16px; }
-#para-quien { padding-top: 28px; }
-.guia-confianza { padding-top: 28px; }
 .guia-confianza-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2446,28 +2431,12 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
 .guia-card .card-number { margin-bottom: 8px; }
 @media (max-width: 800px) {
   .guia-confianza-grid { grid-template-columns: 1fr; }
-  .guia-hero-hub h1 { max-width: none; }
 }
 
 .guia-credenciales {
   margin: 12px 0 0;
   color: var(--guia-secondary);
   font: 15px/1.5 var(--guia-body);
-}
-.guia-hero-puntos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--guia-ink);
-  font: 14px/1.4 var(--guia-body);
-}
-.guia-hero-puntos li {
-  padding: 6px 10px;
-  border: 1px solid var(--guia-ink);
-  background: #fcfcf8;
 }
 .guia-card.is-featured {
   border-color: #30302e;
