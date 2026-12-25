@@ -1,0 +1,105 @@
+/* Versión B: mismo ritmo visual que la portada. */
+body.lv-guias-home {
+  --ink: #30302e;
+  --paper: #fcfcf8;
+  --line: #c8c8bf;
+  --yellow: #f2b705;
+  --yellow-shadow: #d99b00;
+  background: #fcfcf8;
+  color: #30302e;
+}
+
+body.lv-guias-home .guia-topbar {
+  background: #30302e;
+  border-bottom: 0;
+  color: #f2b705;
+}
+body.lv-guias-home .guia-wordmark,
+body.lv-guias-home .guia-site-link,
+body.lv-guias-home .guia-crumb,
+body.lv-guias-home .guia-crumb a {
+  color: #f2b705;
+}
+body.lv-guias-home .guia-nav-toggle { color: #f2b705; }
+
+body.lv-guias-home .guia-hero-hub {
+  padding: 48px 0 36px;
+  background: #f2b705;
+  border-bottom: 0;
+  box-shadow: 0 0 0 100vmax #f2b705;
+  clip-path: inset(0 -100vmax);
+}
+body.lv-guias-home .guia-hero-hub h1 {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 16px 22px 18px;
+  background: #fcfcf8;
+  color: #30302e;
+  box-shadow: 10px 10px 0 #d99b00;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+body.lv-guias-home .guia-hero-hub .guia-lead,
+body.lv-guias-home .guia-hero-hub .guia-credenciales,
+body.lv-guias-home .guia-hero-hub .guia-text-link {
+  color: #30302e;
+}
+body.lv-guias-home .guia-button {
+  background: #30302e;
+  color: #fcfcf8;
+  border: 2px solid #30302e;
+  box-shadow: 5px 5px 0 #d99b00;
+}
+body.lv-guias-home .guia-button:hover {
+  background: #45453f;
+  color: #fcfcf8;
+}
+
+body.lv-guias-home #para-quien {
+  padding-top: 42px;
+  padding-bottom: 12px;
+  background: #fcfcf8;
+}
+body.lv-guias-home #catalogo {
+  padding-top: 28px;
+}
+body.lv-guias-home .guia-card,
+body.lv-guias-home .guia-confianza-grid article {
+  background: #fcfcf8;
+  border: 2px solid #30302e;
+  border-radius: 0;
+}
+body.lv-guias-home .guia-card-art {
+  background: #fcfcf8;
+}
+body.lv-guias-home .guia-card-primary {
+  color: #30302e;
+}
+body.lv-guias-home .guia-confianza {
+  margin-top: 12px;
+  padding: 36px 0;
+  background: #f2b705;
+  box-shadow: 0 0 0 100vmax #f2b705;
+  clip-path: inset(0 -100vmax);
+}
+body.lv-guias-home .guia-confianza h2,
+body.lv-guias-home .guia-confianza h3,
+body.lv-guias-home .guia-confianza p,
+body.lv-guias-home .guia-confianza .card-number {
+  color: #30302e;
+}
+body.lv-guias-home .guia-footer {
+  background: #30302e;
+  color: #fcfcf8;
+  border-top: 0;
+}
+body.lv-guias-home .guia-footer .lv-consent-manage { color: #fcfcf8; }
+body.lv-guias-home .guia-footer a {
+  color: #f2b705;
+}
+
+@media (max-width: 700px) {
+  body.lv-guias-home .guia-hero-hub h1 {
+    box-shadow: 7px 7px 0 #d99b00;
+  }
+}

@@ -121,7 +121,7 @@
     "bebe-habla": {
       kind: "available",
       title: "Habla y lenguaje de 18 a 48 meses",
-      text: "Si dice pocas palabras o no junta frases, empezad por la guía abierta de 18 a 48 meses. El Módulo 1 está disponible: en 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más.",
+      text: "Si dice pocas palabras o no junta frases, empezad por la guía gratis de 18 a 48 meses. El Módulo 1 está abierto: en 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más. El resto se abre con vuestro correo.",
       primaryHref: "/guias/habla-18-48-meses/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/habla-18-48-meses/",
@@ -661,7 +661,7 @@
           html += '<a class="guia-button" href="' + unlockedCtaHref() + '">' + unlockedCtaLabel() + "</a>";
         } else {
           html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
-          html += '<button type="button" class="guia-button guia-button-secondary" data-guia-checkout="' + (data.checkoutSlug || "habla-18-48-meses") + '">Desbloquear guía completa · 29 €</button>';
+          html += '<a class="guia-button guia-button-secondary" href="' + (data.guideHref || "/guias/habla-18-48-meses/") + '#desbloquear">Desbloquear gratis con tu correo</a>';
         }
         html += '<a class="guia-text-link" href="' + contactUrl + '">Si lo preferís, escribidme y lo vemos</a>';
       } else {

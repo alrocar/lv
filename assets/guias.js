@@ -12,7 +12,8 @@
   var MODULE_COUNT = 6;
   var PAID_MODULES = ["modulo-2", "modulo-3", "modulo-4", "modulo-5", "modulo-6", "imprimibles"];
   var OPEN_ARROW_SVG = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
-  var PURCHASE_LABEL = "Desbloquear guía completa · 29 €";
+  var FREE_UNLOCK_LABEL = "Desbloquear gratis con tu correo";
+  var PURCHASE_LABEL = FREE_UNLOCK_LABEL;
   var ADVISORY_SLUG = "asesoria-personalizada";
   var ADVISORY_PATH = "/guias/asesoria-personalizada/";
   var guideEntitled = false;
@@ -654,7 +655,7 @@
       card.querySelectorAll(".guia-tag").forEach(function (tag) {
         var text = String(tag.textContent || "").trim();
         if (text === "Gratis") tag.textContent = "Abierto";
-        if (text === "Incluido en la guía") tag.textContent = "Desbloqueado";
+        if (text === "Incluido en la guía" || text === "Gratis con tu correo") tag.textContent = "Desbloqueado";
       });
     });
   }
@@ -732,6 +733,9 @@
       note.hidden = true;
     });
     magicForms().forEach(function (form) {
+      form.hidden = true;
+    });
+    freeUnlockForms().forEach(function (form) {
       form.hidden = true;
     });
   }
@@ -913,13 +917,14 @@
       .then(function (result) {
         var data = result.data || {};
         if (!isEntitled(data)) {
+          if (guideEntitled) return data;
           if (onGuidePath()) showLockedState();
           return data;
         }
         return applyUnlockedAccess(data).then(function () { return data; });
       })
       .catch(function () {
-        if (onGuidePath()) showLockedState();
+        if (!guideEntitled && onGuidePath()) showLockedState();
         return {};
       });
   }
@@ -978,6 +983,10 @@
     return document.querySelectorAll("[data-guia-magic], [data-lv-magic]");
   }
 
+  function freeUnlockForms() {
+    return document.querySelectorAll("[data-guia-gratis]");
+  }
+
   function statusFor(el) {
     var zone = el.closest("[data-guia-locked], [data-lv-paywall], .guia-wall, .guia-offer, form, section") || document;
     return zone.querySelector("[data-guia-paywall-status], [data-lv-paywall-status]") ||
@@ -1012,13 +1021,13 @@
     });
     document.querySelectorAll("[data-guia-live-href]").forEach(function (link) {
       link.setAttribute("href", link.getAttribute("data-guia-live-href"));
-      link.textContent = link.getAttribute("data-guia-live-label") || PURCHASE_LABEL;
+      link.textContent = link.getAttribute("data-guia-live-label") || FREE_UNLOCK_LABEL;
     });
     checkoutButtons().forEach(function (btn) {
       if (!btn.getAttribute("data-guia-checkout")) {
         btn.setAttribute("data-guia-checkout", PRODUCT_SLUG);
       }
-      btn.textContent = PURCHASE_LABEL;
+      btn.textContent = FREE_UNLOCK_LABEL;
     });
     document.querySelectorAll("[data-guia-aviso-lanzamiento]").forEach(function (note) {
       note.hidden = true;
@@ -1076,7 +1085,7 @@
   function guideCheckoutInfo(slug) {
     if (isAdvisorySlug(slug)) {
       return {
-        title: "Asesoría personalizada con Laura",
+        title: "Asesoría personalizada conmigo",
         art: "/assets/editorial/habla-18-48-apertura.webp"
       };
     }
@@ -1223,18 +1232,8 @@
     var slug = (dialog && dialog.getAttribute("data-guia-pago-slug")) || "";
     var total = document.querySelector("[data-guia-pago-total]");
     var note = document.querySelector("[data-guia-pago-total-nota]");
-    if (isAdvisorySlug(slug)) {
-      if (total) total.textContent = "69 €";
-      if (note) note.textContent = "Asesoría personalizada, IVA incluido · pago único.";
-      return;
-    }
-    var withAdvisory = pagoAdvisoryChecked();
-    if (total) total.textContent = withAdvisory ? "98 €" : "29 €";
-    if (note) {
-      note.textContent = withAdvisory
-        ? "Guía + asesoría personalizada, IVA incluido"
-        : "Solo la guía";
-    }
+    if (total) total.textContent = "69 €";
+    if (note) note.textContent = "Asesoría personalizada, IVA incluido · pago único.";
   }
 
   function fillPagoGuide(slug) {
@@ -1248,9 +1247,7 @@
     var artFigure = document.querySelector(".guia-pago-arte");
     if (title) title.textContent = info.title;
     if (eyebrow) {
-      eyebrow.textContent = advisory
-        ? "ASESORÍA PERSONALIZADA · PAGO ÚNICO"
-        : "ACCESO COMPLETO · PAGO ÚNICO";
+      eyebrow.textContent = "ASESORÍA PERSONALIZADA · PAGO ÚNICO";
     }
     if (art) {
       art.src = info.art;
@@ -1300,17 +1297,17 @@
         '<aside class="guia-pago-resumen">' +
           '<div class="guia-pago-cabecera">' +
             '<div class="guia-pago-cabecera-texto">' +
-              '<p class="guia-pago-ceja" data-guia-pago-ceja>ACCESO COMPLETO · PAGO ÚNICO</p>' +
+              '<p class="guia-pago-ceja" data-guia-pago-ceja>ASESORÍA PERSONALIZADA · PAGO ÚNICO</p>' +
               '<h2 id="guia-pago-titulo" data-guia-pago-titulo></h2>' +
             '</div>' +
             OWL_HTML +
           '</div>' +
           '<figure class="guia-pago-arte"><img data-guia-pago-arte src="" width="1200" height="840" alt="" decoding="async"></figure>' +
-          '<p class="guia-pago-precio"><strong data-guia-pago-total>29 €</strong> <span data-guia-pago-total-nota>Solo la guía</span></p>' +
-          '<label class="guia-pago-asesoria" data-guia-pago-asesoria>' +
+          '<p class="guia-pago-precio"><strong data-guia-pago-total>69 €</strong> <span data-guia-pago-total-nota>Asesoría personalizada, IVA incluido · pago único.</span></p>' +
+          '<label class="guia-pago-asesoria" data-guia-pago-asesoria hidden>' +
             '<input type="checkbox" data-guia-pago-asesoria-check>' +
             '<span>' +
-              '<strong>Añadir asesoría personalizada con Laura (+69 €)</strong>' +
+              '<strong>Añadir asesoría personalizada conmigo (+69 €)</strong>' +
               '<span class="guia-pago-asesoria-copy">Videollamada individual, plan de pautas por escrito y 14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios en casa.</span>' +
             '</span>' +
           '</label>' +
@@ -1332,7 +1329,7 @@
                 '<li><span class="guia-pago-paso-num">3</span><span>Recibes también un enlace de acceso en tu correo para volver cuando quieras.</span></li>' +
               '</ol>' +
               '<div class="guia-pago-autoria">' +
-                '<p>Elaborada por <strong>Laura Vidal Pastor</strong> · Logopeda colegiada n.º 46599 · COLCV (Colegio Oficial de Logopedas de la Comunidad Valenciana)</p>' +
+                '<p>Soy <strong>Laura Vidal Pastor</strong>, logopeda colegiada nº 46599 en el Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)</p>' +
                 '<p>¿Tienes dudas antes o después? Escríbeme a <a href="mailto:laura.vidal.pastor@gmail.com">laura.vidal.pastor@gmail.com</a> o al <a href="tel:+34670713243">670 713 243</a>.</p>' +
               '</div>' +
             '</div>' +
@@ -1342,7 +1339,7 @@
             '<div class="guia-pago-incluye-cuerpo">' +
               '<h3>Qué incluye</h3>' +
               '<ul class="guia-pago-lista">' +
-                '<li>Videollamada personalizada con Laura Vidal Pastor · Núm. Colegiada 46599 · COLCV</li>' +
+                '<li>Videollamada personalizada conmigo · Soy Laura Vidal Pastor · Núm. Colegiada 46599 · COLCV</li>' +
                 '<li>Plan de pautas por escrito para casa</li>' +
                 '<li>14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios</li>' +
               '</ul>' +
@@ -1353,8 +1350,8 @@
                 '<li><span class="guia-pago-paso-num">3</span><span>Durante 14 días puedes escribir para resolver dudas y ajustar las pautas.</span></li>' +
               '</ol>' +
               '<div class="guia-pago-autoria">' +
-                '<p><strong>Laura Vidal Pastor</strong> · Núm. Colegiada 46599 · COLCV</p>' +
-                '<p>Colegio Oficial de Logopedas de la Comunidad Valenciana. Si lo prefieres, escríbeme a <a href="mailto:laura.vidal.pastor@gmail.com">laura.vidal.pastor@gmail.com</a> o al <a href="tel:+34670713243">670 713 243</a>.</p>' +
+                '<p>Soy <strong>Laura Vidal Pastor</strong>, logopeda colegiada nº 46599 en el Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)</p>' +
+                '<p>Si lo prefieres, escríbeme a <a href="mailto:laura.vidal.pastor@gmail.com">laura.vidal.pastor@gmail.com</a> o al <a href="tel:+34670713243">670 713 243</a>.</p>' +
               '</div>' +
             '</div>' +
           '</details>' +
@@ -1568,6 +1565,147 @@
         if (checkoutBusy) return;
         sendGuiaMetric("guia_clic_desbloquear", ADVISORY_SLUG, guiaMetricSource());
         startEmbeddedCheckout(btn);
+      });
+    });
+  }
+
+  var FREE_UNLOCK_COPY = {
+    sending: "Abriendo la guía…",
+    success: "Guía desbloqueada. Os he enviado a vuestro correo el enlace reutilizable y las fichas A4 imprimibles.",
+    invalid: "Revisad el correo: parece incompleto o mal escrito.",
+    rate: "Hay demasiados intentos ahora. Esperad un momento y volved a probar.",
+    network: "No he podido abrir la guía ahora. Probad de nuevo en un momento o escribidme al 670 713 243.",
+    empty: "Escribid el correo con el que queréis abrir la guía."
+  };
+
+  function showEmailTypo(form, suggestion) {
+    var box = form.querySelector("[data-guia-email-typo]");
+    if (!box) return;
+    box.hidden = false;
+    box.innerHTML = "";
+    var text = document.createElement("span");
+    text.textContent = "¿Quisisteis decir ";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "guia-gratis-sugerencia";
+    btn.textContent = suggestion;
+    btn.addEventListener("click", function () {
+      var input = form.querySelector('input[name="email"]');
+      if (input) {
+        input.value = suggestion;
+        input.focus();
+      }
+      box.hidden = true;
+      box.innerHTML = "";
+    });
+    var end = document.createElement("span");
+    end.textContent = "? Pulsad para corregirlo.";
+    box.appendChild(text);
+    box.appendChild(btn);
+    box.appendChild(end);
+  }
+
+  function hideEmailTypo(form) {
+    var box = form.querySelector("[data-guia-email-typo]");
+    if (!box) return;
+    box.hidden = true;
+    box.innerHTML = "";
+  }
+
+  function showFreeUnlockSuccess(email) {
+    var imprimibles = GUIDE_PATH + "imprimibles/";
+    setCompraBanner(
+      "ok",
+      "<p><strong>Guía desbloqueada.</strong> Os he enviado a " +
+        (email || "vuestro correo") +
+        " el enlace reutilizable y las fichas A4 imprimibles. También podéis abrirlas ahora en <a href=\"" +
+        imprimibles +
+        "\">las fichas imprimibles</a>.</p>"
+    );
+  }
+
+  function finishFreeUnlock(email, data) {
+    var session = data && data.authenticated === true
+      ? data
+      : {
+          authenticated: true,
+          email: email,
+          entitlements: [PRODUCT_SLUG]
+        };
+    if (!session.email) session.email = email;
+    if (!entitlementsOf(session).length) session.entitlements = [PRODUCT_SLUG];
+    showFreeUnlockSuccess(emailOf(session) || email);
+    return applyUnlockedAccess(session);
+  }
+
+  function setupFreeUnlock() {
+    freeUnlockForms().forEach(function (form) {
+      if (form.getAttribute("data-lv-gratis-bound") === "true") return;
+      form.setAttribute("data-lv-gratis-bound", "true");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var status = statusFor(form);
+        var emailInput = form.querySelector('input[name="email"]');
+        var websiteInput = form.querySelector('input[name="website"]');
+        var submit = form.querySelector('button[type="submit"]');
+        var email = emailInput ? String(emailInput.value || "").trim() : "";
+        hideEmailTypo(form);
+        if (!email) {
+          setStatus(status, FREE_UNLOCK_COPY.empty);
+          return;
+        }
+        if (submit) submit.disabled = true;
+        setStatus(status, FREE_UNLOCK_COPY.sending);
+        sendGuiaMetric("guia_clic_desbloquear", PRODUCT_SLUG, guiaMetricSource());
+        jsonFetch(GUIDE_API + "/free-unlock", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: email,
+            guide_slug: PRODUCT_SLUG,
+            consent_cadence: true,
+            name: "",
+            source_path: window.location.pathname,
+            website: websiteInput ? String(websiteInput.value || "") : ""
+          })
+        })
+          .then(function (result) {
+            var data = result.data || {};
+            if (submit) submit.disabled = false;
+            if (result.response.status === 200) {
+              setStatus(status, "");
+              return jsonFetch(GUIDE_API + "/me", { credentials: "include" })
+                .then(function (me) {
+                  var session = me.data || {};
+                  if (session.authenticated === true && isEntitled(session)) {
+                    return finishFreeUnlock(email, session);
+                  }
+                  return finishFreeUnlock(email, data);
+                })
+                .catch(function () {
+                  return finishFreeUnlock(email, data);
+                });
+            }
+            if (result.response.status === 400 && data.error === "email_typo" && data.suggestion) {
+              setStatus(status, "Revisad el correo: hay una letra de más o de menos.");
+              showEmailTypo(form, String(data.suggestion));
+              return;
+            }
+            if (result.response.status === 400 && data.error === "invalid_email") {
+              setStatus(status, FREE_UNLOCK_COPY.invalid);
+              return;
+            }
+            if (result.response.status === 429 || data.error === "rate_limited") {
+              setStatus(status, FREE_UNLOCK_COPY.rate);
+              return;
+            }
+            setStatus(status, FREE_UNLOCK_COPY.network);
+          })
+          .catch(function () {
+            if (submit) submit.disabled = false;
+            setStatus(status, FREE_UNLOCK_COPY.network);
+          });
       });
     });
   }
@@ -1850,7 +1988,7 @@
     check.type = "checkbox";
     check.name = "allow_testimonial";
     var checkText = document.createElement("span");
-    checkText.textContent = "Autorizo a Laura a publicar mi comentario de forma anónima como testimonio en la web.";
+    checkText.textContent = "Autorizo a que se publique mi comentario de forma anónima como testimonio en la web.";
     checkWrap.appendChild(check);
     checkWrap.appendChild(checkText);
 
@@ -1921,9 +2059,9 @@
     card.setAttribute("aria-labelledby", "guia-asesoria-title");
     card.innerHTML =
       '<p class="guia-asesoria-ceja">Asesoría personalizada</p>' +
-      '<h2 id="guia-asesoria-title">¿Quieres que Laura revise vuestro caso en directo?</h2>' +
-      '<p class="guia-asesoria-precio">Asesoría personalizada (videollamada + pautas por escrito + 14 días de seguimiento) — 69 €</p>' +
-      '<p>Videollamada individual con Laura Vidal Pastor, logopeda colegiada n.º 46599 del Colegio Oficial de Logopedas de la Comunidad Valenciana (COLCV). Recibiréis un plan de pautas por escrito y 14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios en casa.</p>' +
+      '<h2 id="guia-asesoria-title">¿Quieres que revisemos vuestro caso en directo?</h2>' +
+      '<p class="guia-asesoria-precio">Asesoría personalizada conmigo (videollamada + pautas por escrito + 14 días de seguimiento) — 69 €</p>' +
+      '<p>Videollamada individual conmigo. Soy Laura Vidal Pastor, logopeda colegiada nº 46599 en el Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV). Os enviaré un plan de pautas por escrito y 14 días de seguimiento por correo para resolver dudas y ajustar los ejercicios en casa.</p>' +
       '<button type="button" class="guia-button" data-guia-asesoria-checkout="1">Pedir asesoría personalizada · 69 €</button>';
 
     var host = advisoryOfferHost();
@@ -2075,6 +2213,7 @@
     if (!onGuiasPath()) return Promise.resolve();
     setupCheckout();
     setupMagicLink();
+    setupFreeUnlock();
 
     if (isAdvisoryPage()) return setupAdvisoryAccess();
 
@@ -2095,7 +2234,10 @@
 
   ready(function () {
     bindGuideContext();
-    document.addEventListener("lv-guia-selector-painted", setupCheckout);
+    document.addEventListener("lv-guia-selector-painted", function () {
+      setupCheckout();
+      setupFreeUnlock();
+    });
     setupCatalogHash();
     setupTriage();
     setupDrawer();
