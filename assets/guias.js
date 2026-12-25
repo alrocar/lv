@@ -836,20 +836,25 @@
     return banner;
   }
 
+  function purchaseReturnFlag(params) {
+    var query = params || new URLSearchParams(window.location.search);
+    if (query.get("compra") === "ok" || query.get("checkout") === "ok") return "ok";
+    if (query.get("compra") === "cancelada" || query.get("checkout") === "cancelada") return "cancelada";
+    return "";
+  }
+
   function showPurchaseBanners() {
-    var params = new URLSearchParams(window.location.search);
-    var compra = params.get("compra");
-    if (!compra) return;
-    if (compra === "ok") {
+    var flag = purchaseReturnFlag();
+    if (flag === "ok") {
       setCompraBanner("ok", CLAIM_COPY.already);
-    } else if (compra === "cancelada") {
+    } else if (flag === "cancelada") {
       setCompraBanner("cancel", "<p>El pago se ha cancelado. Podéis volver a desbloquear la guía cuando queráis, sin prisa.</p>");
     }
   }
 
   function checkoutSessionIdFromUrl() {
     var params = new URLSearchParams(window.location.search);
-    if (params.get("compra") !== "ok") return "";
+    if (purchaseReturnFlag(params) !== "ok") return "";
     var sessionId = String(params.get("session_id") || "").trim();
     return CLAIM_SESSION_RE.test(sessionId) ? sessionId : "";
   }
@@ -1000,39 +1005,379 @@
     });
   }
 
+  var GUIDE_CHECKOUT = {
+    "habla-18-48-meses": {
+      title: "Habla y lenguaje de 18 a 48 meses",
+      art: "/assets/editorial/habla-18-48-apertura.webp"
+    },
+    "rotacismo-sonidos-dificiles": {
+      title: "Rotacismo y sonidos difíciles",
+      art: "/assets/editorial/g2-apertura.webp"
+    },
+    "deglucion-atipica-respiracion-oral": {
+      title: "Deglución atípica y respiración oral",
+      art: "/assets/editorial/g3-apertura.webp"
+    },
+    "tartamudez": {
+      title: "Tartamudez en infancia y adultos",
+      art: "/assets/editorial/g4-apertura.webp"
+    },
+    "dislexia-lectoescritura": {
+      title: "Dislexia y lectoescritura en casa y en el colegio",
+      art: "/assets/editorial/g5-apertura.webp"
+    },
+    "familiares-ictus-afasia-disfagia": {
+      title: "Guía para familiares tras un ictus: afasia, disartria y disfagia",
+      art: "/assets/editorial/g6-apertura.webp"
+    }
+  };
+  var STRIPE_JS_SRC = "https://js.stripe.com/v3/";
+  var CHECKOUT_FAIL = "No he podido abrir el pago ahora. Prueba de nuevo en un momento o escríbeme al 670 713 243.";
+  var CHECKOUT_WAIT = "Preparando el pago…";
+  var PADLOCK_SVG = '<svg class="guia-pago-candado" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3.2" y="8" width="11.6" height="7.2" stroke="currentColor" stroke-width="1.4"/><path d="M6 8V5.8a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="1.4"/></svg>';
+  var embeddedCheckout = null;
+  var checkoutTrigger = null;
+  var checkoutBusy = false;
+  var checkoutToken = 0;
+  var stripeLoader = null;
+  var pagoScrollY = 0;
+
+  function guideCheckoutInfo(slug) {
+    return GUIDE_CHECKOUT[slug] || {
+      title: "Guía práctica",
+      art: "/assets/editorial/habla-18-48-apertura.webp"
+    };
+  }
+
+  function checkoutPayload(slug, embedded) {
+    var payload = { slug: slug, product_slug: slug };
+    if (embedded) payload.ui_mode = "embedded";
+    return payload;
+  }
+
+  function requestCheckout(slug, embedded) {
+    return jsonFetch(GUIDE_API + "/checkout", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(checkoutPayload(slug, embedded))
+    });
+  }
+
+  function loadStripeJs() {
+    if (window.Stripe) return Promise.resolve(window.Stripe);
+    if (stripeLoader) return stripeLoader;
+    stripeLoader = new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + STRIPE_JS_SRC + '"]');
+      function readyStripe() {
+        if (window.Stripe) resolve(window.Stripe);
+        else reject(new Error("stripe"));
+      }
+      if (existing) {
+        existing.addEventListener("load", readyStripe);
+        existing.addEventListener("error", function () { reject(new Error("stripe")); });
+        if (window.Stripe) readyStripe();
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = STRIPE_JS_SRC;
+      script.async = true;
+      script.onload = readyStripe;
+      script.onerror = function () { reject(new Error("stripe")); };
+      document.head.appendChild(script);
+    }).catch(function (err) {
+      stripeLoader = null;
+      throw err;
+    });
+    return stripeLoader;
+  }
+
+  function destroyEmbeddedCheckout() {
+    var checkout = embeddedCheckout;
+    if (checkout && typeof checkout.destroy === "function") {
+      try { checkout.destroy(); } catch (_) {}
+    }
+    embeddedCheckout = null;
+    var mount = document.querySelector("[data-guia-pago-mount]");
+    if (mount) mount.innerHTML = "";
+  }
+
+  function pagoDialog() {
+    return document.querySelector("[data-guia-pago]");
+  }
+
+  function pagoFocusables(dialog) {
+    return Array.prototype.slice.call(dialog.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+    )).filter(function (el) {
+      if (el.hasAttribute("hidden") || el.getAttribute("aria-hidden") === "true") return false;
+      var style = window.getComputedStyle(el);
+      return style.display !== "none" && style.visibility !== "hidden";
+    });
+  }
+
+  function lockPagoScroll(lock) {
+    if (lock) {
+      pagoScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.overflow = "hidden";
+      document.body.classList.add("guia-pago-abierto");
+    } else {
+      document.body.style.overflow = "";
+      document.body.classList.remove("guia-pago-abierto");
+      window.scrollTo(0, pagoScrollY);
+    }
+  }
+
+  function setPagoStatus(message) {
+    var status = document.querySelector("[data-guia-pago-estado]");
+    if (!status) return;
+    status.hidden = !message;
+    status.textContent = message || "";
+  }
+
+  function setPagoLoading(visible) {
+    var loading = document.querySelector("[data-guia-pago-carga]");
+    var mount = document.querySelector("[data-guia-pago-mount]");
+    if (loading) loading.hidden = !visible;
+    if (mount) mount.hidden = visible;
+  }
+
+  function fillPagoGuide(slug) {
+    var info = guideCheckoutInfo(slug);
+    var title = document.querySelector("[data-guia-pago-titulo]");
+    var art = document.querySelector("[data-guia-pago-arte]");
+    if (title) title.textContent = info.title;
+    if (art) {
+      art.src = info.art;
+      art.alt = "";
+    }
+    var dialog = pagoDialog();
+    if (dialog) dialog.setAttribute("data-guia-pago-slug", slug);
+  }
+
+  function ensurePagoDialog() {
+    var existing = pagoDialog();
+    if (existing) return existing;
+
+    var root = document.createElement("div");
+    root.className = "guia-pago";
+    root.setAttribute("data-guia-pago", "");
+    root.hidden = true;
+
+    var backdrop = document.createElement("div");
+    backdrop.className = "guia-pago-fondo";
+    backdrop.setAttribute("data-guia-pago-cerrar", "");
+
+    var dialog = document.createElement("div");
+    dialog.className = "guia-pago-dialogo";
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-labelledby", "guia-pago-titulo");
+    dialog.setAttribute("tabindex", "-1");
+
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "guia-pago-cerrar";
+    close.setAttribute("data-guia-pago-cerrar", "");
+    close.setAttribute("aria-label", "Cerrar");
+    close.innerHTML = '<span aria-hidden="true">×</span>';
+
+    dialog.innerHTML =
+      '<div class="guia-pago-grid">' +
+        '<aside class="guia-pago-resumen">' +
+          '<p class="guia-pago-ceja">ACCESO COMPLETO · PAGO ÚNICO</p>' +
+          '<h2 id="guia-pago-titulo" data-guia-pago-titulo></h2>' +
+          '<figure class="guia-pago-arte"><img data-guia-pago-arte src="" width="1200" height="840" alt="" decoding="async"></figure>' +
+          '<p class="guia-pago-precio"><strong>29 €</strong> <span>IVA incluido · pago único, sin suscripciones ni renovaciones.</span></p>' +
+          '<details class="guia-pago-incluye" open>' +
+            '<summary>Ver todo lo que incluye esta guía</summary>' +
+            '<div class="guia-pago-incluye-cuerpo">' +
+              '<h3>Qué desbloqueas al instante</h3>' +
+              '<ul class="guia-pago-lista">' +
+                '<li>Los 6 módulos completos paso a paso (sin vídeos largos ni relleno)</li>' +
+                '<li>Guiones literales de diálogo y qué hacer / qué evitar en casa</li>' +
+                '<li>Hojas imprimibles en A4 listas para la nevera y el día a día</li>' +
+                '<li>Resumen final en una página y bibliografía clínica real</li>' +
+                '<li>Acceso permanente desde cualquier dispositivo (con enlace a tu correo)</li>' +
+              '</ul>' +
+              '<h3>Cómo funciona tras pagar</h3>' +
+              '<ol class="guia-pago-pasos">' +
+                '<li><span class="guia-pago-paso-num">1</span><span>Confirmas el pago (tarjeta, Apple Pay, Google Pay, Link o Bizum en España).</span></li>' +
+                '<li><span class="guia-pago-paso-num">2</span><span>La guía se desbloquea automáticamente en esta misma pantalla.</span></li>' +
+                '<li><span class="guia-pago-paso-num">3</span><span>Recibes también un enlace de acceso en tu correo para volver cuando quieras.</span></li>' +
+              '</ol>' +
+              '<div class="guia-pago-autoria">' +
+                '<p>Elaborada por <strong>Laura Vidal Pastor</strong> · Logopeda colegiada n.º 46599 (Valencia)</p>' +
+                '<p>¿Tienes dudas antes o después? Escríbeme a <a href="mailto:laura.vidal.pastor@gmail.com">laura.vidal.pastor@gmail.com</a> o al <a href="tel:+34670713243">670 713 243</a>.</p>' +
+              '</div>' +
+            '</div>' +
+          '</details>' +
+        '</aside>' +
+        '<section class="guia-pago-pasarela" aria-labelledby="guia-pago-pasarela-titulo">' +
+          '<p class="guia-pago-confianza" id="guia-pago-pasarela-titulo">' + PADLOCK_SVG + '<span><strong>Pago seguro cifrado por Stripe</strong> · Tus datos bancarios nunca pasan por esta web.</span></p>' +
+          '<div class="guia-pago-carga" data-guia-pago-carga>' +
+            '<p>Preparando la pasarela segura…</p>' +
+            '<div class="guia-pago-esqueleto" aria-hidden="true"><span></span><span></span><span></span></div>' +
+          '</div>' +
+          '<div class="guia-pago-mount" data-guia-pago-mount hidden></div>' +
+          '<p class="guia-pago-nota">¿Tienes un código promocional? Puedes aplicarlo directamente en el resumen del pago.</p>' +
+          '<p class="guia-pago-nota">Tarjeta, Apple Pay, Google Pay, Link y Bizum en España.</p>' +
+          '<p class="guia-pago-estado" data-guia-pago-estado hidden role="status" aria-live="polite"></p>' +
+        '</section>' +
+      '</div>';
+
+    dialog.insertBefore(close, dialog.firstChild);
+    root.appendChild(backdrop);
+    root.appendChild(dialog);
+    document.body.appendChild(root);
+
+    root.addEventListener("click", function (event) {
+      if (event.target && event.target.closest("[data-guia-pago-cerrar]")) closePagoDialog();
+    });
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab") return;
+      var items = pagoFocusables(dialog);
+      if (!items.length) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    return root;
+  }
+
+  function openPagoDialog(slug, trigger) {
+    var root = ensurePagoDialog();
+    checkoutTrigger = trigger || document.activeElement;
+    fillPagoGuide(slug);
+    setPagoStatus("");
+    setPagoLoading(true);
+    destroyEmbeddedCheckout();
+    root.hidden = false;
+    lockPagoScroll(true);
+    var close = root.querySelector(".guia-pago-cerrar");
+    if (close) close.focus();
+    else root.querySelector(".guia-pago-dialogo").focus();
+  }
+
+  function closePagoDialog() {
+    var root = pagoDialog();
+    checkoutToken += 1;
+    checkoutBusy = false;
+    destroyEmbeddedCheckout();
+    if (root) root.hidden = true;
+    lockPagoScroll(false);
+    if (checkoutTrigger && typeof checkoutTrigger.focus === "function") {
+      checkoutTrigger.disabled = false;
+      checkoutTrigger.focus();
+    }
+    checkoutTrigger = null;
+  }
+
+  function failCheckout(btn, status, message) {
+    checkoutBusy = false;
+    if (btn) btn.disabled = false;
+    setStatus(status, message || CHECKOUT_FAIL);
+    var root = pagoDialog();
+    if (root && !root.hidden) {
+      setPagoLoading(false);
+      setPagoStatus(message || CHECKOUT_FAIL);
+    }
+  }
+
+  function startHostedCheckout(slug, btn, status) {
+    setStatus(status, CHECKOUT_WAIT);
+    setPagoStatus("Te llevo a la pasarela segura…");
+    return requestCheckout(slug, false).then(function (result) {
+      var data = result.data || {};
+      if (result.response.ok && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      if (result.response.status === 503) {
+        failCheckout(btn, status, data.message || "El pago con tarjeta se está terminando de activar. Si tienes acceso de prueba, entra con tu correo.");
+        return;
+      }
+      failCheckout(btn, status, data.message || CHECKOUT_FAIL);
+    }).catch(function () {
+      failCheckout(btn, status, CHECKOUT_FAIL);
+    });
+  }
+
+  function mountEmbeddedCheckout(publishableKey, clientSecret, token) {
+    return loadStripeJs().then(function (StripeCtor) {
+      if (token !== checkoutToken) return;
+      var stripe = StripeCtor(publishableKey);
+      return stripe.initEmbeddedCheckout({ clientSecret: clientSecret }).then(function (checkout) {
+        if (token !== checkoutToken) {
+          if (checkout && typeof checkout.destroy === "function") checkout.destroy();
+          return;
+        }
+        embeddedCheckout = checkout;
+        setPagoLoading(false);
+        checkout.mount("[data-guia-pago-mount]");
+      });
+    });
+  }
+
+  function startEmbeddedCheckout(btn) {
+    var slug = checkoutSlug(btn);
+    var status = statusFor(btn);
+    var token = checkoutToken + 1;
+    checkoutToken = token;
+    checkoutBusy = true;
+    btn.disabled = true;
+    setStatus(status, CHECKOUT_WAIT);
+    openPagoDialog(slug, btn);
+
+    requestCheckout(slug, true).then(function (result) {
+      if (token !== checkoutToken) return;
+      var data = result.data || {};
+      if (result.response.ok && data.client_secret && data.publishable_key) {
+        return mountEmbeddedCheckout(data.publishable_key, data.client_secret, token).catch(function () {
+          if (token !== checkoutToken) return;
+          return startHostedCheckout(slug, btn, status);
+        });
+      }
+      return startHostedCheckout(slug, btn, status);
+    }).catch(function () {
+      if (token !== checkoutToken) return;
+      return startHostedCheckout(slug, btn, status);
+    });
+  }
+
+  function setupCheckoutDialogKeys() {
+    if (document.documentElement.getAttribute("data-guia-pago-keys") === "true") return;
+    document.documentElement.setAttribute("data-guia-pago-keys", "true");
+    document.addEventListener("keydown", function (event) {
+      var root = pagoDialog();
+      if (!root || root.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePagoDialog();
+      }
+    });
+  }
+
   function setupCheckout() {
     applyCheckoutMode();
+    setupCheckoutDialogKeys();
     checkoutButtons().forEach(function (btn) {
       if (btn.getAttribute("data-lv-checkout-bound") === "true") return;
       btn.setAttribute("data-lv-checkout-bound", "true");
       btn.addEventListener("click", function () {
+        if (checkoutBusy) return;
         sendGuiaMetric("guia_clic_desbloquear", checkoutSlug(btn), guiaMetricSource());
-        var status = statusFor(btn);
-        btn.disabled = true;
-        setStatus(status, "Preparando el pago…");
-        jsonFetch(GUIDE_API + "/checkout", {
-          method: "POST",
-          credentials: "include",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ product_slug: checkoutSlug(btn) })
-        })
-          .then(function (result) {
-            var data = result.data || {};
-            if (result.response.ok && data.url) {
-              window.location.href = data.url;
-              return;
-            }
-            btn.disabled = false;
-            if (result.response.status === 503) {
-              setStatus(status, data.message || "El pago con tarjeta se está terminando de activar. Si tienes acceso de prueba, entra con tu correo.");
-              return;
-            }
-            setStatus(status, data.message || "No he podido abrir el pago ahora. Prueba de nuevo en un momento o escríbeme al 670 713 243.");
-          })
-          .catch(function () {
-            btn.disabled = false;
-            setStatus(status, "No he podido abrir el pago ahora. Prueba de nuevo en un momento o escríbeme al 670 713 243.");
-          });
+        startEmbeddedCheckout(btn);
       });
     });
   }
@@ -1440,7 +1785,7 @@
     showPurchaseBanners();
     return loadGuideAccessFromMe().then(function (data) {
       var params = new URLSearchParams(window.location.search);
-      if (params.get("compra") === "ok" && isEntitled(data)) {
+      if (purchaseReturnFlag(params) === "ok" && isEntitled(data)) {
         setCompraBanner("ok", CLAIM_COPY.success);
       }
     });

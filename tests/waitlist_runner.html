@@ -84,7 +84,7 @@
     }
     var calls = watchCheckout(doc);
     btn.click();
-    await wait(400);
+    await wait(800);
     var checkoutCall = calls.filter(function (call) {
       return call.url.indexOf("/api/guias/checkout") !== -1;
     })[0];
@@ -129,7 +129,7 @@
     if (!doc.querySelector("[data-guia-magic]")) fail("Módulo 2: falta el acceso con el correo");
     var calls = watchCheckout(doc);
     btn.click();
-    await wait(400);
+    await wait(800);
     var checkoutCall = calls.filter(function (call) {
       return call.url.indexOf("/api/guias/checkout") !== -1;
     })[0];
@@ -175,7 +175,7 @@
     }
     var calls = watchCheckout(doc);
     btn.click();
-    await wait(400);
+    await wait(800);
     var checkoutCall = calls.filter(function (call) {
       return call.url.indexOf("/api/guias/checkout") !== -1;
     })[0];

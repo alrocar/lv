@@ -138,15 +138,16 @@ function dumpDom(chrome, url, budget) {
   });
 }
 
-async function runMode(mode, page, budget) {
+async function runMode(mode, page, budget, retorno) {
   const chrome = chromeBin();
   assert.ok(chrome, 'Hace falta Chrome para comprobar la activación tras el pago');
   const { server, state } = await serve(mode);
   try {
     const port = server.address().port;
+    const flag = retorno ? `&retorno=${retorno}` : '';
     const stdout = await dumpDom(
       chrome,
-      `http://127.0.0.1:${port}/tests/claim_checkout_runner.html?mode=${mode}&page=${page}`,
+      `http://127.0.0.1:${port}/tests/claim_checkout_runner.html?mode=${mode}&page=${page}${flag}`,
       budget
     );
     assert.ok(state.claims.length, `${mode}: no se llamó a claim-checkout`);
@@ -170,6 +171,8 @@ test('claim-checkout client posts the session with credentials and Spanish copy'
   assert.match(script, /payment_pending|status === 202/);
   assert.match(script, /CLAIM_RETRY_MS = 1500/);
   assert.match(script, /CLAIM_MAX_ATTEMPTS = 10/);
+  assert.match(script, /query\.get\("compra"\) === "ok" \|\| query\.get\("checkout"\) === "ok"/);
+  assert.match(script, /purchaseReturnFlag/);
   [
     'Activando tu acceso a la guía…',
     'Tu guía ya está desbloqueada.',
@@ -191,6 +194,10 @@ test('claim-checkout client posts the session with credentials and Spanish copy'
 
 test('returning checkout session claims access and unlocks the guide', async () => {
   await runMode('success', 'landing', 12000);
+});
+
+test('returning embedded checkout=ok session claims access and unlocks the guide', async () => {
+  await runMode('success', 'landing', 12000, 'checkout');
 });
 
 test('pending payment retries until the claim succeeds', async () => {

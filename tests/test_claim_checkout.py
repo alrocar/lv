@@ -122,14 +122,15 @@ class ClaimCheckoutTests(unittest.TestCase):
             stdout = exc.stdout or ""
             return stdout.decode("utf-8", "replace") if isinstance(stdout, bytes) else stdout
 
-    def _run_mode(self, mode, page="landing", timeout=40, budget=12000):
+    def _run_mode(self, mode, page="landing", timeout=40, budget=12000, retorno=""):
         chrome = self._chrome()
         server, state = self._serve(mode)
         try:
             port = server.server_address[1]
+            flag = f"&retorno={retorno}" if retorno else ""
             stdout = self._dump(
                 chrome,
-                f"http://127.0.0.1:{port}/tests/claim_checkout_runner.html?mode={mode}&page={page}",
+                f"http://127.0.0.1:{port}/tests/claim_checkout_runner.html?mode={mode}&page={page}{flag}",
                 timeout=timeout,
                 budget=budget,
             )
@@ -147,6 +148,9 @@ class ClaimCheckoutTests(unittest.TestCase):
 
     def test_success_claims_session_and_unlocks_landing(self):
         self._run_mode("success", "landing")
+
+    def test_success_claims_embedded_checkout_return(self):
+        self._run_mode("success", "landing", retorno="checkout")
 
     def test_success_loads_protected_module_without_refresh(self):
         state = self._run_mode("success", "modulo")

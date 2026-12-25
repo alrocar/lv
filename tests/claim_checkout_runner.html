@@ -15,11 +15,12 @@
   var mode = params.get("mode") || "success";
   var page = params.get("page") || "landing";
   var sessionId = "cs_live_claimTest01";
+  var retorno = params.get("retorno") === "checkout" ? "checkout" : "compra";
   var frame = document.getElementById("page");
   var path = page === "modulo"
     ? "/guias/habla-18-48-meses/modulo-2/"
     : "/guias/habla-18-48-meses/";
-  frame.src = path + "?compra=ok&session_id=" + encodeURIComponent(sessionId);
+  frame.src = path + "?" + retorno + "=ok&session_id=" + encodeURIComponent(sessionId);
 
   function fail(message) { failures.push(message); }
   function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
@@ -64,7 +65,7 @@
     var href = "";
     try { href = String((win && win.location.href) || ""); } catch (_) {}
     if (href.indexOf("session_id=") !== -1) fail("El session_id sigue en la barra: " + href);
-    if (href.indexOf("compra=ok") === -1) fail("Se perdió compra=ok: " + href);
+    if (href.indexOf(retorno + "=ok") === -1) fail("Se perdió " + retorno + "=ok: " + href);
 
     var text = bannerText(doc);
     if (text.indexOf("mágico") !== -1 || text.indexOf("Stripe") !== -1 || text.indexOf("email") !== -1) {

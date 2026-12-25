@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: '24'
       - name: Test measurement privacy policy
-        run: node --test tests/test_measurement_policy.cjs tests/test_measurement.cjs tests/test_guias_opinion.cjs tests/test_claim_checkout.cjs
+        run: node --test tests/test_measurement_policy.cjs tests/test_measurement.cjs tests/test_guias_opinion.cjs tests/test_claim_checkout.cjs tests/test_embedded_checkout.cjs
       - name: Test preview build
         run: python -m unittest discover -s tests -v
       - name: Build non-indexable preview
