@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>claim-checkout-runner</title>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="page" title="guia"></iframe>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var failures = [];
+  var params = new URLSearchParams(location.search);
+  var mode = params.get("mode") || "success";
+  var page = params.get("page") || "landing";
+  var sessionId = "cs_live_claimTest01";
+  var frame = document.getElementById("page");
+  var path = page === "modulo"
+    ? "/guias/habla-18-48-meses/modulo-2/"
+    : "/guias/habla-18-48-meses/";
+  frame.src = path + "?compra=ok&session_id=" + encodeURIComponent(sessionId);
+
+  function fail(message) { failures.push(message); }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  async function readyDoc() {
+    if (!frame.contentDocument || frame.contentDocument.readyState !== "complete") {
+      await new Promise(function (resolve) { frame.addEventListener("load", resolve, { once: true }); });
+    }
+    var started = Date.now();
+    var limit = mode === "timeout" ? 22000 : 8000;
+    while (Date.now() - started < limit) {
+      var doc = frame.contentDocument;
+      var win = frame.contentWindow;
+      if (doc && win && doc.readyState === "complete") {
+        var banner = doc.querySelector("[data-lv-compra-banner], .guia-compra-banner");
+        var text = banner ? String(banner.textContent || "") : "";
+        var href = "";
+        try { href = String(win.location.href || ""); } catch (_) {}
+        var stripped = href.indexOf("session_id=") === -1;
+        if (mode === "success" || mode === "retry" || mode === "claimed-in") {
+          if (stripped && text.indexOf("Tu guía ya está desbloqueada.") !== -1 && doc.querySelector("[data-lv-access-bar]")) {
+            return doc;
+          }
+        } else if (stripped && banner && !banner.hidden && text.indexOf("Activando tu acceso") === -1) {
+          return doc;
+        }
+      }
+      await wait(50);
+    }
+    fail("No terminó el modo " + mode);
+    return frame.contentDocument;
+  }
+
+  function bannerText(doc) {
+    var banner = doc.querySelector("[data-lv-compra-banner], .guia-compra-banner");
+    return banner ? String(banner.textContent || "") : "";
+  }
+
+  async function run() {
+    var doc = await readyDoc();
+    var win = frame.contentWindow;
+    var href = "";
+    try { href = String((win && win.location.href) || ""); } catch (_) {}
+    if (href.indexOf("session_id=") !== -1) fail("El session_id sigue en la barra: " + href);
+    if (href.indexOf("compra=ok") === -1) fail("Se perdió compra=ok: " + href);
+
+    var text = bannerText(doc);
+    if (text.indexOf("mágico") !== -1 || text.indexOf("Stripe") !== -1 || text.indexOf("email") !== -1) {
+      fail("El aviso visible tiene anglicismos: " + text);
+    }
+
+    if (mode === "success" || mode === "retry" || mode === "claimed-in") {
+      if (text.indexOf("Tu guía ya está desbloqueada.") === -1) fail("Falta la confirmación de desbloqueo: " + text);
+      if (text.indexOf("enlace de acceso") === -1) fail("Falta el enlace de acceso en la confirmación");
+      if (!doc.querySelector("[data-lv-access-bar]")) fail("No se aplicó la interfaz desbloqueada");
+      var locked = doc.querySelector("[data-guia-checkout]");
+      if (locked && !locked.hidden) fail("Sigue visible el botón de compra");
+      if (page === "modulo") {
+        var wall = doc.querySelector("[data-guia-wall], .guia-wall");
+        var unlocked = doc.getElementById("lv-unlocked-content");
+        if (wall && !wall.hidden) fail("El módulo de pago sigue bloqueado");
+        if (!unlocked || unlocked.hidden) fail("No se cargó el contenido protegido");
+        if (String(unlocked && unlocked.textContent || "").indexOf("Contenido de prueba del módulo.") === -1) {
+          fail("El contenido protegido no aparece");
+        }
+      }
+    } else if (mode === "claimed-out") {
+      if (text.indexOf("El acceso ya está activado.") === -1) fail("Falta el aviso de acceso ya activado: " + text);
+      if (text.indexOf("enlace") === -1) fail("El aviso no apunta al correo");
+      if (doc.querySelector("[data-lv-access-bar]")) fail("No debía desbloquear sin sesión");
+      var form = doc.querySelector("[data-guia-magic]");
+      if (!form || form.hidden) fail("El formulario de enlace de acceso debe seguir disponible");
+    } else {
+      if (text.indexOf("correo") === -1) fail("El aviso de respaldo no apunta al correo: " + text);
+      if (doc.querySelector("[data-lv-access-bar]")) fail("No debía desbloquear en el modo " + mode);
+      var magic = doc.querySelector("[data-guia-magic]");
+      if (magic && magic.hidden) fail("El formulario de enlace de acceso debe seguir disponible");
+    }
+  }
+
+  Promise.resolve()
+    .then(run)
+    .then(function () {
+      out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";
+      document.title = failures.length ? "FAIL" : "PASS";
+    })
+    .catch(function (err) {
+      out.textContent = "FAIL\n" + (err && err.stack ? err.stack : err);
+      document.title = "FAIL";
+    });
+})();
+</script>
+</body>
+</html>
