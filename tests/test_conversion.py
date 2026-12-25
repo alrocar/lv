@@ -47,9 +47,11 @@ class ConversionTests(unittest.TestCase):
 
     def test_homepage_keeps_local_h1_and_elevates_online(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Soy logopeda en La Pobla de Vallbona.", home)
+        self.assertIn("Logopeda en La Pobla de Vallbona.", home)
+        self.assertNotIn("Soy logopeda en La Pobla de Vallbona.", home)
         self.assertNotIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
-        self.assertIn("Soy Laura Vidal Pastor. Presencial en consulta y por videollamada.", home)
+        self.assertIn("Soy Laura Vidal Pastor. Atiendo en consulta a familias de La Pobla de Vallbona, L’Eliana y San Antonio de Benagéber, y también por videollamada.", home)
+        self.assertIn("Colegiada 46599 · Consulta y videollamada", home)
         self.assertIn('class="lv-hero-card"', home)
         self.assertIn("Guías prácticas", home)
         self.assertIn('href="#home-selector-title"', home)
@@ -72,6 +74,7 @@ class ConversionTests(unittest.TestCase):
             "Valencia",
         ]:
             self.assertIn(place, home)
+        self.assertIn("junto a L’Eliana y San Antonio de Benagéber", home)
         self.assertNotIn("cerca de La Eliana", home)
         self.assertNotIn("cerca de L’Eliana", home)
         self.assertIn("Carrer de les Penyes", home)
