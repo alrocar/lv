@@ -47,8 +47,16 @@ class ConversionTests(unittest.TestCase):
 
     def test_homepage_keeps_local_h1_and_elevates_online(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
-        self.assertIn("Consulta presencial en La Pobla de Vallbona y sesiones por videollamada.", home)
+        self.assertIn("Soy logopeda en La Pobla de Vallbona.", home)
+        self.assertNotIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
+        self.assertIn("Soy Laura Vidal Pastor. Presencial en consulta y por videollamada.", home)
+        self.assertIn('class="lv-hero-card"', home)
+        self.assertIn("Guías prácticas", home)
+        self.assertIn('href="#home-selector-title"', home)
+        self.assertIn("<details", home)
+        self.assertIn("Pueblos y urbanizaciones desde donde vienen a consulta", home)
+        self.assertIn("Cómo funciona la primera llamada y las sesiones", home)
+        self.assertIn("Más sobre mi experiencia clínica", home)
         self.assertNotIn("lv-modality-choice", home)
         self.assertNotIn("Logopedia online desde cualquier lugar", home)
         self.assertIn("Presencial en La Pobla de Vallbona", home)

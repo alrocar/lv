@@ -84,9 +84,12 @@ class PortadaSelectorTests(unittest.TestCase):
     def test_homepage_hero_keeps_one_modality_line_and_ctas(self):
         home = HOME.read_text(encoding="utf-8")
         self.assertIn(
-            "Consulta presencial en La Pobla de Vallbona y sesiones por videollamada.",
+            "Soy Laura Vidal Pastor. Presencial en consulta y por videollamada.",
             home,
         )
+        self.assertIn('class="lv-hero-card"', home)
+        self.assertIn("Soy logopeda en La Pobla de Vallbona.", home)
+        self.assertNotIn("Soy logopeda en La Pobla de Vallbona (Valencia).", home)
         self.assertNotIn('class="lv-modality-choice"', home)
         self.assertIn("Escríbeme por WhatsApp", home)
         self.assertIn("Prefiero llamar", home)

@@ -4,8 +4,20 @@
 .lv-trust-inner a{color:#f2b705;text-underline-offset:3px}
 .lv-trust-inner span{color:#fcfcf8}
 .option-identity .hero{min-height:0;padding-block:28px 36px;align-items:start}
-.option-identity .hero h1{margin-bottom:28px}
-.lv-hero-modality{margin:0 0 14px;max-width:36rem;font:400 16px/1.5 Arial,Helvetica,sans-serif;color:#30302e}
+.option-identity .hero h1{margin-bottom:calc(var(--long-shadow) + 36px)}
+.lv-hero-card{background:#fcfcf8;border:2px solid #30302e;border-radius:0;padding:16px 18px 18px;max-width:28rem;margin:0 0 18px}
+.lv-hero-card .card-number{display:inline-block;border-bottom:7px solid #d99b00;padding-bottom:9px;align-self:flex-start;margin:0 0 12px}
+.lv-hero-card p{margin:0;font:400 16px/1.5 Arial,Helvetica,sans-serif;color:#30302e}
+.lv-home-more{padding-block:28px 8px}
+.lv-home-more h2{margin-bottom:16px}
+.lv-home-fold{border:2px solid #30302e;border-radius:0;background:#fcfcf8;margin:0 0 12px}
+.lv-home-fold summary{cursor:pointer;padding:14px 16px;font:700 15px/1.4 'Work Sans','LV Work Sans',Arial,sans-serif;color:#30302e;list-style:none}
+.lv-home-fold summary::-webkit-details-marker{display:none}
+.lv-home-fold summary::after{content:'+';float:right;color:#d99b00;font-weight:700}
+.lv-home-fold[open] summary{border-bottom:7px solid #d99b00;padding-bottom:9px}
+.lv-home-fold[open] summary::after{content:'–'}
+.lv-home-fold p{margin:0;padding:14px 16px 4px;font:400 15px/1.6 Arial,Helvetica,sans-serif;color:#30302e}
+.lv-home-fold p:last-child{padding-bottom:16px}
 .lv-clinic-photos{padding-block:56px}
 .lv-clinic-photos h2{margin-bottom:12px}
 .lv-clinic-lead{max-width:42rem;margin-bottom:24px}
@@ -74,7 +86,7 @@
   .option-identity .service-grid{grid-template-columns:1fr}
   .option-identity .service-card,.option-identity .service-card:nth-child(2n){border-right:0;border-bottom:2px solid #30302e}
   .option-identity .service-card:last-child{border-bottom:0}
-  .option-identity .hero h1{margin-bottom:22px}
+  .option-identity .hero h1{margin-bottom:calc(var(--long-shadow) + 28px)}
 }
 @media(max-width:768px){
   html{scroll-padding-bottom:120px}
