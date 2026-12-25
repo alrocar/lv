@@ -6,7 +6,7 @@ import unittest
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = {"cdn-cgi/l/email-protection/index.html", "tests/selector_edit_runner.html", "tests/waitlist_runner.html"}
+SKIP = {"cdn-cgi/l/email-protection/index.html", "tests/selector_edit_runner.html", "tests/waitlist_runner.html", "tests/opinion_runner.html"}
 INTERNAL_HOSTS = {"logopedavalencia.com", "www.logopedavalencia.com"}
 
 
