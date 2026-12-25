@@ -62,7 +62,9 @@
 .lv-contact-triage{display:grid;gap:12px;margin:0 0 8px;text-align:left}
 .lv-contact-triage[hidden],.lv-triage-step[hidden],.lv-triage-symptoms[hidden],.lv-triage-progress[hidden],.lv-triage-summary[hidden]{display:none!important}
 .lv-contact-triage h3{margin:0;font:700 1.15rem/1.3 'Work Sans','LV Work Sans',Arial,sans-serif;color:#30302e}
-.lv-interior .lv-contact .lv-triage-lead,.lv-interior .lv-contact .lv-triage-summary p,.lv-contact .lv-triage-lead,.lv-contact .lv-triage-summary p{max-width:none;margin:0;text-align:left}
+.lv-interior .lv-contact .lv-triage-lead,.lv-interior .lv-contact .lv-triage-summary p,.lv-contact .lv-triage-lead,.lv-contact .lv-triage-summary p,.option-identity .contact .lv-triage-lead,.option-identity .contact .lv-triage-summary p{max-width:none;margin:0;text-align:left}
+.option-identity .contact .lv-contact-triage,.option-identity .contact .lv-contact-form{color:#30302e}
+.option-identity .contact .lv-contact-triage h3{color:#30302e}
 .lv-triage-lead{margin:0;font:14px/1.5 Arial,sans-serif;color:#30302e}
 .lv-triage-progress{display:grid;gap:8px}
 .lv-triage-progress-label{margin:0;font:13px/1.4 Arial,sans-serif;color:#30302e}

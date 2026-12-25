@@ -494,6 +494,20 @@
       audienceLabel = "";
       clearPressed("[data-guia-audience]");
       resetFromStep(1);
+      syncHomeContactForm(true);
+    }
+
+    function syncHomeContactForm(reset) {
+      if (root.getAttribute("data-guia-selector-variant") !== "home") return;
+      selectorContext.audience = reset ? "" : audience;
+      selectorContext.symptom = reset ? "" : symptomId;
+      document.dispatchEvent(new CustomEvent("lv-home-selector-context", {
+        detail: {
+          reset: Boolean(reset) || !audience,
+          para: audience,
+          motivo: symptomId
+        }
+      }));
     }
 
     function paintResult(id) {
@@ -525,7 +539,8 @@
         } else if (data.pageHref && data.pageHref !== "/contacto/") {
           html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
         }
-        html += '<a class="guia-button' + (data.kind === "available" || data.guideHref || (data.pageHref && data.pageHref !== "/contacto/") ? " guia-button-secondary" : "") + '" href="' + contactUrl + '">Escribirme con este caso</a>';
+        html += '<a class="guia-button' + (data.kind === "available" || data.guideHref || (data.pageHref && data.pageHref !== "/contacto/") ? " guia-button-secondary" : "") + '" href="#contacto-form">Pedir valoración</a>';
+        html += '<a class="guia-button guia-button-secondary" href="' + contactUrl + '">Escribirme con este caso</a>';
         html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar por WhatsApp</a>';
       } else if (data.kind === "available") {
         if (guideEntitled) {
@@ -574,6 +589,7 @@
           group.hidden = group.getAttribute("data-guia-symptoms") !== audience;
         });
         showStep(2);
+        syncHomeContactForm(false);
         if (step2) step2.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
@@ -595,12 +611,14 @@
           lastSelectorResultId = "";
           if (resultHost) resultHost.innerHTML = "";
           showStep("ask");
+          syncHomeContactForm(false);
           if (stepAsk) stepAsk.scrollIntoView({ behavior: "smooth", block: "nearest" });
           return;
         }
         pendingAskId = "";
         paintResult(symptomId);
         showStep(3);
+        syncHomeContactForm(false);
         if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
@@ -615,6 +633,7 @@
         selectorContext.ask = askChoice;
         paintResult(askChoice === "consulta" ? "bebe-consulta" : (pendingAskId || "bebe-habla"));
         showStep(3);
+        syncHomeContactForm(false);
         if (step3) step3.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
@@ -624,6 +643,7 @@
         var btn = event.target.closest("[data-guia-edit-step]");
         if (!btn || !chipsHost.contains(btn)) return;
         resetFromStep(btn.getAttribute("data-guia-edit-step"));
+        syncHomeContactForm(!audience);
       });
     }
 
@@ -659,8 +679,14 @@
     var modalityLabel = '';
     var skipWrite = false;
     var currentStep = 1;
+    var programmatic = false;
 
     triage.hidden = false;
+
+    function maybeScroll(el, block) {
+      if (programmatic || !el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: block || 'nearest' });
+    }
 
     function setPressed(selector, active) {
       triage.querySelectorAll(selector).forEach(function (btn) {
@@ -738,7 +764,7 @@
           ? 'Mensaje · cuéntamelo con tus palabras'
           : 'Mensaje (opcional si ya has elegido arriba)';
       }
-      if (on) {
+      if (on && !programmatic) {
         motivo.focus();
         motivo.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -782,7 +808,7 @@
       if (step === '1' || step === 1) {
         clearLaterFrom(1);
         showStep(1);
-        if (step1) step1.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        maybeScroll(step1);
         return;
       }
       if (step === '2' || step === 2) {
@@ -791,11 +817,11 @@
           group.hidden = group.getAttribute('data-lv-triage-symptoms') !== audience;
         });
         showStep(2);
-        if (step2) step2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        maybeScroll(step2);
         return;
       }
       showStep(3);
-      if (step3) step3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      maybeScroll(step3);
     }
 
     triage.querySelectorAll('[data-lv-triage-audience]').forEach(function (btn) {
@@ -816,7 +842,7 @@
         paintPrefix();
         highlightMotivo(false);
         showStep(2);
-        if (step2) step2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        maybeScroll(step2);
       });
     });
 
@@ -852,7 +878,7 @@
         syncModality('Indiferente');
         paintPrefix();
         showStep(3);
-        if (step3) step3.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        maybeScroll(step3);
       });
     });
 
@@ -983,28 +1009,53 @@
       highlightMotivo(true);
     }
 
-    function applyQueryPrefill() {
-      var params = new URLSearchParams(root.location.search || '');
-      var para = params.get('para') || '';
-      var motivoParam = params.get('motivo') || '';
-      var modalidadParam = params.get('modalidad') || '';
-      if (isGuideNoticeMotivo(motivoParam)) {
-        applyGuideNoticePrefill(motivoParam, para);
-        return;
-      }
-      var audienceBtn = para ? triage.querySelector('[data-lv-triage-audience="' + para + '"]') : null;
-      if (!audienceBtn) return;
-      audienceBtn.click();
-      var mapped = mapMotivo(motivoParam, para);
-      var symptomBtn = mapped
-        ? triage.querySelector('[data-lv-triage-symptoms="' + para + '"] [data-lv-triage-symptom="' + mapped + '"]')
-        : null;
-      if (symptomBtn) symptomBtn.click();
-      if (modalidadParam) {
-        var modalityBtn = triage.querySelector('[data-lv-triage-modality="' + modalidadParam + '"]');
-        if (modalityBtn) modalityBtn.click();
+    function applyPrefill(para, motivoParam, modalidadParam, silent) {
+      programmatic = Boolean(silent);
+      try {
+        if (isGuideNoticeMotivo(motivoParam)) {
+          applyGuideNoticePrefill(motivoParam, para);
+          return;
+        }
+        var audienceBtn = para ? triage.querySelector('[data-lv-triage-audience="' + para + '"]') : null;
+        if (!audienceBtn) {
+          if (silent) resetTriage();
+          return;
+        }
+        audienceBtn.click();
+        var mapped = mapMotivo(motivoParam, para);
+        var symptomBtn = mapped
+          ? triage.querySelector('[data-lv-triage-symptoms="' + para + '"] [data-lv-triage-symptom="' + mapped + '"]')
+          : null;
+        if (symptomBtn) symptomBtn.click();
+        if (modalidadParam) {
+          var modalityBtn = triage.querySelector('[data-lv-triage-modality="' + modalidadParam + '"]');
+          if (modalityBtn) modalityBtn.click();
+        }
+      } finally {
+        programmatic = false;
       }
     }
+
+    function applyQueryPrefill() {
+      var params = new URLSearchParams(root.location.search || '');
+      applyPrefill(
+        params.get('para') || '',
+        params.get('motivo') || '',
+        params.get('modalidad') || '',
+        false
+      );
+    }
+
+    root.document.addEventListener('lv-home-selector-context', function (event) {
+      var detail = (event && event.detail) || {};
+      if (detail.reset) {
+        programmatic = true;
+        resetTriage();
+        programmatic = false;
+        return;
+      }
+      applyPrefill(detail.para || '', detail.motivo || '', '', true);
+    });
 
     showStep(1);
     applyQueryPrefill();
