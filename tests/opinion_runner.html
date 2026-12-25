@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>opinion-runner</title>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="page" title="modulo"></iframe>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var failures = [];
+  var params = new URLSearchParams(location.search);
+  var mode = params.get("mode") || "locked";
+  var slug = params.get("slug") || "tartamudez";
+  var frame = document.getElementById("page");
+  frame.src = "/guias/" + slug + "/modulo-6/";
+
+  function fail(message) { failures.push(message); }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  async function readyDoc() {
+    if (!frame.contentDocument || frame.contentDocument.readyState !== "complete") {
+      await new Promise(function (resolve) { frame.addEventListener("load", resolve, { once: true }); });
+    }
+    for (var i = 0; i < 80; i += 1) {
+      var doc = frame.contentDocument;
+      if (doc && doc.readyState === "complete" && doc.querySelector("[data-guia-locked]")) {
+        if (mode === "locked") {
+          var wall = doc.querySelector("[data-guia-wall], .guia-wall");
+          if (wall && !wall.hidden) return doc;
+        } else if (doc.querySelector("[data-guia-opinion]")) {
+          return doc;
+        }
+      }
+      await wait(50);
+    }
+    fail("No cargó el módulo 6 en modo " + mode);
+    return frame.contentDocument;
+  }
+
+  function watchFetch(doc) {
+    var calls = [];
+    var original = doc.defaultView.fetch;
+    doc.defaultView.fetch = function (url, options) {
+      calls.push({
+        url: String(url || ""),
+        method: String((options && options.method) || "GET"),
+        credentials: options && options.credentials,
+        headers: (options && options.headers) || {},
+        body: options && options.body ? String(options.body) : ""
+      });
+      return original.apply(this, arguments);
+    };
+    return calls;
+  }
+
+  function visible(el) {
+    if (!el) return false;
+    if (el.hidden) return false;
+    var style = frame.contentWindow.getComputedStyle(el);
+    return style.display !== "none" && style.visibility !== "hidden";
+  }
+
+  async function testLocked() {
+    var doc = await readyDoc();
+    if (doc.querySelector("[data-guia-opinion]")) fail("Bloqueado: el formulario de opinión no debe existir");
+    if ((doc.body.innerText || "").indexOf("¿Qué te ha parecido esta guía?") !== -1) {
+      fail("Bloqueado: se ve el título de la opinión");
+    }
+    var wall = doc.querySelector("[data-guia-wall], .guia-wall");
+    if (!wall || wall.hidden) fail("Bloqueado: falta el muro de acceso");
+  }
+
+  async function testOpen() {
+    var doc = await readyDoc();
+    var card = doc.querySelector("[data-guia-opinion]");
+    if (!card || !visible(card)) {
+      fail("Abierto: no aparece la tarjeta de opinión");
+      return;
+    }
+    var text = card.innerText || "";
+    [
+      "¿Qué te ha parecido esta guía?",
+      "Tu opinión me ayuda a mejorarla para otras familias. Te llevará menos de un minuto.",
+      "1 · Poco útil",
+      "5 · Muy útil",
+      "¿Qué te ha resultado más útil?",
+      "¿Qué mejorarías o echarías en falta?",
+      "Autorizo a Laura a publicar mi comentario de forma anónima como testimonio en la web.",
+      "Enviar opinión"
+    ].forEach(function (phrase) {
+      if (text.indexOf(phrase) === -1) fail("Abierto: falta el texto «" + phrase + "»");
+    });
+    if (text.toLowerCase().indexOf("feedback") !== -1) fail("Abierto: aparece la palabra feedback");
+    if (card.querySelectorAll("[data-guia-opinion-rating]").length !== 5) {
+      fail("Abierto: deben verse 5 botones de puntuación");
+    }
+    var useful = card.querySelector('textarea[name="most_useful"]');
+    var improvements = card.querySelector('textarea[name="improvements"]');
+    if (!useful || useful.getAttribute("maxlength") !== "1500") fail("Abierto: falta maxlength 1500 en lo más útil");
+    if (!improvements || improvements.getAttribute("maxlength") !== "1500") fail("Abierto: falta maxlength 1500 en mejoras");
+    var unlocked = doc.getElementById("lv-unlocked-content");
+    if (!unlocked || unlocked.hidden) fail("Abierto: el contenido privado no se ha desbloqueado");
+    if ((unlocked.textContent || "").indexOf("Contenido de prueba del módulo.") === -1) {
+      fail("Abierto: no se inyectó el contenido simulado");
+    }
+    var wall = doc.querySelector("[data-guia-wall], .guia-wall");
+    if (wall && !wall.hidden && visible(wall)) fail("Abierto: el muro sigue visible");
+
+    var calls = watchFetch(doc);
+    var form = card.querySelector("[data-guia-opinion-form]");
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await wait(80);
+    var status = card.querySelector("[data-guia-opinion-status]");
+    if (!status || (status.textContent || "").indexOf("Elige una puntuación del 1 al 5") === -1) {
+      fail("Abierto: falta el aviso si no hay puntuación");
+    }
+
+    card.querySelector('[data-guia-opinion-rating="4"]').click();
+    useful.value = "Los ejemplos de casa";
+    improvements.value = "Más pautas para el colegio";
+    card.querySelector('input[name="allow_testimonial"]').checked = true;
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await wait(400);
+
+    var post = calls.filter(function (call) {
+      return call.url.indexOf("/api/guias/opinion") !== -1 && call.method === "POST";
+    })[0];
+    if (!post) {
+      fail("Abierto: no se envió POST /api/guias/opinion");
+    } else {
+      if (post.credentials !== "include") fail("Abierto: el POST no usa credentials include");
+      var payload = {};
+      try { payload = JSON.parse(post.body || "{}"); } catch (err) { fail("Abierto: el cuerpo no es JSON"); }
+      if (payload.slug !== slug) fail("Abierto: slug incorrecto");
+      if (payload.rating !== 4 || typeof payload.rating !== "number") {
+        fail("Abierto: rating debe ser número 4, llegó " + payload.rating + " (" + typeof payload.rating + ")");
+      }
+      if (payload.most_useful !== "Los ejemplos de casa") fail("Abierto: most_useful incorrecto");
+      if (payload.improvements !== "Más pautas para el colegio") fail("Abierto: improvements incorrecto");
+      if (payload.allow_testimonial !== true) fail("Abierto: allow_testimonial debe ser boolean true");
+    }
+    await wait(200);
+    if ((card.innerText || "").indexOf("Opinión guardada") === -1) {
+      fail("Abierto: falta la confirmación de guardado");
+    }
+  }
+
+  async function testPrefill() {
+    var doc = await readyDoc();
+    var card = doc.querySelector("[data-guia-opinion]");
+    if (!card) {
+      fail("Prefill: no aparece la tarjeta");
+      return;
+    }
+    var selected = card.querySelector('[data-guia-opinion-rating="5"]');
+    if (!selected || selected.getAttribute("aria-pressed") !== "true") {
+      fail("Prefill: no se marcó la puntuación guardada");
+    }
+    var useful = card.querySelector('textarea[name="most_useful"]');
+    var improvements = card.querySelector('textarea[name="improvements"]');
+    var allow = card.querySelector('input[name="allow_testimonial"]');
+    if (!useful || useful.value !== "La hoja resumen") fail("Prefill: most_useful no se rellenó");
+    if (!improvements || improvements.value !== "Un ejemplo más") fail("Prefill: improvements no se rellenó");
+    if (!allow || !allow.checked) fail("Prefill: el permiso de testimonio no se marcó");
+    var note = card.querySelector("[data-guia-opinion-saved]");
+    if (!note || note.hidden) fail("Prefill: falta la nota de agradecimiento");
+    if ((note.textContent || "").indexOf("Gracias por compartir tu opinión. Puedes actualizarla cuando quieras.") === -1) {
+      fail("Prefill: texto de agradecimiento incorrecto");
+    }
+    var submit = card.querySelector("[data-guia-opinion-submit]");
+    if (!submit || String(submit.textContent || "").trim() !== "Actualizar opinión") {
+      fail("Prefill: el botón no dice Actualizar opinión");
+    }
+  }
+
+  var run = mode === "open" ? testOpen : mode === "prefill" ? testPrefill : testLocked;
+  Promise.resolve()
+    .then(run)
+    .then(function () {
+      out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";
+      document.title = failures.length ? "FAIL" : "PASS";
+    })
+    .catch(function (err) {
+      out.textContent = "FAIL\n" + (err && err.stack ? err.stack : err);
+      document.title = "FAIL";
+    });
+})();
+</script>
+</body>
+</html>

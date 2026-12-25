@@ -58,7 +58,8 @@ body.lv-guias {
 .lv-guias a:focus-visible,
 .lv-guias button:focus-visible,
 .lv-guias summary:focus-visible,
-.lv-guias input:focus-visible {
+.lv-guias input:focus-visible,
+.lv-guias textarea:focus-visible {
   outline: 2px solid var(--guia-ink);
   outline-offset: 2px;
 }
@@ -932,6 +933,126 @@ form.guia-magic p { margin: 0; color: var(--guia-ink); font-weight: 700; }
 .guia-locked-zone[data-unlocked="true"] .guia-fade-wrap,
 .guia-locked-zone[data-unlocked="true"] .guia-wall { display: none; }
 .guia-unlocked-content { margin-top: 8px; }
+.guia-opinion {
+  margin: 36px 0 8px;
+  padding: 22px 20px;
+  background: #fcfcf8;
+  border: 1px solid #c8c8bf;
+  border-radius: 0;
+  color: #30302e;
+}
+.guia-opinion h2 {
+  margin: 0 0 8px;
+  font: 700 1.35rem/1.25 var(--guia-sans);
+  letter-spacing: -0.02em;
+  color: #30302e;
+}
+.guia-opinion-lead,
+.guia-opinion-saved,
+.guia-opinion-status {
+  margin: 0 0 16px;
+  font: 15px/1.55 var(--guia-body);
+  color: #565650;
+}
+.guia-opinion-saved { color: #30302e; }
+.guia-opinion form { display: grid; gap: 16px; }
+.guia-opinion fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.guia-opinion legend,
+.guia-opinion label {
+  display: block;
+  margin: 0 0 8px;
+  font: 700 14px/1.4 var(--guia-sans);
+  color: #30302e;
+}
+.guia-opinion-rating {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.guia-opinion-rating button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 8px 4px;
+  border: 1px solid #c8c8bf;
+  border-radius: 0;
+  background: #fcfcf8;
+  color: #30302e;
+  font: 13px/1.25 var(--guia-body);
+  cursor: pointer;
+}
+.guia-opinion-rating button span:first-child {
+  font: 700 18px/1 var(--guia-sans);
+}
+.guia-opinion-rating button:hover { border-color: #30302e; }
+.guia-opinion-rating button[aria-pressed="true"],
+.guia-opinion-rating button.is-selected {
+  border-color: #30302e;
+  background: #f2b705;
+  color: #30302e;
+}
+.guia-opinion textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  border: 1px solid #c8c8bf;
+  border-radius: 0;
+  background: #fcfcf8;
+  color: #30302e;
+  font: 16px/1.45 var(--guia-body);
+  resize: vertical;
+}
+.guia-opinion label.guia-opinion-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  font: 15px/1.45 var(--guia-body);
+  font-weight: 400;
+  color: #30302e;
+}
+.guia-opinion-check input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  accent-color: #d99b00;
+}
+.guia-opinion .guia-button { justify-self: start; }
+.guia-opinion .guia-button[disabled] {
+  background: #f2b705;
+  color: #30302e;
+  opacity: 0.72;
+  cursor: wait;
+}
+.guia-opinion-status.is-error { color: #30302e; font-weight: 700; }
+.guia-opinion-status.is-ok { color: #30302e; }
+
+@media (max-width: 640px) {
+  .guia-opinion { padding: 18px 14px; }
+  .guia-opinion-rating {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .guia-opinion-rating button {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: left;
+  }
+  .guia-opinion-rating button span:first-child { font-size: 16px; min-width: 1.2em; }
+}
 .guia-loading {
   margin: 12px 0;
   font: 14px/1.5 var(--guia-body);
@@ -1808,6 +1929,7 @@ details.lv-profundizar > summary {
   .guia-drawer-backdrop,
   .lv-consent,
   .guia-print-hide,
+  .guia-opinion,
   .lv-owl-cta { display: none !important; }
   body.lv-guias { background: #fff; }
   .guia-reader-shell,
