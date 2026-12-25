@@ -11,6 +11,10 @@
 <iframe id="landing-mx" src="/guias/habla-18-48-meses/" title="landing-mx"></iframe>
 <iframe id="selector" src="/guias/" title="selector"></iframe>
 <iframe id="fallback" src="/guias/rotacismo-sonidos-dificiles/" title="fallback"></iframe>
+<iframe id="advisory" src="/guias/asesoria-personalizada/" title="advisory"></iframe>
+<iframe id="advisory-ok" src="/guias/asesoria-personalizada/?checkout=ok&amp;session_id=cs_live_claimTest01" title="advisory-ok"></iframe>
+<iframe id="unlocked" src="/guias/habla-18-48-meses/" title="unlocked"></iframe>
+<iframe id="modulo6" src="/guias/habla-18-48-meses/modulo-6/" title="modulo6"></iframe>
 <script>
 (function () {
   var out = document.getElementById("out");
@@ -33,9 +37,11 @@
     return frame.contentDocument;
   }
 
-  function installCheckoutMock(win, mode, country) {
+  function installCheckoutMock(win, mode, country, extras) {
+    var extra = extras || {};
     var state = {
       calls: [],
+      claims: [],
       destroyed: 0,
       mounted: 0,
       stripeLoads: 0
@@ -62,6 +68,47 @@
     var original = win.fetch.bind(win);
     win.fetch = function (url, options) {
       var href = String(url || "");
+      if (href.indexOf("/api/guias/me") !== -1 && extra.entitled) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: function () {
+            return Promise.resolve({
+              authenticated: true,
+              email: "familia@example.com",
+              entitlements: extra.entitlements || ["habla-18-48-meses"]
+            });
+          }
+        });
+      }
+      if (href.indexOf("/api/guias/content/") !== -1 && extra.entitled) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: { get: function () { return "application/json"; } },
+          json: function () {
+            return Promise.resolve({ html: "<p>Contenido de prueba del módulo 6.</p>" });
+          },
+          text: function () { return Promise.resolve("<p>Contenido de prueba del módulo 6.</p>"); }
+        });
+      }
+      if (href.indexOf("/api/guias/auth/claim-checkout") !== -1) {
+        var claimBody = {};
+        try { claimBody = JSON.parse(String((options && options.body) || "{}")); } catch (_) {}
+        state.claims.push(claimBody);
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: function () {
+            return Promise.resolve({
+              ok: true,
+              authenticated: true,
+              email: "familia@example.com",
+              entitlements: ["asesoria-personalizada"]
+            });
+          }
+        });
+      }
       if (href.indexOf("/api/guias/checkout") !== -1) {
         var body = {};
         try { body = JSON.parse(String((options && options.body) || "{}")); } catch (_) {}
@@ -161,6 +208,13 @@
     if (/\bLink\b/.test(text)) fail("Landing: el diálogo menciona Link");
     if (text.indexOf("en España") !== -1) fail("Landing: el diálogo menciona en España");
     if (text.indexOf("Bizum") !== -1) fail("Landing: sin país no debe mencionar Bizum");
+    if (text.indexOf("Añadir asesoría personalizada con Laura (+69 €)") === -1) {
+      fail("Landing: falta la casilla de asesoría personalizada");
+    }
+    if (text.indexOf("Solo la guía") === -1) fail("Landing: el total inicial no dice Solo la guía");
+    if (text.indexOf("COLCV") === -1) fail("Landing: falta COLCV en el resumen");
+    var advisoryCard = doc.querySelector("[data-guia-pago-asesoria]");
+    if (!advisoryCard || advisoryCard.hidden) fail("Landing: la casilla de asesoría no está visible");
     var owls = doc.querySelectorAll("[data-guia-pago] img.lv-owl, [data-guia-pago] .guia-pago-buho");
     if (owls.length !== 1) fail("Landing: el diálogo debe incluir un solo búho");
     else if (String(owls[0].getAttribute("src") || "").indexOf("/assets/mascot/") === -1) {
@@ -195,6 +249,187 @@
     await wait(40);
     if (!doc.querySelector("[data-guia-pago]").hidden) fail("Landing: Escape no cerró el diálogo");
     if (state.destroyed < 2) fail("Landing: destroy() no se llamó al pulsar Escape");
+  }
+
+  async function waitMounted(doc, previous) {
+    for (var i = 0; i < 50; i += 1) {
+      var mounted = doc.querySelector("[data-guia-pago-mount][data-mounted='true']");
+      var loading = doc.querySelector("[data-guia-pago-carga]");
+      if (mounted && (!loading || loading.hidden)) return true;
+      await wait(40);
+    }
+    return false;
+  }
+
+  async function testAdvisoryToggle() {
+    var doc = await readyFrame("landing", "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var win = doc.defaultView;
+    var state = win.__lvCheckoutMock;
+    if (!state) {
+      fail("Asesoría: falta el simulacro de pago de la portada");
+      return;
+    }
+    var btn = doc.querySelector("[data-guia-checkout]");
+    btn.click();
+    if (!await waitMounted(doc)) {
+      fail("Asesoría: no montó la pasarela inicial");
+      return;
+    }
+    var box = doc.querySelector("[data-guia-pago-asesoria-check]");
+    var total = doc.querySelector("[data-guia-pago-total]");
+    var note = doc.querySelector("[data-guia-pago-total-nota]");
+    if (!box) {
+      fail("Asesoría: falta la casilla");
+      return;
+    }
+    if (String(total && total.textContent || "") !== "29 €") fail("Asesoría: el total inicial no es 29 €");
+    if (String(note && note.textContent || "").indexOf("Solo la guía") === -1) {
+      fail("Asesoría: falta el texto Solo la guía");
+    }
+    var firstCalls = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; });
+    if (!firstCalls.length || firstCalls[0].body.include_advisory !== false) {
+      fail("Asesoría: el primer pago no envía include_advisory false");
+    }
+    var destroyedBefore = state.destroyed;
+    var mountedBefore = state.mounted;
+    box.click();
+    if (!box.checked) fail("Asesoría: la casilla no quedó marcada");
+    if (String(total.textContent || "") !== "98 €") fail("Asesoría: el total no pasó a 98 €");
+    if (String(note.textContent || "").indexOf("Guía + asesoría personalizada, IVA incluido") === -1) {
+      fail("Asesoría: falta el total de guía + asesoría");
+    }
+    if (!await waitMounted(doc)) fail("Asesoría: no volvió a montar la pasarela al marcar");
+    if (state.destroyed <= destroyedBefore) fail("Asesoría: no llamó a destroy() al marcar la casilla");
+    if (state.mounted <= mountedBefore) fail("Asesoría: no remontó la pasarela al marcar");
+    var withAdvisory = state.calls.filter(function (call) {
+      return call.body.ui_mode === "embedded" && call.body.include_advisory === true;
+    });
+    if (!withAdvisory.length) fail("Asesoría: no pidió include_advisory true");
+    else if (withAdvisory[withAdvisory.length - 1].body.slug !== "habla-18-48-meses") {
+      fail("Asesoría: el pago combinado no envía el slug de la guía");
+    }
+    destroyedBefore = state.destroyed;
+    mountedBefore = state.mounted;
+    box.click();
+    if (box.checked) fail("Asesoría: la casilla no se desmarcó");
+    if (String(total.textContent || "") !== "29 €") fail("Asesoría: el total no volvió a 29 €");
+    if (!await waitMounted(doc)) fail("Asesoría: no volvió a montar la pasarela al desmarcar");
+    if (state.destroyed <= destroyedBefore) fail("Asesoría: no llamó a destroy() al desmarcar");
+    if (state.mounted <= mountedBefore) fail("Asesoría: no remontó la pasarela al desmarcar");
+    var last = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; }).pop();
+    if (!last || last.body.include_advisory !== false) {
+      fail("Asesoría: al desmarcar no envió include_advisory false");
+    }
+    var mounts = doc.querySelectorAll("[data-guia-pago-mount][data-mounted='true']");
+    if (mounts.length !== 1) fail("Asesoría: hay más de un montaje activo");
+    var close = doc.querySelector(".guia-pago-cerrar");
+    if (close) close.click();
+  }
+
+  async function testStandaloneAdvisory() {
+    var doc = await readyFrame("advisory", "[data-guia-asesoria-checkout][data-lv-asesoria-bound='true']");
+    var text = String(doc.body && doc.body.innerText || "");
+    [
+      "Asesoría personalizada con Laura",
+      "Videollamada personalizada con Laura Vidal Pastor",
+      "Núm. Colegiada 46599",
+      "COLCV",
+      "Colegio Oficial de Logopedas de la Comunidad Valenciana",
+      "Plan de pautas por escrito",
+      "14 días de seguimiento",
+      "69 €",
+      "670 713 243",
+      "laura.vidal.pastor@gmail.com"
+    ].forEach(function (phrase) {
+      if (text.indexOf(phrase) === -1) fail("Asesoría suelta: falta el texto «" + phrase + "»");
+    });
+    ["checkout", "embed", "loading", "feedback", "email"].forEach(function (word) {
+      if (text.toLowerCase().indexOf(word) !== -1) fail("Asesoría suelta: anglicismo visible: " + word);
+    });
+    var owls = doc.querySelectorAll("img.lv-owl, .lv-owl");
+    if (owls.length !== 1) fail("Asesoría suelta: debe haber un solo búho");
+    var state = installCheckoutMock(doc.defaultView, "embedded");
+    var btn = doc.querySelector("[data-guia-asesoria-checkout]");
+    btn.click();
+    if (!await waitMounted(doc)) fail("Asesoría suelta: no montó la pasarela");
+    var dialogText = visibleText(doc);
+    if (dialogText.indexOf("69 €") === -1) fail("Asesoría suelta: el diálogo no muestra 69 €");
+    if (dialogText.indexOf("Asesoría personalizada con Laura") === -1) {
+      fail("Asesoría suelta: el diálogo no muestra el título");
+    }
+    var card = doc.querySelector("[data-guia-pago-asesoria]");
+    if (card && !card.hidden) fail("Asesoría suelta: no debe mostrar la casilla de añadido");
+    var embedded = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; })[0];
+    if (!embedded) fail("Asesoría suelta: no pidió ui_mode embedded");
+    else {
+      if (embedded.body.slug !== "asesoria-personalizada") fail("Asesoría suelta: el payload no envía slug");
+      if (embedded.body.include_advisory) fail("Asesoría suelta: no debe enviar include_advisory");
+    }
+    var close = doc.querySelector(".guia-pago-cerrar");
+    if (close) close.click();
+  }
+
+  async function testAdvisoryReturn() {
+    var doc = await readyFrame("advisory-ok", "[data-lv-compra-banner], .guia-compra-banner");
+    var win = doc.defaultView;
+    var banner = null;
+    for (var i = 0; i < 80; i += 1) {
+      banner = doc.querySelector("[data-lv-compra-banner], .guia-compra-banner");
+      var current = banner ? String(banner.textContent || "") : "";
+      if (current.indexOf("Pago recibido.") !== -1) break;
+      await wait(40);
+    }
+    var text = banner ? String(banner.textContent || "") : "";
+    if (text.indexOf("Pago recibido.") === -1) fail("Vuelta asesoría: falta la confirmación: " + text);
+    if (text.indexOf("videollamada") === -1) fail("Vuelta asesoría: no menciona la videollamada");
+    if (text.indexOf("670 713 243") === -1) fail("Vuelta asesoría: falta el teléfono");
+    if (text.indexOf("Tu guía ya está desbloqueada.") !== -1) {
+      fail("Vuelta asesoría: no debe usar el aviso de guía desbloqueada");
+    }
+    var href = "";
+    try { href = String(win.location.href || ""); } catch (_) {}
+    if (href.indexOf("session_id=") !== -1) fail("Vuelta asesoría: el session_id sigue en la barra");
+  }
+
+  async function reloadEntitled(frameId, readySelector) {
+    var frame = document.getElementById(frameId);
+    var doc = frame.contentDocument;
+    if (doc) doc.cookie = "lv_embed_entitled=1; path=/";
+    await new Promise(function (resolve) {
+      frame.addEventListener("load", resolve, { once: true });
+      frame.contentWindow.location.reload();
+    });
+    return readyFrame(frameId, readySelector);
+  }
+
+  async function testUnlockedOffer(frameId, readySelector) {
+    var doc = await reloadEntitled(frameId, "[data-guia-asesoria]");
+    var card = doc.querySelector("[data-guia-asesoria]");
+    if (!card) {
+      fail(frameId + ": no apareció la tarjeta de asesoría tras desbloquear");
+      return;
+    }
+    var text = String(card.innerText || "");
+    if (text.indexOf("¿Quieres que Laura revise vuestro caso en directo?") === -1) {
+      fail(frameId + ": falta el título de la asesoría");
+    }
+    if (text.indexOf("69 €") === -1) fail(frameId + ": falta el precio de 69 €");
+    var state = installCheckoutMock(doc.defaultView, "embedded", "", { entitled: true });
+    var btn = card.querySelector("[data-guia-asesoria-checkout]");
+    if (!btn) {
+      fail(frameId + ": falta el botón de asesoría");
+      return;
+    }
+    btn.click();
+    if (!await waitMounted(doc)) fail(frameId + ": no abrió el pago de la asesoría");
+    var embedded = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; })[0];
+    if (!embedded || embedded.body.slug !== "asesoria-personalizada") {
+      fail(frameId + ": el pago no usa slug asesoria-personalizada");
+    } else if (embedded.body.guide_slug !== "habla-18-48-meses") {
+      fail(frameId + ": no envía guide_slug de la guía actual");
+    }
+    var close = doc.querySelector(".guia-pago-cerrar");
+    if (close) close.click();
   }
 
   async function testCountryCopy(frameId, country, expected, unexpected) {
@@ -284,6 +519,7 @@
 
   Promise.resolve()
     .then(testLandingModal)
+    .then(testAdvisoryToggle)
     .then(function () {
       return testCountryCopy("landing-es", "ES", "Bizum, tarjeta, Apple Pay o Google Pay");
     })
@@ -292,6 +528,10 @@
     })
     .then(testSelectorModal)
     .then(testFallback)
+    .then(testStandaloneAdvisory)
+    .then(testAdvisoryReturn)
+    .then(function () { return testUnlockedOffer("unlocked", "[data-guia-checkout]"); })
+    .then(function () { return testUnlockedOffer("modulo6", "[data-guia-locked]"); })
     .then(function () {
       out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";
       document.title = failures.length ? "FAIL" : "PASS";
