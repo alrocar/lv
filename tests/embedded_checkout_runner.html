@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>embedded-checkout-runner</title>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="landing" src="/guias/habla-18-48-meses/" title="landing"></iframe>
+<iframe id="selector" src="/guias/" title="selector"></iframe>
+<iframe id="fallback" src="/guias/rotacismo-sonidos-dificiles/" title="fallback"></iframe>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var failures = [];
+
+  function fail(message) { failures.push(message); }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  async function readyFrame(id, readySelector) {
+    var frame = document.getElementById(id);
+    if (!frame.contentDocument || frame.contentDocument.readyState !== "complete") {
+      await new Promise(function (resolve) { frame.addEventListener("load", resolve, { once: true }); });
+    }
+    for (var i = 0; i < 80; i += 1) {
+      var doc = frame.contentDocument;
+      if (doc && doc.readyState === "complete" && doc.querySelector(readySelector)) return doc;
+      await wait(40);
+    }
+    fail("No cargó " + id);
+    return frame.contentDocument;
+  }
+
+  function installCheckoutMock(win, mode) {
+    var state = {
+      calls: [],
+      destroyed: 0,
+      mounted: 0,
+      stripeLoads: 0
+    };
+    win.__lvCheckoutMock = state;
+    win.Stripe = function () {
+      return {
+        initEmbeddedCheckout: function () {
+          return Promise.resolve({
+            mount: function (selector) {
+              state.mounted += 1;
+              var node = win.document.querySelector(selector);
+              if (node) node.setAttribute("data-mounted", "true");
+            },
+            destroy: function () {
+              state.destroyed += 1;
+              var node = win.document.querySelector("[data-guia-pago-mount]");
+              if (node) node.removeAttribute("data-mounted");
+            }
+          });
+        }
+      };
+    };
+    var original = win.fetch.bind(win);
+    win.fetch = function (url, options) {
+      var href = String(url || "");
+      if (href.indexOf("/api/guias/checkout") !== -1) {
+        var body = {};
+        try { body = JSON.parse(String((options && options.body) || "{}")); } catch (_) {}
+        state.calls.push({
+          url: href,
+          method: String((options && options.method) || "GET"),
+          body: body
+        });
+        if (mode === "hosted-fallback" && body.ui_mode === "embedded") {
+          return Promise.resolve({
+            ok: true,
+            status: 200,
+            json: function () { return Promise.resolve({ ok: true, ui_mode: "embedded" }); }
+          });
+        }
+        if (body.ui_mode === "embedded") {
+          return Promise.resolve({
+            ok: true,
+            status: 200,
+            json: function () {
+              return Promise.resolve({
+                ok: true,
+                ui_mode: "embedded",
+                client_secret: "cs_test_embedded_secret",
+                publishable_key: "pk_test_embedded",
+                session_id: "cs_test_embedded"
+              });
+            }
+          });
+        }
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: function () { return Promise.resolve({ ok: true, url: "/guias/?compra=ok" }); }
+        });
+      }
+      return original(url, options);
+    };
+    return state;
+  }
+
+  function visibleText(doc) {
+    var dialog = doc.querySelector("[data-guia-pago] [role='dialog']");
+    return dialog ? String(dialog.innerText || "") : "";
+  }
+
+  async function testLandingModal() {
+    var doc = await readyFrame("landing", "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var win = doc.defaultView;
+    if (doc.querySelector('script[src="https://js.stripe.com/v3/"]')) {
+      fail("Landing: Stripe no debe cargarse antes de abrir el pago");
+    }
+    var state = installCheckoutMock(win, "embedded");
+    var btn = doc.querySelector("[data-guia-checkout]");
+    btn.focus();
+    btn.click();
+    var dialog = null;
+    for (var i = 0; i < 40; i += 1) {
+      dialog = doc.querySelector("[data-guia-pago] [role='dialog']");
+      if (dialog && doc.querySelector("[data-guia-pago-mount][data-mounted='true']")) break;
+      await wait(40);
+    }
+    var root = doc.querySelector("[data-guia-pago]");
+    if (!root || root.hidden) fail("Landing: no se abrió el diálogo de pago");
+    if (!dialog || dialog.getAttribute("aria-modal") !== "true") fail("Landing: falta role=dialog aria-modal");
+    var close = doc.querySelector(".guia-pago-cerrar");
+    if (!close) fail("Landing: falta el botón de cierre");
+    else {
+      var box = close.getBoundingClientRect();
+      var mark = close.querySelector("span") || close;
+      var markBox = mark.getBoundingClientRect();
+      if (box.height < 44 || markBox.width < 44 || markBox.height < 44) fail("Landing: el cierre mide menos de 44px");
+    }
+    var fold = doc.querySelector(".guia-pago-incluye");
+    if (fold) fold.open = true;
+    var text = visibleText(doc);
+    [
+      "ACCESO COMPLETO · PAGO ÚNICO",
+      "Habla y lenguaje de 18 a 48 meses",
+      "29 €",
+      "Qué desbloqueas al instante",
+      "Cómo funciona tras pagar",
+      "Laura Vidal Pastor",
+      "46599",
+      "Pago seguro cifrado por Stripe",
+      "Tus datos bancarios nunca pasan por esta web.",
+      "código promocional",
+      "Bizum"
+    ].forEach(function (phrase) {
+      if (text.indexOf(phrase) === -1) fail("Landing: falta el texto «" + phrase + "»");
+    });
+    ["checkout", "embed", "loading", "feedback"].forEach(function (word) {
+      if (text.toLowerCase().indexOf(word) !== -1) fail("Landing: anglicismo visible: " + word);
+    });
+    if (doc.querySelectorAll("[data-guia-pago] img.lv-owl, [data-guia-pago] .lv-owl").length) {
+      fail("Landing: el diálogo no debe añadir un búho");
+    }
+    var art = doc.querySelector("[data-guia-pago-arte]");
+    if (!art || String(art.getAttribute("src") || "").indexOf("habla-18-48-apertura.webp") === -1) {
+      fail("Landing: falta la ilustración de apertura");
+    }
+    var embedded = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; })[0];
+    if (!embedded) fail("Landing: no pidió ui_mode embedded");
+    else {
+      if (embedded.method !== "POST") fail("Landing: el pago no usa POST");
+      if (embedded.body.slug !== "habla-18-48-meses") fail("Landing: el payload no envía slug");
+    }
+    if (state.mounted < 1) fail("Landing: no montó la pasarela integrada");
+    if (doc.body.style.overflow !== "hidden") fail("Landing: no bloqueó el desplazamiento del fondo");
+
+    close.click();
+    await wait(40);
+    if (!root.hidden) fail("Landing: el cierre no ocultó el diálogo");
+    if (state.destroyed < 1) fail("Landing: no llamó a destroy() al cerrar");
+    if (doc.activeElement !== btn) fail("Landing: no devolvió el foco al botón de compra");
+
+    btn.click();
+    for (var j = 0; j < 40; j += 1) {
+      if (doc.querySelector("[data-guia-pago-mount][data-mounted='true']")) break;
+      await wait(40);
+    }
+    if (state.mounted < 2) fail("Landing: no volvió a montar la pasarela al reabrir");
+    doc.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await wait(40);
+    if (!doc.querySelector("[data-guia-pago]").hidden) fail("Landing: Escape no cerró el diálogo");
+    if (state.destroyed < 2) fail("Landing: destroy() no se llamó al pulsar Escape");
+  }
+
+  async function testSelectorModal() {
+    var doc = await readyFrame("selector", "[data-guia-audience='nino']");
+    doc.querySelector("[data-guia-audience='nino']").click();
+    await wait(80);
+    var symptom = doc.querySelector("[data-guia-symptom='nino-pronunciacion']");
+    if (!symptom) {
+      fail("Selector: falta el síntoma de pronunciación");
+      return;
+    }
+    symptom.click();
+    for (var i = 0; i < 40; i += 1) {
+      if (doc.querySelector("[data-guia-checkout][data-lv-checkout-bound='true']")) break;
+      await wait(40);
+    }
+    var btn = doc.querySelector("[data-guia-checkout]");
+    if (!btn) {
+      fail("Selector: falta el botón de compra");
+      return;
+    }
+    var state = installCheckoutMock(doc.defaultView, "embedded");
+    btn.click();
+    for (var j = 0; j < 40; j += 1) {
+      if (doc.querySelector("[data-guia-pago]:not([hidden])")) break;
+      await wait(40);
+    }
+    var title = doc.querySelector("[data-guia-pago-titulo]");
+    if (!title || String(title.textContent || "").indexOf("Rotacismo") === -1) {
+      fail("Selector: el diálogo no muestra la guía elegida");
+    }
+    var embedded = state.calls.filter(function (call) { return call.body.ui_mode === "embedded"; })[0];
+    if (!embedded || embedded.body.slug !== "rotacismo-sonidos-dificiles") {
+      fail("Selector: el payload no envía el slug de rotacismo");
+    }
+  }
+
+  async function testFallback() {
+    var doc = await readyFrame("fallback", "[data-guia-checkout][data-lv-checkout-bound='true']");
+    var win = doc.defaultView;
+    var state = installCheckoutMock(win, "hosted-fallback");
+    var btn = doc.querySelector("[data-guia-checkout]");
+    btn.click();
+    var href = "";
+    for (var i = 0; i < 40; i += 1) {
+      try { href = String(win.location.href || ""); } catch (_) {}
+      if (href.indexOf("compra=ok") !== -1) break;
+      await wait(40);
+    }
+    var hosted = state.calls.filter(function (call) { return !call.body.ui_mode; })[0];
+    if (!state.calls.some(function (call) { return call.body.ui_mode === "embedded"; })) {
+      fail("Fallback: no intentó primero el modo integrado");
+    }
+    if (!hosted) fail("Fallback: no pidió el modo alojado cuando faltaba client_secret");
+    else if (hosted.body.slug !== "rotacismo-sonidos-dificiles") {
+      fail("Fallback: el modo alojado no envía slug");
+    }
+    if (href.indexOf("/guias/") === -1 || href.indexOf("compra=ok") === -1) {
+      fail("Fallback: no redirigió a la pasarela alojada: " + href);
+    }
+  }
+
+  Promise.resolve()
+    .then(testLandingModal)
+    .then(testSelectorModal)
+    .then(testFallback)
+    .then(function () {
+      out.textContent = failures.length ? ("FAIL\n" + failures.join("\n")) : "PASS";
+      document.title = failures.length ? "FAIL" : "PASS";
+    })
+    .catch(function (err) {
+      out.textContent = "FAIL\n" + (err && err.stack ? err.stack : err);
+      document.title = "FAIL";
+    });
+})();
+</script>
+</body>
+</html>
