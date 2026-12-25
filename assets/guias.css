@@ -17,7 +17,7 @@
 :root {
   --guia-ink: #30302e;
   --guia-secondary: #52524e;
-  --guia-muted: #787872;
+  --guia-muted: #6f6f69;
   --guia-line: #e5e5e0;
   --guia-line-hover: #c8c8c0;
   --guia-paper: #fcfcf8;
@@ -30,9 +30,9 @@
   --guia-accent: #8f6200;
   --guia-bar: #f2b705;
   --guia-eyebrow: #6e4b00;
-  --guia-lock-accent: #9a7820;
+  --guia-lock-accent: #8f6200;
   --guia-tint: rgba(242, 183, 5, 0.08);
-  --guia-lock: #9a9a94;
+  --guia-lock: #6f6f69;
   --guia-topbar: 52px;
   --guia-sans: "Work Sans", "LV Work Sans", Arial, Helvetica, sans-serif;
   --guia-body: Arial, Helvetica, sans-serif;
@@ -855,7 +855,7 @@ span.guia-lock {
 }
 .guia-rail-cta p { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--guia-secondary); }
 .guia-rail-cta p strong { display: block; color: var(--guia-ink); font-size: 14px; }
-.guia-rail-cta .guia-button { width: 100%; margin-top: 12px; min-height: 40px; font-size: 13px; }
+.guia-rail-cta .guia-button { width: 100%; margin-top: 12px; min-height: 44px; font-size: 13px; }
 
 .guia-outline {
   margin: 0 0 24px;
@@ -938,7 +938,7 @@ form.guia-magic p { margin: 0; color: var(--guia-ink); font-weight: 700; }
 }
 .guia-magic button {
   justify-self: start;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   border: 1.5px solid var(--guia-ink);
   border-radius: 0;
@@ -1467,6 +1467,9 @@ img.lv-owl{max-width:100%}
   border-top: 1px solid var(--guia-line);
 }
 .lv-quick-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 6px 11px;
   font-size: 13px;
   border: 1.5px solid #30302e;
@@ -1690,7 +1693,7 @@ details.lv-profundizar > summary {
   .lv-compare-try { padding-left: 14px; padding-right: 14px; }
   .lv-card { padding: 14px; }
   .lv-onepager { padding: 18px 14px; }
-  .lv-quick-nav a { min-height: 36px; }
+  .lv-quick-nav a { min-height: 44px; }
   .guia-stage { padding-left: 14px; padding-right: 14px; }
 }
 
@@ -1931,11 +1934,16 @@ details.lv-profundizar > summary {
 }
 
 @media print {
+  @page { size: A4 portrait; margin: 12mm; }
   .lv-onepager { break-inside: avoid; }
   .lv-secuencia-escenario { display: none !important; }
   .lv-secuencia-paso-img { display: block !important; }
-  .lv-secuencia-paso { min-height: 0; }
+  .lv-secuencia-paso { min-height: 0; break-inside: avoid; }
   .lv-cierre { break-inside: avoid; }
+  .lv-atajo,
+  .lv-compare-card,
+  .lv-card,
+  .guia-module-card { break-inside: avoid; }
   .guia-topbar,
   .guia-sidebar,
   .guia-rail,
@@ -1959,13 +1967,15 @@ details.lv-profundizar > summary {
   .lv-print-sheet,
   .guia-print-sheet {
     display: block !important;
-    break-after: page;
+    break-inside: avoid;
   }
   .lv-print-sheet,
   .guia-print-sheet {
-    width: 210mm;
-    min-height: 297mm;
+    width: auto;
+    min-height: 0;
     margin: 0;
-    padding: 12mm;
+    padding: 0;
+    break-after: page;
+    break-inside: avoid;
   }
 }

@@ -200,6 +200,16 @@
     root.gtag('event', payload.name, payload.parameters);
   }
 
+  function lvTrack(name, params) {
+    if (!name || !production() || readChoice() !== true || root['ga-disable-' + MEASUREMENT_ID]) return;
+    if (typeof root.gtag !== 'function') return;
+    const safe = {};
+    const source = params && typeof params === 'object' ? params : {};
+    if (source.slug) safe.slug = String(source.slug).slice(0, 80);
+    if (source.source) safe.source = String(source.source).slice(0, 40);
+    root.gtag('event', String(name).slice(0, 60), safe);
+  }
+
   function bindUi() {
     const doc = root.document;
     doc.addEventListener('click', onContactClick, true);
@@ -229,9 +239,11 @@
     reject: reject,
     reopen: reopen,
     readChoice: readChoice,
-    clearGaCookies: clearGaCookies
+    clearGaCookies: clearGaCookies,
+    track: lvTrack
   };
   root.LVMeasurement = api;
+  root.lvTrack = lvTrack;
 
   if (root.document) {
     if (root.document.readyState === 'loading') {
