@@ -64,6 +64,22 @@
     }
   }
 
+  function trackModulo1Visto(slug) {
+    // GA4: una sola vez por sesión y guía; lvTrack respeta el consentimiento de analítica.
+    try {
+      var key = "lv_ev_m1_" + (slug || "");
+      if (window.sessionStorage) {
+        if (window.sessionStorage.getItem(key) === "1") return;
+        window.sessionStorage.setItem(key, "1");
+      }
+      if (typeof window.lvTrack === "function") {
+        window.lvTrack("guia_modulo1_visto", { slug: slug || "", source: "m1" });
+      }
+    } catch (_) {
+      /* Silencioso: nunca interrumpir la lectura */
+    }
+  }
+
   function setupGuideMetrics() {
     var path = String(window.location.pathname || "");
     if (/^\/guias\/[^/]+\/?$/.test(path) && !fichaVistaSent) {
@@ -71,6 +87,7 @@
       sendGuiaMetric("guia_ficha_vista", guiaMetricSlug(), "ficha");
     }
     if (!/\/modulo-1\/?$/.test(path)) return;
+    trackModulo1Visto(guiaMetricSlug());
     function onScroll() {
       var doc = document.documentElement;
       var height = Math.max(doc.scrollHeight - window.innerHeight, 1);
