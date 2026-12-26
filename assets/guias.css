@@ -1907,6 +1907,17 @@ details.lv-profundizar > summary {
   .lv-apertura img { transition: none; }
 }
 
+/* Resaltado editorial tipo subrayador, en el mostaza de marca. */
+.guia-reader mark,
+.guia-unlocked-content mark {
+  background: rgba(242, 183, 5, 0.40);
+  color: var(--ink, #30302e);
+  border-radius: 0;
+  padding: 0.05em 0.22em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 @media print {
   @page { size: A4 portrait; margin: 12mm; }
   .lv-onepager { break-inside: avoid; }
@@ -1937,6 +1948,12 @@ details.lv-profundizar > summary {
   .guia-pago,
   .lv-owl-cta { display: none !important; }
   body.lv-guias { background: #fcfcf8; }
+  .guia-reader mark,
+  .guia-unlocked-content mark {
+    background: rgba(242, 183, 5, 0.40);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .guia-reader-shell,
   .guia-stage { display: block; padding: 0; }
   #lv-unlocked-content,
