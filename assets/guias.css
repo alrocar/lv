@@ -2617,3 +2617,30 @@ body.guia-pago-abierto .lv-consent { z-index: 80; }
     padding: 16px 14px;
   }
 }
+
+/* Gráficas editoriales contextuales de los Módulos 1 */
+@font-face {
+  font-family: "LV Grafica";
+  src: url("/assets/fonts/work-sans-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.guia-grafica {
+  margin: 28px 0 32px;
+  padding: 0;
+  background: #fcfcf8;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.guia-grafica .guia-grafica-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.guia-grafica .gg-ws { font-family: "LV Grafica", "Work Sans", Arial, sans-serif; }
+.guia-grafica .gg-ar { font-family: Arial, Helvetica, sans-serif; }
+@media print {
+  .guia-grafica { break-inside: avoid; page-break-inside: avoid; }
+}
