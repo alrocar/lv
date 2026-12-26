@@ -1547,6 +1547,17 @@ img.lv-owl{max-width:100%}
   color: #8F6200;
   margin-bottom: 3px;
 }
+/* Diálogos dentro de la tarjeta comparativa: sin cajas anidadas. */
+.lv-compare-card .lv-bubble-parent,
+.lv-compare-card .lv-bubble-child {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  max-width: 100%;
+}
+.lv-compare-card .lv-bubble-child { align-self: flex-start; }
+.lv-compare-card .lv-dialogue { gap: 6px; }
+
 .lv-stage-note {
   margin: 2px 0;
   font-size: 13px;
@@ -1826,9 +1837,11 @@ details.lv-profundizar > summary {
 
 .lv-cierre {
   margin: 36px 0;
-  padding: 22px 20px;
-  background: #fcfcf8;
-  border: 2px solid #30302e;
+  padding: 28px 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid #30302e;
+  border-bottom: 1px solid #c8c8bf;
   border-radius: 0;
 }
 .lv-cierre-kicker { margin: 0 0 12px; }
@@ -1836,16 +1849,40 @@ details.lv-profundizar > summary {
 .lv-cierre-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 16px 0 0;
+  column-gap: 32px;
+  row-gap: 0;
+  margin: 20px 0 0;
 }
 .lv-cierre-box {
-  background: #fcfcf8;
-  border: 1.5px solid #30302e;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  background: transparent;
+  border: none;
+  border-top: 1px solid #c8c8bf;
   border-radius: 0;
-  padding: 14px;
+  padding: 14px 0;
 }
-.lv-cierre-box p { margin: 10px 0 0; }
+.lv-cierre-box .lv-card-eyebrow {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  color: #8f6200;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.lv-cierre-box .lv-card-eyebrow::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 3px;
+  margin-top: 6px;
+  background: #f2b705;
+}
+.lv-cierre-box p { margin: 0; }
+.lv-cierre-box p + p { margin: 0; }
 
 @media (min-width: 960px) {
   .lv-secuencia.is-ready .lv-secuencia-layout {
@@ -1871,7 +1908,8 @@ details.lv-profundizar > summary {
 
 @media (max-width: 640px) {
   .lv-cierre-grid { grid-template-columns: 1fr; }
-  .lv-cierre { padding: 18px 14px; }
+  .lv-cierre { padding: 24px 0; }
+  .lv-cierre-box { grid-template-columns: 38px minmax(0, 1fr); padding: 13px 0; }
   .lv-editorial-art {
     margin: 1.25rem auto;
     padding: 0.75rem;
