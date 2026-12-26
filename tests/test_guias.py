@@ -1005,3 +1005,52 @@ class GuiasGraficasV3Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResumenImprimibleA4Tests(unittest.TestCase):
+    GUIAS = [
+        "tartamudez",
+        "dislexia-lectoescritura",
+        "lenguaje-infantil-comprension-tdl",
+        "habla-18-48-meses",
+        "rotacismo-sonidos-dificiles",
+        "voz-disfonia-fatiga-vocal",
+        "deglucion-atipica-respiracion-oral",
+        "familiares-ictus-afasia-disfagia",
+    ]
+
+    def test_eight_printable_a4_pdfs_exist_and_are_single_page_pdfs(self):
+        folder = ROOT / "assets/descargas/guias"
+        found = sorted(p.name for p in folder.glob("*-resumen-a4.pdf"))
+        self.assertEqual(found, sorted(f"{slug}-resumen-a4.pdf" for slug in self.GUIAS))
+        for slug in self.GUIAS:
+            pdf = folder / f"{slug}-resumen-a4.pdf"
+            data = pdf.read_bytes()
+            self.assertTrue(data.startswith(b"%PDF-"), pdf.name)
+            self.assertLess(len(data), 1_500_000, pdf.name)
+            self.assertEqual(len(re.findall(rb"/Type\s*/Page[^s]", data)), 1, pdf.name)
+
+    def test_each_module_one_links_its_own_printable_without_broken_links(self):
+        for slug in self.GUIAS:
+            page = ROOT / f"guias/{slug}/modulo-1/index.html"
+            source = page.read_text(encoding="utf-8")
+            href = f"/assets/descargas/guias/{slug}-resumen-a4.pdf"
+            self.assertEqual(source.count("data-lv-resumen-a4"), 1, slug)
+            block = source.split("data-lv-resumen-a4", 1)[1].split("</section>", 1)[0]
+            self.assertIn(f'href="{href}"', block, slug)
+            self.assertIn("download", block, slug)
+            self.assertIn('target="_blank" rel="noopener"', block, slug)
+            self.assertIn("Resumen imprimible A4", block, slug)
+            self.assertIn("Te he preparado", block, slug)
+            self.assertIn("Descarga la ficha en PDF", block, slug)
+            self.assertNotIn("cole.", block, slug)
+            visible = re.sub(r"<[^>]+>", " ", block).lower()
+            for anglicismo in ["one-pager", "onepager", "cheat sheet", "checklist", "download"]:
+                self.assertNotIn(anglicismo, visible, f"{slug}: {anglicismo}")
+            # El bloque va antes del cierre del módulo, sin recargar la portada.
+            self.assertLess(source.index("data-lv-resumen-a4"), source.index('class="guia-complete'), slug)
+            for link in re.findall(r'href="(/assets/descargas/[^"]+)"', source):
+                self.assertTrue((ROOT / link.lstrip("/")).is_file(), f"{slug}: {link}")
+            for other in self.GUIAS:
+                if other != slug:
+                    self.assertNotIn(f"/assets/descargas/guias/{other}-resumen-a4.pdf", source, slug)
