@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -915,6 +916,39 @@ class GuiasIndexingTests(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex, nofollow">', advice)
         for marker in ("/modulo-2/", "/modulo-3/", "/modulo-4/", "/modulo-5/", "/modulo-6/", "/imprimibles/"):
             self.assertNotIn(marker, sitemap, marker)
+
+
+
+class GuiasMarkPerModuleTests(unittest.TestCase):
+    def test_each_module_1_has_two_or_three_balanced_marks(self):
+        self.assertEqual(len(GUIDE_SLUGS), 8)
+        for slug in GUIDE_SLUGS:
+            name = f"guias/{slug}/modulo-1/index.html"
+            source = (ROOT / name).read_text(encoding="utf-8")
+            opens = source.count("<mark>")
+            closes = source.count("</mark>")
+            self.assertEqual(opens, closes, name)
+            self.assertGreaterEqual(opens, 2, name)
+            self.assertLessEqual(opens, 3, name)
+            depth = 0
+            for token in re.finditer(r"</?mark>", source):
+                depth += -1 if token.group(0).startswith("</") else 1
+                self.assertIn(depth, (0, 1), name)
+            self.assertEqual(depth, 0, name)
+            self.assertIn('href="/assets/guias.css?v=20261226-mark"', source, name)
+            # The first highlight must appear early in the reading flow.
+            article = source.find('<article class="guia-reader">')
+            pager = source.find('guia-pager')
+            first = source.find("<mark>")
+            self.assertGreater(article, -1, name)
+            self.assertGreater(pager, article, name)
+            self.assertLess((first - article) / (pager - article), 0.25, name)
+
+    def test_guide_covers_have_no_editorial_marks(self):
+        for slug in GUIDE_SLUGS:
+            name = f"guias/{slug}/index.html"
+            source = (ROOT / name).read_text(encoding="utf-8")
+            self.assertNotIn("<mark", source, name)
 
 
 if __name__ == "__main__":
