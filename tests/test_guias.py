@@ -271,7 +271,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("/assets/guias-home.css", hub)
         self.assertFalse((ROOT / "guias/preview-home").exists())
         self.assertNotIn("/guias/preview-home/", sitemap)
-        self.assertIn("Las 8 guías, todas gratis", hub)
+        self.assertIn('<h2 id="catalogo-title">Las 8 guías</h2>', hub)
+        self.assertNotIn("todas gratis", hub)
         self.assertIn("Núm. Colegiada 46599", hub)
         self.assertIn("Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)", hub)
         self.assertIn("Soy Laura Vidal Pastor, logopeda colegiada nº 46599", hub)
@@ -536,7 +537,8 @@ class GuiasSliceTests(unittest.TestCase):
             landing = landing_path.read_text(encoding="utf-8")
             module1 = module_path.read_text(encoding="utf-8")
             self.assertIn(f'href="/guias/{slug}/"', hub)
-            self.assertIn(f'href="/guias/{slug}/modulo-1/"', hub)
+            self.assertIn(f'<a class="guia-card-primary" href="/guias/{slug}/">Leer guía</a>', hub)
+            self.assertNotIn(f'href="/guias/{slug}/modulo-1/"', hub)
             self.assertIn(f"/assets/editorial/{apertura}", hub)
             if slug != "habla-18-48-meses":
                 self.assertIn(f"https://logopedavalencia.com/guias/{slug}/", sitemap)
@@ -760,16 +762,19 @@ class GuiaCardClickableTests(unittest.TestCase):
         self.assertEqual(hub.count('data-guide-card='), 8)
         self.assertEqual(len(__import__("re").findall(r'class="guia-card(?:\s|")', hub)), 8)
         self.assertEqual(hub.count('class="guia-card-primary"'), 8)
-        self.assertEqual(hub.count(">Abrir guía gratis</a>"), 8)
-        self.assertEqual(hub.count(">Gratis</span>"), 8)
+        self.assertEqual(hub.count(">Leer guía</a>"), 8)
+        self.assertEqual(hub.count(">Gratis</span>"), 0)
+        self.assertEqual(hub.count("guia-tag-accent"), 0)
+        self.assertNotIn("Abrir guía gratis", hub)
+        self.assertNotIn("Empezar gratis", hub)
         for href in destinations:
             self.assertIn(
-                f'<a class="guia-card-primary" href="{href}">Abrir guía gratis</a>',
+                f'<a class="guia-card-primary" href="{href}">Leer guía</a>',
                 hub,
                 href,
             )
-            self.assertIn(f'<a href="{href}modulo-1/">Empezar gratis</a>', hub, href)
-        self.assertNotIn('<a href="/guias/habla-18-48-meses/">Abrir guía gratis</a>', hub)
+            self.assertNotIn(f'{href}modulo-1/', hub, href)
+        self.assertNotIn('<a href="/guias/habla-18-48-meses/">Leer guía</a>', hub)
         self.assertIn(".guia-card { position: relative; }", css)
         self.assertIn(".guia-card:has(.guia-card-primary) { cursor: pointer; }", css)
         self.assertRegex(
