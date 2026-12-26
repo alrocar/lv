@@ -1020,6 +1020,50 @@ class GuiasGraficasV3Tests(unittest.TestCase):
             self.assertNotIn("<svg", block, rel)
 
 
+class GuiasModulo1GraficaPropiaTests(unittest.TestCase):
+    """Los 8 Módulos 1 públicos (el gancho gratuito) llevan una gráfica editorial propia."""
+
+    M1_GRAFICAS = {
+        "tartamudez": "tartamudez-m1-cremallera.webp",
+        "dislexia-lectoescritura": "dislexia-m1-dos-rutas.webp",
+        "lenguaje-infantil-comprension-tdl": "tdl-m1-iceberg.webp",
+        "habla-18-48-meses": "habla-m1-pausa.webp",
+        "rotacismo-sonidos-dificiles": "rotacismo-m1-tiempos.webp",
+        "voz-disfonia-fatiga-vocal": "voz-m1-mecanismo.webp",
+        "deglucion-atipica-respiracion-oral": "deglucion-m1-nariz.webp",
+        "familiares-ictus-afasia-disfagia": "afasia-m1-archivo.webp",
+    }
+
+    def test_eight_module_1_pages_have_their_own_graphic(self):
+        self.assertEqual(len(self.M1_GRAFICAS), 8)
+        self.assertEqual(len(set(self.M1_GRAFICAS.values())), 8, "gráfica repetida entre Módulos 1")
+        folder = ROOT / "assets/img/guias-graficas"
+        for slug, webp in self.M1_GRAFICAS.items():
+            rel = f"guias/{slug}/modulo-1/index.html"
+            html = (ROOT / rel).read_text(encoding="utf-8")
+            figures = re.findall(r'<figure class="guia-grafica">(.*?)</figure>', html, re.S)
+            self.assertEqual(len(figures), 1, rel)
+            block = figures[0]
+            self.assertIn(f'src="/assets/img/guias-graficas/{webp}"', block, rel)
+            self.assertIn('width="1320" height="840"', block, rel)
+            self.assertRegex(block, r'alt="[^"]{20,}"', rel)
+            self.assertIn("<figcaption>", block, rel)
+            self.assertNotIn("<svg", block, rel)
+            path = folder / webp
+            self.assertTrue(path.is_file(), webp)
+            self.assertEqual(webp_dimensions(path), (1320, 840), webp)
+            self.assertGreater(path.stat().st_size, 10 * 1024, webp)
+            self.assertLess(path.stat().st_size, 160 * 1024, webp)
+
+    def test_module_1_graphic_is_not_reused_in_another_public_module_of_same_guide(self):
+        for slug, webp in self.M1_GRAFICAS.items():
+            for page in sorted((ROOT / "guias" / slug).rglob("index.html")):
+                if page.parent.name == "modulo-1":
+                    continue
+                html = page.read_text(encoding="utf-8")
+                self.assertNotIn(f"guias-graficas/{webp}", html, f"{webp} repetida en {page.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
     unittest.main()
 
