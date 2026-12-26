@@ -1045,7 +1045,7 @@
       art: "/assets/editorial/g3-apertura.webp"
     },
     "tartamudez": {
-      title: "Tartamudez en infancia y adultos",
+      title: "Tartamudez infantil",
       art: "/assets/editorial/g4-apertura.webp"
     },
     "dislexia-lectoescritura": {
@@ -1063,6 +1063,22 @@
     "lenguaje-infantil-comprension-tdl": {
       title: "Lenguaje infantil, comprensión y TDL",
       art: "/assets/guias/lenguaje-infantil-comprension-tdl/tdl-m1-portada.webp"
+    },
+    "tartamudez-adultos": {
+      title: "Tartamudez en adultos",
+      art: "/assets/img/guias-graficas/tartamudez-adultos-m1.webp"
+    },
+    "pronunciacion-adultos": {
+      title: "Pronunciación y la /r/ en adultos",
+      art: "/assets/img/guias-graficas/pronunciacion-adultos-m1.webp"
+    },
+    "deglucion-adultos": {
+      title: "Deglución atípica y ortodoncia en adultos",
+      art: "/assets/img/guias-graficas/deglucion-adultos-m1.webp"
+    },
+    "disfonia-infantil": {
+      title: "Voz infantil y ronquera frecuente",
+      art: "/assets/img/guias-graficas/disfonia-infantil-m1.webp"
     }
   };
   var STRIPE_JS_SRC = "https://js.stripe.com/v3/";

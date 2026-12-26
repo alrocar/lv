@@ -100,7 +100,7 @@
 <a class="guia-button" href="#para-quien">Elegir mi guía</a>
 <img class="lv-owl" src="/assets/mascot/buho-pensando.webp" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">
 </div>
-<a class="guia-text-link" href="#catalogo">Ver las 8 guías</a>
+<a class="guia-text-link" href="#catalogo">Ver las 12 guías</a>
 </div>
 </div>
 </section>
@@ -124,36 +124,27 @@
 <div class="guia-selector-step" data-guia-step="2" hidden>
 <h2>¿Qué es lo que más preocupa ahora?</h2>
 <div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="bebe" hidden>
-<button type="button" data-guia-symptom="bebe-habla" data-guia-ask="habla" aria-pressed="false">Habla tardía, dice pocas palabras o no junta frases</button>
-<button type="button" data-guia-symptom="bebe-entiende" data-guia-ask="habla" aria-pressed="false">No se le entiende bien al hablar</button>
-<button type="button" data-guia-symptom="bebe-tartamudez" aria-pressed="false">Tartamudez o bloqueos</button>
-<button type="button" data-guia-symptom="bebe-masticacion" aria-pressed="false">Masticación, deglución o respiración oral</button>
-<button type="button" data-guia-symptom="bebe-lectura" aria-pressed="false">Lectura temprana, atención o comprensión</button>
+<button type="button" data-guia-symptom="bebe-habla" data-guia-ask="habla" aria-pressed="false">Habla tardía, pocas palabras o no se le entiende bien</button>
 <button type="button" data-guia-symptom="bebe-otro" aria-pressed="false">Otro motivo</button>
 </div>
 <div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="nino" hidden>
+<button type="button" data-guia-symptom="nino-lenguaje" aria-pressed="false">Lenguaje: vocabulario, frases, comprensión o TDL</button>
+<button type="button" data-guia-symptom="nino-tartamudez" aria-pressed="false">Tartamudez o bloqueos al hablar</button>
 <button type="button" data-guia-symptom="nino-pronunciacion" aria-pressed="false">Pronunciación (la /r/, /s/ u otros sonidos)</button>
-<button type="button" data-guia-symptom="nino-lenguaje" aria-pressed="false">Lenguaje: vocabulario, frases, comprensión o TDL/TEL</button>
-<button type="button" data-guia-symptom="nino-tartamudez" aria-pressed="false">Tartamudez o fluidez al hablar</button>
-<button type="button" data-guia-symptom="nino-lectura" aria-pressed="false">Lectura, escritura o dislexia</button>
 <button type="button" data-guia-symptom="nino-deglucion" aria-pressed="false">Deglución atípica, ortodoncia o respiración oral</button>
-<button type="button" data-guia-symptom="nino-voz" aria-pressed="false">Voz (ronquera frecuente)</button>
+<button type="button" data-guia-symptom="nino-lectura" aria-pressed="false">Lectura, escritura o dislexia</button>
+<button type="button" data-guia-symptom="nino-voz" aria-pressed="false">Voz infantil (ronquera o afonía frecuente)</button>
 <button type="button" data-guia-symptom="nino-otro" aria-pressed="false">Otro motivo</button>
 </div>
 <div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="adulto" hidden>
-<button type="button" data-guia-symptom="adulto-tartamudez" aria-pressed="false">Tartamudez o bloqueos al hablar</button>
-<button type="button" data-guia-symptom="adulto-lenguaje" aria-pressed="false">Lenguaje, expresión o encontrar palabras</button>
 <button type="button" data-guia-symptom="adulto-voz" aria-pressed="false">Voz: disfonía, fatiga vocal, nódulos o uso profesional</button>
-<button type="button" data-guia-symptom="adulto-pronunciacion" aria-pressed="false">Pronunciación o dicción</button>
-<button type="button" data-guia-symptom="adulto-deglucion" aria-pressed="false">Deglución atípica (ortodoncia) o dificultad al tragar (disfagia)</button>
-<button type="button" data-guia-symptom="adulto-neuro" aria-pressed="false">Comunicación tras ictus, lesión o enfermedad neurológica</button>
+<button type="button" data-guia-symptom="adulto-tartamudez" aria-pressed="false">Tartamudez o bloqueos al hablar</button>
+<button type="button" data-guia-symptom="adulto-pronunciacion" aria-pressed="false">Pronunciación, la /r/ o dicción</button>
+<button type="button" data-guia-symptom="adulto-deglucion" aria-pressed="false">Deglución atípica u ortodoncia en adultos</button>
 <button type="button" data-guia-symptom="adulto-otro" aria-pressed="false">Otro motivo</button>
 </div>
 <div class="guia-tap-list guia-selector-symptoms" data-guia-symptoms="familiar" hidden>
-<button type="button" data-guia-symptom="familiar-afasia" aria-pressed="false">Afasia o pérdida del lenguaje</button>
-<button type="button" data-guia-symptom="familiar-disartria" aria-pressed="false">Habla poco clara o lenta (disartria / apraxia)</button>
-<button type="button" data-guia-symptom="familiar-disfagia" aria-pressed="false">Dificultad para tragar alimentos o líquidos (disfagia)</button>
-<button type="button" data-guia-symptom="familiar-memoria" aria-pressed="false">Memoria, atención o comunicación diaria</button>
+<button type="button" data-guia-symptom="familiar-afasia" aria-pressed="false">Afasia, habla poco clara o dificultad para tragar (disfagia)</button>
 <button type="button" data-guia-symptom="familiar-otro" aria-pressed="false">Otro motivo</button>
 </div>
 </div>
@@ -173,26 +164,28 @@
 </section>
 
 <section class="guia-section guia-wrap" id="catalogo" aria-labelledby="catalogo-title">
-<h2 id="catalogo-title">Las 8 guías</h2>
-<p>Infancia y tartamudez primero. Voz e ictus, igual de a mano.</p>
-<div class="guia-group">Infancia</div>
+<h2 id="catalogo-title">Las 12 guías</h2>
+<div class="guia-group">Bebés y primera infancia (0–4 años)</div>
 <div class="guia-catalog">
 <article class="guia-card is-featured" data-guide-card="habla" id="guia-habla">
 <div class="guia-card-top">
 <div>
-<span class="card-number">01 / Infancia</span>
+<span class="card-number">01 / 0–4 años</span>
 <h3>Habla de 18 a 48 meses</h3>
 </div>
 <span class="guia-icon-btn" aria-hidden="true">→</span>
 </div>
 <img class="guia-card-art" src="/assets/editorial/habla-18-48-apertura.webp" width="1200" height="840" alt="" decoding="async">
-<p>Si habla poco, tarde o no se le entiende.</p>
+<p>Si dice pocas palabras, no junta frases o no se le entiende bien.</p>
 <div class="guia-card-actions">
 <a class="guia-card-primary" href="/guias/habla-18-48-meses/">Leer guía</a>
 </div>
 <div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
 </article>
-<article class="guia-card is-featured" data-guide-card="tdl" id="guia-tdl">
+</div>
+<div class="guia-group">Infancia y adolescencia (para familias)</div>
+<div class="guia-catalog">
+<article class="guia-card" data-guide-card="lenguaje" id="guia-lenguaje">
 <div class="guia-card-top">
 <div>
 <span class="card-number">02 / Infancia</span>
@@ -201,22 +194,37 @@
 <span class="guia-icon-btn" aria-hidden="true">→</span>
 </div>
 <img class="guia-card-art" src="/assets/guias/lenguaje-infantil-comprension-tdl/tdl-m1-portada.webp" width="1200" height="840" alt="" decoding="async">
-<p>Si le cuesta entender, hablar o contar su día.</p>
+<p>Si le cuesta entender, armar frases o contar su día.</p>
 <div class="guia-card-actions">
 <a class="guia-card-primary" href="/guias/lenguaje-infantil-comprension-tdl/">Leer guía</a>
 </div>
 <div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
 </article>
-<article class="guia-card" data-guide-card="erre" id="guia-erre">
+<article class="guia-card is-featured" data-guide-card="tartamudez" id="guia-tartamudez">
 <div class="guia-card-top">
 <div>
 <span class="card-number">03 / Infancia</span>
+<h3>Tartamudez infantil</h3>
+</div>
+<span class="guia-icon-btn" aria-hidden="true">→</span>
+</div>
+<img class="guia-card-art" src="/assets/editorial/g4-apertura.webp" width="1200" height="840" alt="" decoding="async">
+<p>Si se atasca, repite sílabas o se bloquea al hablar.</p>
+<div class="guia-card-actions">
+<a class="guia-card-primary" href="/guias/tartamudez/">Leer guía</a>
+</div>
+<div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
+</article>
+<article class="guia-card" data-guide-card="rotacismo" id="guia-rotacismo">
+<div class="guia-card-top">
+<div>
+<span class="card-number">04 / Infancia</span>
 <h3>Rotacismo y sonidos difíciles</h3>
 </div>
 <span class="guia-icon-btn" aria-hidden="true">→</span>
 </div>
 <img class="guia-card-art" src="/assets/editorial/g2-apertura.webp" width="1200" height="840" alt="" decoding="async">
-<p>Si no sale la R o se cambian sonidos.</p>
+<p>Si no le sale la /r/, la /s/ u otros sonidos.</p>
 <div class="guia-card-actions">
 <a class="guia-card-primary" href="/guias/rotacismo-sonidos-dificiles/">Leer guía</a>
 </div>
@@ -225,13 +233,13 @@
 <article class="guia-card" data-guide-card="deglucion" id="guia-deglucion">
 <div class="guia-card-top">
 <div>
-<span class="card-number">04 / Infancia</span>
-<h3>Deglución y respiración oral</h3>
+<span class="card-number">05 / Infancia</span>
+<h3>Deglución atípica y respiración oral</h3>
 </div>
 <span class="guia-icon-btn" aria-hidden="true">→</span>
 </div>
 <img class="guia-card-art" src="/assets/editorial/g3-apertura.webp" width="1200" height="840" alt="" decoding="async">
-<p>Si respira por la boca o empuja con la lengua.</p>
+<p>Si respira por la boca, empuja los dientes o lleva ortodoncia.</p>
 <div class="guia-card-actions">
 <a class="guia-card-primary" href="/guias/deglucion-atipica-respiracion-oral/">Leer guía</a>
 </div>
@@ -240,7 +248,7 @@
 <article class="guia-card" data-guide-card="dislexia" id="guia-dislexia">
 <div class="guia-card-top">
 <div>
-<span class="card-number">05 / Infancia</span>
+<span class="card-number">06 / Infancia</span>
 <h3>Dislexia y lectoescritura</h3>
 </div>
 <span class="guia-icon-btn" aria-hidden="true">→</span>
@@ -252,52 +260,97 @@
 </div>
 <div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
 </article>
-</div>
-<div class="guia-group">Tartamudez</div>
-<div class="guia-catalog">
-<article class="guia-card is-featured" data-guide-card="tartamudez" id="guia-tartamudez">
+<article class="guia-card" data-guide-card="disfonia-infantil" id="guia-disfonia-infantil">
 <div class="guia-card-top">
 <div>
-<span class="card-number">06 / Tartamudez</span>
-<h3>Tartamudez</h3>
+<span class="card-number">07 / Infancia</span>
+<h3>Voz infantil y ronquera frecuente</h3>
 </div>
 <span class="guia-icon-btn" aria-hidden="true">→</span>
 </div>
-<img class="guia-card-art" src="/assets/editorial/g4-apertura.webp" width="1200" height="840" alt="" decoding="async">
-<p>Si se atasca, repite o bloquea al hablar.</p>
+<img class="guia-card-art" src="/assets/img/guias-graficas/disfonia-infantil-m1.webp" width="1320" height="840" alt="" decoding="async">
+<p>Si acaba las tardes ronco, afónico o compite con el ruido.</p>
 <div class="guia-card-actions">
-<a class="guia-card-primary" href="/guias/tartamudez/">Leer guía</a>
+<a class="guia-card-primary" href="/guias/disfonia-infantil/">Leer guía</a>
 </div>
 <div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
 </article>
 </div>
-<div class="guia-group">Voz e ictus</div>
+<div class="guia-group">Adultos</div>
 <div class="guia-catalog">
 <article class="guia-card" data-guide-card="voz" id="guia-voz">
 <div class="guia-card-top">
 <div>
-<span class="card-number">07 / Voz</span>
-<h3>Voz y fatiga vocal</h3>
+<span class="card-number">08 / Adultos</span>
+<h3>Voz, disfonía y fatiga vocal</h3>
 </div>
 <span class="guia-icon-btn" aria-hidden="true">→</span>
 </div>
 <img class="guia-card-art" src="/assets/guias/voz-disfonia-fatiga-vocal/voz-m1-portada.webp" width="1200" height="840" alt="" decoding="async">
-<p>Si la voz se cansa, hay ronquera o afonía.</p>
+<p>Si la voz se te cansa, hay ronquera, nódulos o uso profesional.</p>
 <div class="guia-card-actions">
 <a class="guia-card-primary" href="/guias/voz-disfonia-fatiga-vocal/">Leer guía</a>
 </div>
 <div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
 </article>
+<article class="guia-card" data-guide-card="tartamudez-adultos" id="guia-tartamudez-adultos">
+<div class="guia-card-top">
+<div>
+<span class="card-number">09 / Adultos</span>
+<h3>Tartamudez en adultos</h3>
+</div>
+<span class="guia-icon-btn" aria-hidden="true">→</span>
+</div>
+<img class="guia-card-art" src="/assets/img/guias-graficas/tartamudez-adultos-m1.webp" width="1320" height="840" alt="" decoding="async">
+<p>Si te bloqueas al hablar, cambias palabras o evitas llamadas.</p>
+<div class="guia-card-actions">
+<a class="guia-card-primary" href="/guias/tartamudez-adultos/">Leer guía</a>
+</div>
+<div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
+</article>
+<article class="guia-card" data-guide-card="pronunciacion-adultos" id="guia-pronunciacion-adultos">
+<div class="guia-card-top">
+<div>
+<span class="card-number">10 / Adultos</span>
+<h3>Pronunciación y la /r/ en adultos</h3>
+</div>
+<span class="guia-icon-btn" aria-hidden="true">→</span>
+</div>
+<img class="guia-card-art" src="/assets/img/guias-graficas/pronunciacion-adultos-m1.webp" width="1320" height="840" alt="" decoding="async">
+<p>Si de adulto no te sale la /r/, seseas o quieres mejorar tu dicción.</p>
+<div class="guia-card-actions">
+<a class="guia-card-primary" href="/guias/pronunciacion-adultos/">Leer guía</a>
+</div>
+<div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
+</article>
+<article class="guia-card" data-guide-card="deglucion-adultos" id="guia-deglucion-adultos">
+<div class="guia-card-top">
+<div>
+<span class="card-number">11 / Adultos</span>
+<h3>Deglución atípica y ortodoncia en adultos</h3>
+</div>
+<span class="guia-icon-btn" aria-hidden="true">→</span>
+</div>
+<img class="guia-card-art" src="/assets/img/guias-graficas/deglucion-adultos-m1.webp" width="1320" height="840" alt="" decoding="async">
+<p>Si tu lengua empuja los dientes o quieres evitar recidiva tras el aparato.</p>
+<div class="guia-card-actions">
+<a class="guia-card-primary" href="/guias/deglucion-adultos/">Leer guía</a>
+</div>
+<div class="guia-card-meta"><span class="guia-tag">6 módulos</span></div>
+</article>
+</div>
+<div class="guia-group">Familias de un adulto tras ictus o daño cerebral</div>
+<div class="guia-catalog">
 <article class="guia-card" data-guide-card="ictus" id="guia-ictus">
 <div class="guia-card-top">
 <div>
-<span class="card-number">08 / Ictus</span>
+<span class="card-number">12 / Ictus</span>
 <h3>Familiares tras un ictus</h3>
 </div>
 <span class="guia-icon-btn" aria-hidden="true">→</span>
 </div>
 <img class="guia-card-art" src="/assets/editorial/g6-apertura.webp" width="1200" height="840" alt="" decoding="async">
-<p>Si de pronto cuesta hablar o tragar.</p>
+<p>Si hay afasia, habla poco clara o dificultad para tragar (disfagia).</p>
 <div class="guia-card-actions">
 <a class="guia-card-primary" href="/guias/familiares-ictus-afasia-disfagia/">Leer guía</a>
 </div>

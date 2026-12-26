@@ -9,33 +9,24 @@ GUIDE_HUB = ROOT / "guias/index.html"
 
 SYMPTOM_IDS = [
     "bebe-habla",
-    "bebe-entiende",
-    "bebe-tartamudez",
-    "bebe-masticacion",
-    "bebe-lectura",
     "bebe-otro",
-    "nino-pronunciacion",
     "nino-lenguaje",
     "nino-tartamudez",
-    "nino-lectura",
+    "nino-pronunciacion",
     "nino-deglucion",
+    "nino-lectura",
     "nino-voz",
     "nino-otro",
-    "adulto-tartamudez",
-    "adulto-lenguaje",
     "adulto-voz",
+    "adulto-tartamudez",
     "adulto-pronunciacion",
     "adulto-deglucion",
-    "adulto-neuro",
     "adulto-otro",
     "familiar-afasia",
-    "familiar-disartria",
-    "familiar-disfagia",
-    "familiar-memoria",
     "familiar-otro",
     "bebe-consulta",
 ]
-ASK_IDS = {"bebe-habla", "bebe-entiende"}
+ASK_IDS = {"bebe-habla"}
 HREF_RE = re.compile(
     r"""(?:primaryHref|guideHref|pageHref|glossaryHref):\s*["']([^"']+)["']"""
 )
