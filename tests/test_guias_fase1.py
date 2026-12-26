@@ -55,7 +55,7 @@ PRIORITY_PAGES = {
     "logopeda-infantil-valencia/index.html": "/guias/",
     "logopeda-online/index.html": "/guias/",
     "logopeda-voz/index.html": "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
-    "logopeda-afasia/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
+    "logopeda-afasia/index.html": "/guias/familiares-ictus-afasia-disfagia/",
     "estimulacion-lenguaje-bebe/index.html": "/guias/habla-18-48-meses/modulo-1/",
     "disfemia-que-es/index.html": "/guias/tartamudez/modulo-1/",
     "tartamudez-2/index.html": "/guias/tartamudez/modulo-1/",
@@ -65,14 +65,14 @@ PRIORITY_PAGES = {
     "deglucion/index.html": "/guias/deglucion-atipica-respiracion-oral/modulo-1/",
     "disartria/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
     "dano-cerebral-ictus/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
-    "pronunciar-la-r-de-adultos/index.html": "/guias/rotacismo-sonidos-dificiles/modulo-1/",
-    "juegos-para-ninos-con-dislexia/index.html": "/guias/dislexia-lectoescritura/modulo-1/",
-    "el-agramatismo-y-el-paragramatismo-en-afasia/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
+    "pronunciar-la-r-de-adultos/index.html": "/guias/rotacismo-sonidos-dificiles/",
+    "juegos-para-ninos-con-dislexia/index.html": "/guias/dislexia-lectoescritura/",
+    "el-agramatismo-y-el-paragramatismo-en-afasia/index.html": "/guias/familiares-ictus-afasia-disfagia/",
     "que-es-la-conciencia-fonologica/index.html": "/guias/dislexia-lectoescritura/modulo-1/",
     "5-fases-rehabilitacion-de-logopedia-tras-un-ictus/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
-    "tartamudez-ejercicios-para-relajar-la-musculatura-fonadora/index.html": "/guias/tartamudez/modulo-1/",
+    "tartamudez-ejercicios-para-relajar-la-musculatura-fonadora/index.html": "/guias/tartamudez/",
     "dislalia-fonema-k-y-z/index.html": "/guias/rotacismo-sonidos-dificiles/modulo-1/",
-    "uso-excesivo-del-biberon-y-la-logopedia/index.html": "/guias/deglucion-atipica-respiracion-oral/modulo-1/",
+    "uso-excesivo-del-biberon-y-la-logopedia/index.html": "/guias/deglucion-atipica-respiracion-oral/",
 }
 
 
