@@ -38,7 +38,12 @@ class GuiasSliceTests(unittest.TestCase):
             path = ROOT / name
             self.assertTrue(path.is_file(), name)
             source = path.read_text(encoding="utf-8")
-            if name == "guias/index.html":
+            if name in {
+                "guias/index.html",
+                "guias/habla-18-48-meses/index.html",
+                "guias/habla-18-48-meses/modulo-1/index.html",
+            }:
+                self.assertNotIn("noindex", source, name)
                 self.assertNotIn('name="robots"', source, name)
             else:
                 self.assertIn('<meta name="robots" content="noindex, nofollow">', source, name)
@@ -882,6 +887,61 @@ class GuiaCardClickableTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
         self.assertIn("<title>PASS</title>", stdout, stdout[stdout.find("<pre"):stdout.find("<pre") + 2000])
+
+GUIDE_SLUGS = [
+    "habla-18-48-meses",
+    "rotacismo-sonidos-dificiles",
+    "deglucion-atipica-respiracion-oral",
+    "tartamudez",
+    "dislexia-lectoescritura",
+    "familiares-ictus-afasia-disfagia",
+    "voz-disfonia-fatiga-vocal",
+    "lenguaje-infantil-comprension-tdl",
+]
+
+
+class GuiasIndexingTests(unittest.TestCase):
+    def test_public_guide_covers_and_module_one_are_indexable_and_in_sitemap(self):
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("noindex", hub)
+        self.assertNotIn('name="robots"', hub)
+        self.assertIn("<loc>https://logopedavalencia.com/guias/</loc>", sitemap)
+        self.assertEqual(len(GUIDE_SLUGS), 8)
+        for slug in GUIDE_SLUGS:
+            for rel, url in (
+                ("index.html", f"https://logopedavalencia.com/guias/{slug}/"),
+                ("modulo-1/index.html", f"https://logopedavalencia.com/guias/{slug}/modulo-1/"),
+            ):
+                source = (ROOT / f"guias/{slug}/{rel}").read_text(encoding="utf-8")
+                self.assertNotIn("noindex", source, url)
+                self.assertNotIn('name="robots"', source, url)
+                self.assertEqual(
+                    source.count(f'<link rel="canonical" href="{url}">'),
+                    1,
+                    url,
+                )
+                self.assertEqual(sitemap.count(f"<loc>{url}</loc>"), 1, url)
+
+    def test_locked_modules_printables_and_advice_stay_noindex_and_out_of_sitemap(self):
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for slug in GUIDE_SLUGS:
+            private = [f"guias/{slug}/modulo-{n}/index.html" for n in range(2, 7)]
+            private.append(f"guias/{slug}/imprimibles/index.html")
+            for name in private:
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertIn(
+                    '<meta name="robots" content="noindex, nofollow">',
+                    source,
+                    name,
+                )
+                url = "https://logopedavalencia.com/" + name[: -len("index.html")]
+                self.assertNotIn(url, sitemap, name)
+        advice = (ROOT / "guias/asesoria-personalizada/index.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex, nofollow">', advice)
+        for marker in ("/modulo-2/", "/modulo-3/", "/modulo-4/", "/modulo-5/", "/modulo-6/", "/imprimibles/"):
+            self.assertNotIn(marker, sitemap, marker)
+
 
 if __name__ == "__main__":
     unittest.main()
