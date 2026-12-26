@@ -1230,7 +1230,7 @@
     var total = document.querySelector("[data-guia-pago-total]");
     var note = document.querySelector("[data-guia-pago-total-nota]");
     if (total) total.textContent = "69 €";
-    if (note) note.textContent = "Asesoría personalizada, IVA incluido · pago único.";
+    if (note) note.textContent = "Asesoría personalizada · pago único.";
   }
 
   function fillPagoGuide(slug) {
@@ -1300,7 +1300,7 @@
             OWL_HTML +
           '</div>' +
           '<figure class="guia-pago-arte"><img data-guia-pago-arte src="" width="1200" height="840" alt="" decoding="async"></figure>' +
-          '<p class="guia-pago-precio"><strong data-guia-pago-total>69 €</strong> <span data-guia-pago-total-nota>Asesoría personalizada, IVA incluido · pago único.</span></p>' +
+          '<p class="guia-pago-precio"><strong data-guia-pago-total>69 €</strong> <span data-guia-pago-total-nota>Asesoría personalizada · pago único.</span></p>' +
           '<label class="guia-pago-asesoria" data-guia-pago-asesoria hidden>' +
             '<input type="checkbox" data-guia-pago-asesoria-check>' +
             '<span>' +
