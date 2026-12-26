@@ -955,5 +955,53 @@ class GuiasMarkPerModuleTests(unittest.TestCase):
             self.assertNotIn("<mark", source, name)
 
 
+
+
+class GuiasGraficasV3Tests(unittest.TestCase):
+    EXPECTED_WEBPS = [
+        "tartamudez-m1-cremallera.webp",
+        "tdl-m3-ganchos.webp",
+        "dislexia-m3-silabas.webp",
+        "voz-m1-mecanismo.webp",
+        "deglucion-m4-paladar.webp",
+        "habla-m1-pausa.webp",
+        "rotacismo-m1-tiempos.webp",
+        "afasia-m2-puentes.webp",
+        "voz-m4-descanso.webp",
+        "tdl-m2-una-orden.webp",
+    ]
+
+    def test_v3_editorial_graphics_assets_and_m1_figures(self):
+        folder = ROOT / "assets/img/guias-graficas"
+        for name in self.EXPECTED_WEBPS:
+            path = folder / name
+            self.assertTrue(path.is_file(), name)
+            size = path.stat().st_size
+            self.assertGreater(size, 10 * 1024, name)
+            self.assertLess(size, 160 * 1024, f"{name}: {size} bytes")
+            self.assertEqual(webp_dimensions(path), (1320, 840), name)
+
+        css = (ROOT / "assets/guias.css").read_text(encoding="utf-8")
+        self.assertIn(".guia-grafica img", css)
+        self.assertIn("width: 100%;", css)
+        self.assertIn("height: auto;", css)
+
+        m1_expected = {
+            "guias/habla-18-48-meses/modulo-1/index.html": "habla-m1-pausa.webp",
+            "guias/tartamudez/modulo-1/index.html": "tartamudez-m1-cremallera.webp",
+            "guias/rotacismo-sonidos-dificiles/modulo-1/index.html": "rotacismo-m1-tiempos.webp",
+            "guias/voz-disfonia-fatiga-vocal/modulo-1/index.html": "voz-m1-mecanismo.webp",
+        }
+        for rel, webp in m1_expected.items():
+            html = (ROOT / rel).read_text(encoding="utf-8")
+            m = re.search(r'<figure class="guia-grafica">(.*?)</figure>', html, re.S)
+            self.assertIsNotNone(m, rel)
+            block = m.group(1)
+            self.assertIn(f'/assets/img/guias-graficas/{webp}', block, rel)
+            self.assertIn('width="1320" height="840"', block, rel)
+            self.assertIn("<figcaption>", block, rel)
+            self.assertNotIn("<svg", block, rel)
+
+
 if __name__ == "__main__":
     unittest.main()
