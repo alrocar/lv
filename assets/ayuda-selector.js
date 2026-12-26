@@ -121,7 +121,7 @@
     "bebe-habla": {
       kind: "available",
       title: "Habla y lenguaje de 18 a 48 meses",
-      text: "Si dice pocas palabras o no junta frases, empezad por la guía gratis de 18 a 48 meses. El Módulo 1 está abierto: en 8 minutos tenéis el ciclo de esperar, mirar lo mismo y devolver una palabra más. El resto se abre con vuestro correo.",
+      text: "Si dice pocas palabras o todavía no junta frases, os recomiendo empezar por esta guía. En el Módulo 1 veréis cómo esperar, mirar lo mismo y devolverle una palabra más.",
       primaryHref: "/guias/habla-18-48-meses/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/habla-18-48-meses/",
@@ -130,12 +130,14 @@
       pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/mi-hijo-no-habla-con-2-anos/",
       glossaryLabel: "Si dice pocas palabras o no habla con 2 años",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/habla-18-48-meses/",
+      ctaLabel: "Ir a la guía"
     },
     "bebe-entiende": {
       kind: "available",
       title: "Habla y lenguaje de 18 a 48 meses",
-      text: "Si habla poco, tarde o no se le entiende, la guía de 18 a 48 meses os deja rutinas cortas para casa. El Módulo 1 está abierto. Si las palabras salen distintas cada vez, mirad también la entrada de apraxia.",
+      text: "Si habla poco, tarde o cuesta entenderle, esta guía os deja rutinas cortas para casa. Empezad por el primer módulo e id a vuestro ritmo.",
       primaryHref: "/guias/habla-18-48-meses/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/habla-18-48-meses/",
@@ -144,23 +146,27 @@
       pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/habla-muy-rapido-y-no-se-le-entiende/",
       glossaryLabel: "Si habla muy rápido y no se le entiende",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/habla-18-48-meses/",
+      ctaLabel: "Ir a la guía"
     },
     "bebe-consulta": {
       kind: "contact",
       title: "Lo vemos en consulta",
-      text: "Una guía ayuda y no sustituye una valoración. Si preferís que mire el caso con calma, en consulta o por videollamada, escribidme o llamadme. Os escucho y os digo lo que observo.",
+      text: "Una guía ayuda, pero no sustituye una valoración. Si preferís que mire el caso con calma, escribidme y lo vemos en consulta o por videollamada.",
       guideHref: "/guias/habla-18-48-meses/",
       guideLabel: "Si luego queréis la guía de 18 a 48 meses",
       pageHref: "/contacto/",
       pageLabel: "Escribirme desde contacto",
       glossaryHref: "/glosario/mi-hijo-no-habla-con-2-anos/",
-      glossaryLabel: "Si dice pocas palabras o no habla con 2 años"
+      glossaryLabel: "Si dice pocas palabras o no habla con 2 años",
+      ctaHref: "/contacto/",
+      ctaLabel: "Escribirme"
     },
     "bebe-tartamudez": {
       kind: "available",
       title: "Tartamudez",
-      text: "Si se atasca, repite sílabas o bloquea, empezad por la guía de tartamudez. El Módulo 1 está abierto: en unos minutos veis qué observar y cómo bajar la presión sin terminar sus frases.",
+      text: "Si se atasca, repite sílabas o se bloquea, os recomiendo la guía de tartamudez. Ahí veréis qué observar y cómo bajar la presión sin terminar sus frases.",
       primaryHref: "/guias/tartamudez/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/tartamudez/",
@@ -170,12 +176,14 @@
       pageLabel: "Leer sobre tartamudez",
       glossaryHref: "/glosario/",
       glossaryLabel: "Ver el glosario de síntomas",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/tartamudez/",
+      ctaLabel: "Ir a la guía"
     },
     "bebe-masticacion": {
       kind: "available",
       title: "Masticación, deglución y respiración oral",
-      text: "Si no mastica, empuja la comida o respira por la boca, empezad por la guía de deglución atípica. El Módulo 1 está abierto: primero se mira si la nariz está libre y qué se ve al tragar.",
+      text: "Si no mastica, empuja la comida o respira por la boca, os recomiendo la guía de deglución atípica. Primero miramos si la nariz está libre y qué se ve al tragar.",
       primaryHref: "/guias/deglucion-atipica-respiracion-oral/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/deglucion-atipica-respiracion-oral/",
@@ -185,34 +193,40 @@
       pageLabel: "Leer sobre deglución",
       glossaryHref: "/glosario/mi-hijo-no-mastica-la-comida/",
       glossaryLabel: "Si no mastica la comida",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/deglucion-atipica-respiracion-oral/",
+      ctaLabel: "Ir a la guía"
     },
     "bebe-lectura": {
       kind: "soon",
       title: "Atención, comprensión y lectura temprana",
-      text: "Todavía no hay una guía abierta de lectura temprana. En el catálogo está la de dislexia para más adelante. Ahora os dejo logopedia infantil y, si no entiende cuando le habláis, esa entrada del glosario.",
+      text: "Todavía no tengo una guía de lectura temprana. Si le cuesta entenderos cuando le habláis, la de lenguaje infantil y TDL os orienta mejor desde ya.",
       guideHref: "/guias/#catalogo",
       guideLabel: "Ver el catálogo de guías",
       pageHref: "/logopeda-infantil-valencia/",
       pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
-      glossaryLabel: "Si no entiende cuando le habláis"
+      glossaryLabel: "Si no entiende cuando le habláis",
+      ctaHref: "/guias/lenguaje-infantil-comprension-tdl/",
+      ctaLabel: "Ir a la guía"
     },
     "bebe-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo, empezad por el glosario de síntomas o el catálogo de guías. Si preferís, escribidme: os ayudo a ordenar lo que veis en casa.",
+      text: "Si no encaja del todo, en el catálogo están las ocho guías. Elegid la que más se parezca a lo que veis en casa y empezad por ahí.",
       guideHref: "/guias/#catalogo",
       guideLabel: "Ver el catálogo de guías",
       pageHref: "/glosario/",
       pageLabel: "Abrir el glosario de síntomas",
       glossaryHref: "/logopeda-infantil-valencia/",
-      glossaryLabel: "Leer sobre logopedia infantil"
+      glossaryLabel: "Leer sobre logopedia infantil",
+      ctaHref: "/guias/#catalogo",
+      ctaLabel: "Ver las 8 guías"
     },
     "nino-pronunciacion": {
       kind: "available",
       title: "Rotacismo y sonidos difíciles",
-      text: "Si no sale la /r/, cambia sonidos o cuesta entenderle, empezad por la guía de rotacismo. El Módulo 1 está abierto: qué sonidos toca a cada edad y por qué no sirven las velas.",
+      text: "Si no sale la /r/, cambia sonidos o cuesta entenderle, os recomiendo la guía de rotacismo. Ahí veréis qué sonidos toca decir a cada edad y por qué no sirven los ejercicios de soplar velas.",
       primaryHref: "/guias/rotacismo-sonidos-dificiles/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/rotacismo-sonidos-dificiles/",
@@ -222,12 +236,14 @@
       pageLabel: "Leer sobre habla y pronunciación",
       glossaryHref: "/glosario/apraxia-del-habla-infantil/",
       glossaryLabel: "Si sabe lo que quiere decir y no le sale",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/rotacismo-sonidos-dificiles/",
+      ctaLabel: "Ir a la guía"
     },
     "nino-lenguaje": {
       kind: "available",
       title: "Lenguaje infantil, comprensión y TDL",
-      text: "Si le cuesta seguir órdenes largas, armar frases o contar su día, empezad por la guía de lenguaje infantil y TDL. El Módulo 1 está abierto: habla frente a lenguaje, qué es el TDL y por qué el bilingüismo no es la causa.",
+      text: "Si le cuesta seguir órdenes, armar frases o contar su día, os recomiendo la guía de lenguaje infantil y TDL. Empieza explicando la diferencia entre habla y lenguaje.",
       primaryHref: "/guias/lenguaje-infantil-comprension-tdl/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/lenguaje-infantil-comprension-tdl/",
@@ -237,12 +253,14 @@
       pageLabel: "Leer sobre logopedia infantil",
       glossaryHref: "/glosario/mi-hijo-no-entiende-cuando-le-hablo/",
       glossaryLabel: "Si no entiende cuando le habláis",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/lenguaje-infantil-comprension-tdl/",
+      ctaLabel: "Ir a la guía"
     },
     "nino-tartamudez": {
       kind: "available",
       title: "Tartamudez",
-      text: "Si se atasca, repite o evita hablar, empezad por la guía de tartamudez. El Módulo 1 está abierto: disfluencias evolutivas frente a señales que piden orientación temprana.",
+      text: "Si se atasca, repite o evita hablar, os recomiendo la guía de tartamudez. Veréis qué disfluencias son propias de la edad y qué señales piden orientación temprana.",
       primaryHref: "/guias/tartamudez/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/tartamudez/",
@@ -252,12 +270,14 @@
       pageLabel: "Leer sobre tartamudez",
       glossaryHref: "/glosario/",
       glossaryLabel: "Ver el glosario de síntomas",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/tartamudez/",
+      ctaLabel: "Ir a la guía"
     },
     "nino-lectura": {
       kind: "available",
       title: "Dislexia y lectoescritura",
-      text: "Si le cuesta leer, escribir o confunde letras, empezad por la guía de dislexia. El Módulo 1 está abierto: mitos, señales reales y cómo leer en casa sin pelear.",
+      text: "Si le cuesta leer, escribir o confunde letras, os recomiendo la guía de dislexia. Separa los mitos de las señales reales y os ayuda a leer en casa sin pelear.",
       primaryHref: "/guias/dislexia-lectoescritura/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/dislexia-lectoescritura/",
@@ -267,12 +287,14 @@
       pageLabel: "Leer sobre dislexia",
       glossaryHref: "/glosario/lee-pero-no-entiende-lo-que-lee/",
       glossaryLabel: "Si lee pero no entiende lo que lee",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/dislexia-lectoescritura/",
+      ctaLabel: "Ir a la guía"
     },
     "nino-deglucion": {
       kind: "available",
       title: "Deglución atípica y respiración oral",
-      text: "Si respira por la boca, empuja los dientes o lleva ortodoncia, empezad por la guía de deglución. El Módulo 1 está abierto: pistas de casa y el orden de mirar primero la nariz.",
+      text: "Si respira por la boca, empuja los dientes o lleva ortodoncia, os recomiendo la guía de deglución atípica. Veréis qué pistas mirar en casa y por qué empezar por la nariz.",
       primaryHref: "/guias/deglucion-atipica-respiracion-oral/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/deglucion-atipica-respiracion-oral/",
@@ -282,12 +304,14 @@
       pageLabel: "Leer sobre deglución",
       glossaryHref: "/glosario/mi-hijo-tiene-la-lengua-pegada/",
       glossaryLabel: "Si tiene la lengua pegada",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/deglucion-atipica-respiracion-oral/",
+      ctaLabel: "Ir a la guía"
     },
     "nino-voz": {
       kind: "available",
       title: "Voz, disfonía y fatiga vocal",
-      text: "Si habla ronco de forma persistente o se queda afónico a menudo, empezad por la guía de voz. El Módulo 1 está abierto: cómo funciona la voz, la regla de las 2 semanas y una autoevaluación orientativa.",
+      text: "Si habla ronco de forma seguida o se queda sin voz a menudo, os recomiendo la guía de voz. Explica cómo funciona la voz y cuándo conviene que la mire un especialista.",
       primaryHref: "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/voz-disfonia-fatiga-vocal/",
@@ -297,23 +321,27 @@
       pageLabel: "Leer sobre voz",
       glossaryHref: "/glosario/mi-hijo-tiene-la-voz-ronca/",
       glossaryLabel: "Si tiene la voz ronca",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/voz-disfonia-fatiga-vocal/",
+      ctaLabel: "Ir a la guía"
     },
     "nino-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo, el glosario y el catálogo de guías os orientan. Si preferís, escribidme y vemos por dónde empezar.",
+      text: "Si no encaja del todo, en el catálogo están las ocho guías. Elegid la que más se parezca a lo que veis en casa y empezad por ahí.",
       guideHref: "/guias/#catalogo",
       guideLabel: "Ver el catálogo de guías",
       pageHref: "/glosario/",
       pageLabel: "Abrir el glosario de síntomas",
       glossaryHref: "/logopeda-infantil-valencia/",
-      glossaryLabel: "Leer sobre logopedia infantil"
+      glossaryLabel: "Leer sobre logopedia infantil",
+      ctaHref: "/guias/#catalogo",
+      ctaLabel: "Ver las 8 guías"
     },
     "adulto-tartamudez": {
       kind: "available",
       title: "Tartamudez en adultos",
-      text: "Si te atascas, bloqueas o evitas situaciones, empezad por la guía de tartamudez. El Módulo 1 está abierto: qué observar y cómo bajar la tensión sin pedirte que hables despacio.",
+      text: "Si te atascas, bloqueas o evitas situaciones, te recomiendo la guía de tartamudez. Verás qué observar y cómo bajar la tensión sin obligarte a hablar despacio.",
       primaryHref: "/guias/tartamudez/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/tartamudez/",
@@ -323,23 +351,27 @@
       pageLabel: "Leer sobre tartamudez",
       glossaryHref: "/glosario/",
       glossaryLabel: "Ver el glosario de síntomas",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/tartamudez/",
+      ctaLabel: "Ir a la guía"
     },
     "adulto-lenguaje": {
       kind: "soon",
       title: "Lenguaje, expresión y encontrar palabras",
-      text: "Si te cuesta expresarte o encontrar las palabras, lo vemos en consulta o por videollamada. Si empezó después de un ictus o una lesión, la ficha del catálogo es la guía para familiares. Mientras tanto, están las páginas de afasia y el glosario.",
+      text: "Si te cuesta expresarte o encontrar las palabras, puedo orientarte en consulta. Si empezó después de un ictus o una lesión, la guía para familiares es el mejor punto de partida.",
       guideHref: "/guias/#guia-ictus",
       guideLabel: "Ver la guía de ictus en el catálogo",
       pageHref: "/logopeda-afasia/",
       pageLabel: "Leer sobre afasia",
       glossaryHref: "/rehabilitar-afasia-en-adultos/",
-      glossaryLabel: "Si hay que rehabilitar la afasia de adulto"
+      glossaryLabel: "Si hay que rehabilitar la afasia de adulto",
+      ctaHref: "/guias/familiares-ictus-afasia-disfagia/",
+      ctaLabel: "Ir a la guía"
     },
     "adulto-voz": {
       kind: "available",
       title: "Voz, disfonía y fatiga vocal",
-      text: "Si te quedas afónico, fuerzas la voz o la usas en el trabajo, empieza por la guía de voz. El Módulo 1 está abierto: cómo funciona tu voz, la regla de las 2 semanas y una autoevaluación orientativa.",
+      text: "Si te quedas sin voz, la fuerzas o la usas en el trabajo, te recomiendo la guía de voz. Explica cómo funciona, la regla de las dos semanas y una autoevaluación orientativa.",
       primaryHref: "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/voz-disfonia-fatiga-vocal/",
@@ -349,12 +381,14 @@
       pageLabel: "Leer sobre voz",
       glossaryHref: "/glosario/me-quedo-afonico-a-menudo/",
       glossaryLabel: "Si te quedas afónico a menudo",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/voz-disfonia-fatiga-vocal/",
+      ctaLabel: "Ir a la guía"
     },
     "adulto-pronunciacion": {
       kind: "available",
       title: "Pronunciación y dicción",
-      text: "Si no te sale la r u otro sonido, empezad por la guía de rotacismo. El Módulo 1 está abierto: también de adulto se puede aprender un patrón nuevo, con práctica corta y oído.",
+      text: "Si no te sale la erre u otro sonido, te recomiendo la guía de rotacismo. También de adulto se puede aprender un patrón nuevo, con práctica corta y trabajo de oído.",
       primaryHref: "/guias/rotacismo-sonidos-dificiles/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/rotacismo-sonidos-dificiles/",
@@ -364,12 +398,14 @@
       pageLabel: "Leer sobre habla y pronunciación",
       glossaryHref: "/pronunciar-la-r-de-adultos/",
       glossaryLabel: "Si quieres pronunciar la r de adulto",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/rotacismo-sonidos-dificiles/",
+      ctaLabel: "Ir a la guía"
     },
     "adulto-deglucion": {
       kind: "available",
       title: "Deglución atípica o dificultad al tragar",
-      text: "La deglución atípica y la disfagia no son lo mismo. Si empujas los dientes o respiras por la boca, empezad por la guía de deglución. Si toses al beber, mirad también la guía de ictus.",
+      text: "La deglución atípica y la dificultad al tragar no son lo mismo. Si empujas los dientes o respiras por la boca, te recomiendo la guía de deglución atípica.",
       primaryHref: "/guias/deglucion-atipica-respiracion-oral/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/deglucion-atipica-respiracion-oral/",
@@ -379,12 +415,14 @@
       pageLabel: "Leer sobre deglución",
       glossaryHref: "/glosario/persona-mayor-se-atraganta/",
       glossaryLabel: "Si hay tos o atragantamiento al comer o beber",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/deglucion-atipica-respiracion-oral/",
+      ctaLabel: "Ir a la guía"
     },
     "adulto-neuro": {
       kind: "available",
       title: "Comunicación tras ictus, lesión o enfermedad neurológica",
-      text: "Si de pronto cuesta hablar, entender o tragar, empezad por la guía para familiares tras un ictus. El Módulo 1 está abierto: afasia, disartria y disfagia, sin tecnicismos.",
+      text: "Si de pronto cuesta hablar, entender o tragar, os recomiendo la guía para familiares tras un ictus. Explica la afasia, la disartria y la disfagia sin tecnicismos.",
       primaryHref: "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/familiares-ictus-afasia-disfagia/",
@@ -394,23 +432,27 @@
       pageLabel: "Leer sobre ictus",
       glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
       glossaryLabel: "Si arrastra las palabras al hablar",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/familiares-ictus-afasia-disfagia/",
+      ctaLabel: "Ir a la guía"
     },
     "adulto-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo, el glosario y el catálogo de guías te orientan. Si prefieres, escríbeme y lo vemos en consulta o por videollamada.",
+      text: "Si no encaja del todo, en el catálogo están las ocho guías. Elige la que más se parezca a lo que te pasa y empieza por ahí.",
       guideHref: "/guias/#catalogo",
       guideLabel: "Ver el catálogo de guías",
       pageHref: "/glosario/",
       pageLabel: "Abrir el glosario de síntomas",
       glossaryHref: "/logopeda-online/",
-      glossaryLabel: "Si te encaja trabajar a distancia"
+      glossaryLabel: "Si te encaja trabajar a distancia",
+      ctaHref: "/guias/#catalogo",
+      ctaLabel: "Ver las 8 guías"
     },
     "familiar-afasia": {
       kind: "available",
       title: "Afasia o pérdida del lenguaje",
-      text: "Si de pronto no encuentra las palabras o no entiende, empezad por la guía para familiares. El Módulo 1 está abierto: la afasia no borra la inteligencia adulta.",
+      text: "Si de pronto no encuentra las palabras o no entiende lo que le decís, os recomiendo la guía para familiares. La afasia no borra la inteligencia adulta.",
       primaryHref: "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/familiares-ictus-afasia-disfagia/",
@@ -420,12 +462,14 @@
       pageLabel: "Leer sobre ictus",
       glossaryHref: "/logopeda-afasia/",
       glossaryLabel: "Leer sobre afasia",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/familiares-ictus-afasia-disfagia/",
+      ctaLabel: "Ir a la guía"
     },
     "familiar-disartria": {
       kind: "available",
       title: "Habla poco clara o lenta",
-      text: "Si el habla se ha vuelto pastosa, lenta o poco clara, empezad por la guía para familiares. El Módulo 1 está abierto: disartria no es lo mismo que afasia.",
+      text: "Si el habla se ha vuelto pastosa, lenta o poco clara, os recomiendo la guía para familiares. Ahí veréis por qué la disartria no es lo mismo que la afasia.",
       primaryHref: "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/familiares-ictus-afasia-disfagia/",
@@ -435,12 +479,14 @@
       pageLabel: "Leer sobre ictus",
       glossaryHref: "/glosario/arrastra-las-palabras-al-hablar/",
       glossaryLabel: "Si arrastra las palabras al hablar",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/familiares-ictus-afasia-disfagia/",
+      ctaLabel: "Ir a la guía"
     },
     "familiar-disfagia": {
       kind: "available",
       title: "Dificultad para tragar",
-      text: "Si tose al beber o le cuesta tragar, empezad por la guía para familiares. El Módulo 1 está abierto: la disfagia es prioridad por el riesgo al comer y beber.",
+      text: "Si tose al beber o le cuesta tragar, os recomiendo la guía para familiares. La disfagia es prioritaria por el riesgo al comer y beber, y conviene saber qué vigilar.",
       primaryHref: "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/familiares-ictus-afasia-disfagia/",
@@ -450,12 +496,14 @@
       pageLabel: "Leer sobre ictus y disfagia",
       glossaryHref: "/glosario/persona-mayor-se-atraganta/",
       glossaryLabel: "Si una persona mayor se atraganta",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/familiares-ictus-afasia-disfagia/",
+      ctaLabel: "Ir a la guía"
     },
     "familiar-memoria": {
       kind: "available",
       title: "Memoria, atención y comunicación diaria",
-      text: "Si cuesta seguir una conversación, recordar o atender en el día a día, empezad por la guía para familiares. El Módulo 1 está abierto: bajar el ruido y dejar tiempo extra.",
+      text: "Si cuesta seguir una conversación, recordar o atender en el día a día, os recomiendo la guía para familiares. Veréis cómo bajar el ruido y dejar tiempo extra.",
       primaryHref: "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
       primaryLabel: "Empezar Módulo 1 gratis",
       guideHref: "/guias/familiares-ictus-afasia-disfagia/",
@@ -465,18 +513,22 @@
       pageLabel: "Leer sobre daño cerebral e ictus",
       glossaryHref: "/glosario/",
       glossaryLabel: "Ver el glosario de síntomas",
-      unlock: true
+      unlock: true,
+      ctaHref: "/guias/familiares-ictus-afasia-disfagia/",
+      ctaLabel: "Ir a la guía"
     },
     "familiar-otro": {
       kind: "contact",
       title: "Cuéntamelo con tus palabras",
-      text: "Si no encaja del todo, la ficha de ictus del catálogo y el glosario os orientan. Si preferís, escribidme y vemos el siguiente paso.",
+      text: "Si no encaja del todo, os recomiendo empezar por la guía para familiares tras un ictus. Reúne pautas para la comunicación, las comidas y el día a día en casa.",
       guideHref: "/guias/#guia-ictus",
       guideLabel: "Ver la guía de ictus en el catálogo",
       pageHref: "/dano-cerebral-ictus/",
       pageLabel: "Leer sobre daño cerebral e ictus",
       glossaryHref: "/glosario/",
-      glossaryLabel: "Ver el glosario de síntomas"
+      glossaryLabel: "Ver el glosario de síntomas",
+      ctaHref: "/guias/familiares-ictus-afasia-disfagia/",
+      ctaLabel: "Ir a la guía"
     }
   };
 
@@ -638,14 +690,18 @@
       html += "<p>" + (guideEntitled && data.kind === "available"
         ? "Ya tenéis la guía completa. Los seis módulos y las fichas A4 están abiertos."
         : data.text) + "</p>";
-      if (data.glossaryHref && data.glossaryLabel) {
-        html += '<p class="guia-selector-more"><a href="' + data.glossaryHref + '">' + data.glossaryLabel + "</a></p>";
-      }
-      if (data.pageHref && data.pageLabel && data.pageHref !== "/contacto/" && data.pageHref !== data.guideHref && data.pageHref !== data.glossaryHref) {
-        html += '<p class="guia-selector-more"><a href="' + data.pageHref + '">' + data.pageLabel + "</a></p>";
+      if (home) {
+        if (data.glossaryHref && data.glossaryLabel) {
+          html += '<p class="guia-selector-more"><a href="' + data.glossaryHref + '">' + data.glossaryLabel + "</a></p>";
+        }
+        if (data.pageHref && data.pageLabel && data.pageHref !== "/contacto/" && data.pageHref !== data.guideHref && data.pageHref !== data.glossaryHref) {
+          html += '<p class="guia-selector-more"><a href="' + data.pageHref + '">' + data.pageLabel + "</a></p>";
+        }
       }
       html += '<div class="guia-selector-actions">';
-      if (home) {
+      if (!home) {
+        html += '<a class="guia-button" href="' + (data.ctaHref || data.guideHref || "/guias/#catalogo") + '">' + (data.ctaLabel || "Ir a la guía") + "</a>";
+      } else {
         if (data.kind === "available") {
           html += '<a class="guia-button" href="' + (data.guideHref || "/guias/habla-18-48-meses/") + '">' + (data.guideLabel || "Ver la guía de 18 a 48 meses") + "</a>";
         } else if (data.guideHref) {
@@ -656,22 +712,6 @@
         html += '<a class="guia-button' + (data.kind === "available" || data.guideHref || (data.pageHref && data.pageHref !== "/contacto/") ? " guia-button-secondary" : "") + '" href="#contacto-form">Pedir valoración</a>';
         html += '<a class="guia-button guia-button-secondary" href="' + contactUrl + '">Escribirme con este caso</a>';
         html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar por WhatsApp</a>';
-      } else if (data.kind === "available") {
-        if (guideEntitled) {
-          html += '<a class="guia-button" href="' + unlockedCtaHref() + '">' + unlockedCtaLabel() + "</a>";
-        } else {
-          html += '<a class="guia-button" href="' + data.primaryHref + '">' + data.primaryLabel + "</a>";
-          html += '<a class="guia-button guia-button-secondary" href="' + (data.guideHref || "/guias/habla-18-48-meses/") + '#desbloquear">Desbloquear gratis con tu correo</a>';
-        }
-        html += '<a class="guia-text-link" href="' + contactUrl + '">Si lo preferís, escribidme y lo vemos</a>';
-      } else {
-        if (data.guideHref) {
-          html += '<a class="guia-button" href="' + data.guideHref + '">' + (data.guideLabel || "Ver esta guía en el catálogo") + "</a>";
-        } else {
-          html += '<a class="guia-button" href="' + data.pageHref + '">' + data.pageLabel + "</a>";
-        }
-        html += '<a class="guia-text-link" href="' + whatsappHref(data.title) + '">Hablar conmigo sin compromiso</a>';
-        html += '<a class="guia-text-link" href="' + contactUrl + '">O déjame tus datos</a>';
       }
       html += "</div>";
       html += '<p class="guia-paywall-status" data-guia-paywall-status hidden role="status" aria-live="polite"></p>';

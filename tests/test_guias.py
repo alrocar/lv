@@ -261,8 +261,10 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("data-guia-selector-chips", hub)
         self.assertIn("Empezar de nuevo", hub)
         self.assertNotIn("← Cambiar", hub)
-        self.assertIn("Guías gratis de logopedia", hub)
-        self.assertIn("guías gratuitas de logopedia para casa", hub)
+        self.assertIn("Guías de logopedia para casa", hub)
+        visible = __import__("re").sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", hub, flags=__import__("re").S)
+        self.assertNotIn("gratis", visible.lower())
+        self.assertIn("retraso del habla, rotacismo, tartamudez", hub)
         self.assertNotIn("guías clínicas", hub.lower())
         self.assertNotIn("guia-eyebrow", hub)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -275,7 +277,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotIn("todas gratis", hub)
         self.assertIn("Núm. Colegiada 46599", hub)
         self.assertIn("Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)", hub)
-        self.assertIn("Soy Laura Vidal Pastor, logopeda colegiada nº 46599", hub)
+        self.assertNotIn("Soy Laura Vidal Pastor", hub)
+        self.assertNotIn("guia-credenciales", hub)
         self.assertNotIn("con Laura", hub)
         self.assertNotIn("que Laura", hub)
         self.assertNotIn("69 €", hub)
@@ -288,15 +291,16 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotIn("Peque de 18 meses a 4 años", hub)
         script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
         selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/ayuda-selector.js?v=20261225-gratis"', hub)
+        self.assertIn('src="/assets/ayuda-selector.js?v=20261226-selector"', hub)
         self.assertIn("Empezar Módulo 1 gratis", selector)
-        self.assertIn("Desbloquear gratis con tu correo", selector)
+        self.assertNotIn("Desbloquear gratis con tu correo", selector)
         self.assertNotIn("29 €", selector)
         self.assertNotIn("Avísame cuando salga la guía completa", selector)
         self.assertIn("habla-18-48-meses", selector)
-        self.assertIn("#desbloquear", selector)
+        self.assertNotIn("#desbloquear", selector)
         self.assertNotIn("data-guia-checkout=", selector)
-        self.assertIn("Hablar conmigo sin compromiso", selector)
+        self.assertNotIn("Hablar conmigo sin compromiso", selector)
+        self.assertNotIn("Si lo preferís, escribidme y lo vemos", selector)
         self.assertIn("/guias/habla-18-48-meses/", selector)
         self.assertIn("bebe-consulta", selector)
         self.assertIn("adulto-tartamudez", selector)
@@ -827,6 +831,57 @@ class GuiaCardClickableTests(unittest.TestCase):
             self.assertNotIn("data-guia-racha", source, str(path))
             for m in re.finditer(r'<p class="lv-card-eyebrow">([^<]+)</p>\s*<h3>([^<]+)</h3>', source):
                 self.assertNotEqual(m.group(1).strip().lower(), m.group(2).strip().lower(), f"Duplicate card title in {path}: {m.group(1)}")
+
+
+    def test_selector_result_has_one_direct_cta_and_no_gratis(self):
+        import shutil
+        import subprocess
+        import threading
+        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+        chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable") or shutil.which("chromium")
+        self.assertTrue(chrome, "Hace falta Chrome para comprobar el resultado del selector")
+        selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
+        self.assertEqual(selector.count("ctaHref:"), 26)
+        for slug in (
+            "habla-18-48-meses",
+            "lenguaje-infantil-comprension-tdl",
+            "tartamudez",
+            "rotacismo-sonidos-dificiles",
+            "deglucion-atipica-respiracion-oral",
+            "dislexia-lectoescritura",
+            "voz-disfonia-fatiga-vocal",
+            "familiares-ictus-afasia-disfagia",
+        ):
+            landing = (ROOT / "guias" / slug / "index.html").read_text(encoding="utf-8")
+            hero = landing.split('<section class="guia-hero">', 1)[1].split("</section>", 1)[0]
+            self.assertNotIn("Soy Laura Vidal", hero, slug)
+            self.assertNotIn("46599", hero, slug)
+            self.assertNotIn("Vista previa", landing, slug)
+            self.assertNotIn("Soy Laura Vidal", landing.split("</head>", 1)[0], slug)
+            module1 = (ROOT / "guias" / slug / "modulo-1/index.html").read_text(encoding="utf-8")
+            self.assertNotIn("Soy Laura Vidal", module1, slug)
+
+        class Quiet(SimpleHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            port = server.server_address[1]
+            result = subprocess.run(
+                [chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                 "--virtual-time-budget=15000", "--dump-dom",
+                 f"http://127.0.0.1:{port}/tests/selector_single_cta_runner.html"],
+                cwd=ROOT, capture_output=True, text=True, timeout=40, check=False,
+            )
+            stdout = result.stdout
+        finally:
+            server.shutdown()
+            server.server_close()
+        self.assertIn("<title>PASS</title>", stdout, stdout[stdout.find("<pre"):stdout.find("<pre") + 2000])
 
 if __name__ == "__main__":
     unittest.main()
