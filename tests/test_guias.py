@@ -985,6 +985,12 @@ class GuiasGraficasV3Tests(unittest.TestCase):
         "afasia-m2-puentes.webp",
         "voz-m4-descanso.webp",
         "tdl-m2-una-orden.webp",
+        "tartamudez-adultos-m2-ciclo.webp",
+        "pronunciacion-adultos-m2-umbral.webp",
+        "deglucion-adultos-m2-capas.webp",
+        "disfonia-infantil-m2-zona.webp",
+        "habla-m2-turnos.webp",
+        "rotacismo-m2-escalera.webp",
     ]
 
     def test_v3_editorial_graphics_assets_and_m1_figures(self):
