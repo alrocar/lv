@@ -1020,7 +1020,7 @@ class GuiasGraficasV3Tests(unittest.TestCase):
 
 
 class GuiasModulo1GraficaPropiaTests(unittest.TestCase):
-    """Los 8 Módulos 1 públicos (el gancho gratuito) llevan una gráfica editorial propia."""
+    """Los 12 Módulos 1 públicos (el gancho gratuito) llevan una gráfica editorial propia."""
 
     M1_GRAFICAS = {
         "tartamudez": "tartamudez-m1-cremallera.webp",
@@ -1031,11 +1031,16 @@ class GuiasModulo1GraficaPropiaTests(unittest.TestCase):
         "voz-disfonia-fatiga-vocal": "voz-m1-mecanismo.webp",
         "deglucion-atipica-respiracion-oral": "deglucion-m1-nariz.webp",
         "familiares-ictus-afasia-disfagia": "afasia-m1-archivo.webp",
+        "disfonia-infantil": "disfonia-infantil-m1.webp",
+        "tartamudez-adultos": "tartamudez-adultos-m1.webp",
+        "pronunciacion-adultos": "pronunciacion-adultos-m1.webp",
+        "deglucion-adultos": "deglucion-adultos-m1.webp",
     }
 
-    def test_eight_module_1_pages_have_their_own_graphic(self):
-        self.assertEqual(len(self.M1_GRAFICAS), 8)
-        self.assertEqual(len(set(self.M1_GRAFICAS.values())), 8, "gráfica repetida entre Módulos 1")
+    def test_twelve_module_1_pages_have_their_own_graphic(self):
+        self.assertEqual(len(self.M1_GRAFICAS), 12)
+        self.assertEqual(sorted(self.M1_GRAFICAS), sorted(GUIDE_SLUGS))
+        self.assertEqual(len(set(self.M1_GRAFICAS.values())), 12, "gráfica repetida entre Módulos 1")
         folder = ROOT / "assets/img/guias-graficas"
         for slug, webp in self.M1_GRAFICAS.items():
             rel = f"guias/{slug}/modulo-1/index.html"
