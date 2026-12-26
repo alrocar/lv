@@ -404,12 +404,12 @@
     }
     symptom.click();
     for (var i = 0; i < 40; i += 1) {
-      if (doc.querySelector("[data-guia-selector-result] a[href*='#desbloquear']")) break;
+      if (doc.querySelector(".guia-selector-card .guia-selector-actions a")) break;
       await wait(40);
     }
-    var link = doc.querySelector("[data-guia-selector-result] a[href*='#desbloquear']");
+    var link = doc.querySelector(".guia-selector-card .guia-selector-actions a");
     if (!link) {
-      fail("Selector: falta el enlace de desbloqueo gratuito");
+      fail("Selector: falta el botón hacia la guía");
       return;
     }
     if (String(link.getAttribute("href") || "").indexOf("rotacismo-sonidos-dificiles") === -1) {

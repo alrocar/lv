@@ -77,6 +77,11 @@ class MascotPlacementTests(unittest.TestCase):
         for name in [
             "guias/habla-18-48-meses/index.html",
             "guias/habla-18-48-meses/modulo-1/index.html",
+        ]:
+            source = (ROOT / name).read_text(encoding="utf-8")
+            self.assertNotIn("noindex", source, name)
+            self.assertNotIn('name="robots"', source, name)
+        for name in [
             "guias/habla-18-48-meses/modulo-2/index.html",
             "guias/habla-18-48-meses/imprimibles/index.html",
         ]:

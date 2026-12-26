@@ -38,7 +38,12 @@ class GuiasSliceTests(unittest.TestCase):
             path = ROOT / name
             self.assertTrue(path.is_file(), name)
             source = path.read_text(encoding="utf-8")
-            if name == "guias/index.html":
+            if name in {
+                "guias/index.html",
+                "guias/habla-18-48-meses/index.html",
+                "guias/habla-18-48-meses/modulo-1/index.html",
+            }:
+                self.assertNotIn("noindex", source, name)
                 self.assertNotIn('name="robots"', source, name)
             else:
                 self.assertIn('<meta name="robots" content="noindex, nofollow">', source, name)
@@ -189,11 +194,11 @@ class GuiasSliceTests(unittest.TestCase):
     def test_guide_pages_cache_bust_unlocked_script(self):
         hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
         self.assertIn('src="/assets/guias.js?v=20261225-gratis"', hub)
-        self.assertIn('href="/assets/guias.css?v=20261225-gratis"', hub)
+        self.assertIn('href="/assets/guias.css?v=20261226-mark"', hub)
         for name in GUIDE_PAGES[1:]:
             source = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('src="/assets/guias.js?v=20261225-gratis"', source, name)
-            self.assertIn('href="/assets/guias.css?v=20261225-gratis"', source, name)
+            self.assertIn('href="/assets/guias.css?v=20261226-mark"', source, name)
             self.assertNotIn("20261224-magiclink", source, name)
             self.assertNotIn("20261224-unlocked", source, name)
             self.assertNotIn("20261224-triage", source, name)
@@ -261,8 +266,10 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("data-guia-selector-chips", hub)
         self.assertIn("Empezar de nuevo", hub)
         self.assertNotIn("← Cambiar", hub)
-        self.assertIn("Guías gratis de logopedia", hub)
-        self.assertIn("guías gratuitas de logopedia para casa", hub)
+        self.assertIn("Guías de logopedia para casa", hub)
+        visible = __import__("re").sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", hub, flags=__import__("re").S)
+        self.assertNotIn("gratis", visible.lower())
+        self.assertIn("retraso del habla, rotacismo, tartamudez", hub)
         self.assertNotIn("guías clínicas", hub.lower())
         self.assertNotIn("guia-eyebrow", hub)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -275,7 +282,8 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotIn("todas gratis", hub)
         self.assertIn("Núm. Colegiada 46599", hub)
         self.assertIn("Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)", hub)
-        self.assertIn("Soy Laura Vidal Pastor, logopeda colegiada nº 46599", hub)
+        self.assertNotIn("Soy Laura Vidal Pastor", hub)
+        self.assertNotIn("guia-credenciales", hub)
         self.assertNotIn("con Laura", hub)
         self.assertNotIn("que Laura", hub)
         self.assertNotIn("69 €", hub)
@@ -288,15 +296,16 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertNotIn("Peque de 18 meses a 4 años", hub)
         script = (ROOT / "assets/guias.js").read_text(encoding="utf-8")
         selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
-        self.assertIn('src="/assets/ayuda-selector.js?v=20261225-gratis"', hub)
+        self.assertIn('src="/assets/ayuda-selector.js?v=20261226-selector"', hub)
         self.assertIn("Empezar Módulo 1 gratis", selector)
-        self.assertIn("Desbloquear gratis con tu correo", selector)
+        self.assertNotIn("Desbloquear gratis con tu correo", selector)
         self.assertNotIn("29 €", selector)
         self.assertNotIn("Avísame cuando salga la guía completa", selector)
         self.assertIn("habla-18-48-meses", selector)
-        self.assertIn("#desbloquear", selector)
+        self.assertNotIn("#desbloquear", selector)
         self.assertNotIn("data-guia-checkout=", selector)
-        self.assertIn("Hablar conmigo sin compromiso", selector)
+        self.assertNotIn("Hablar conmigo sin compromiso", selector)
+        self.assertNotIn("Si lo preferís, escribidme y lo vemos", selector)
         self.assertIn("/guias/habla-18-48-meses/", selector)
         self.assertIn("bebe-consulta", selector)
         self.assertIn("adulto-tartamudez", selector)
@@ -664,7 +673,7 @@ class GuiasSliceTests(unittest.TestCase):
             self.assertNotIn("¿Qué te ha parecido esta guía?", module6, slug)
             self.assertNotIn("data-guia-opinion", module6, slug)
             self.assertIn('src="/assets/guias.js?v=20261225-gratis"', module6, slug)
-            self.assertIn('href="/assets/guias.css?v=20261225-gratis"', module6, slug)
+            self.assertIn('href="/assets/guias.css?v=20261226-mark"', module6, slug)
             for other in range(2, 6):
                 shell = (ROOT / f"guias/{slug}/modulo-{other}/index.html").read_text(encoding="utf-8")
                 self.assertNotIn("data-guia-opinion", shell, f"{slug} modulo-{other}")
@@ -827,6 +836,86 @@ class GuiaCardClickableTests(unittest.TestCase):
             self.assertNotIn("data-guia-racha", source, str(path))
             for m in re.finditer(r'<p class="lv-card-eyebrow">([^<]+)</p>\s*<h3>([^<]+)</h3>', source):
                 self.assertNotEqual(m.group(1).strip().lower(), m.group(2).strip().lower(), f"Duplicate card title in {path}: {m.group(1)}")
+
+
+    def test_selector_result_has_one_direct_cta_and_no_gratis(self):
+        selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
+        self.assertEqual(selector.count("ctaHref:"), 26)
+        self.assertEqual(selector.count("ctaLabel:"), 26)
+        self.assertIn("var SELECTOR_RESULTS =", selector)
+        for slug in (
+            "habla-18-48-meses",
+            "lenguaje-infantil-comprension-tdl",
+            "tartamudez",
+            "rotacismo-sonidos-dificiles",
+            "deglucion-atipica-respiracion-oral",
+            "dislexia-lectoescritura",
+            "voz-disfonia-fatiga-vocal",
+            "familiares-ictus-afasia-disfagia",
+        ):
+            landing = (ROOT / "guias" / slug / "index.html").read_text(encoding="utf-8")
+            hero = landing.split('<section class="guia-hero">', 1)[1].split("</section>", 1)[0]
+            self.assertNotIn("Soy Laura Vidal", hero, slug)
+            self.assertNotIn("46599", hero, slug)
+            self.assertNotIn("Vista previa", landing, slug)
+            self.assertNotIn("Soy Laura Vidal", landing.split("</head>", 1)[0], slug)
+            module1 = (ROOT / "guias" / slug / "modulo-1/index.html").read_text(encoding="utf-8")
+            self.assertNotIn("Soy Laura Vidal", module1, slug)
+
+GUIDE_SLUGS = [
+    "habla-18-48-meses",
+    "rotacismo-sonidos-dificiles",
+    "deglucion-atipica-respiracion-oral",
+    "tartamudez",
+    "dislexia-lectoescritura",
+    "familiares-ictus-afasia-disfagia",
+    "voz-disfonia-fatiga-vocal",
+    "lenguaje-infantil-comprension-tdl",
+]
+
+
+class GuiasIndexingTests(unittest.TestCase):
+    def test_public_guide_covers_and_module_one_are_indexable_and_in_sitemap(self):
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        hub = (ROOT / "guias/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("noindex", hub)
+        self.assertNotIn('name="robots"', hub)
+        self.assertIn("<loc>https://logopedavalencia.com/guias/</loc>", sitemap)
+        self.assertEqual(len(GUIDE_SLUGS), 8)
+        for slug in GUIDE_SLUGS:
+            for rel, url in (
+                ("index.html", f"https://logopedavalencia.com/guias/{slug}/"),
+                ("modulo-1/index.html", f"https://logopedavalencia.com/guias/{slug}/modulo-1/"),
+            ):
+                source = (ROOT / f"guias/{slug}/{rel}").read_text(encoding="utf-8")
+                self.assertNotIn("noindex", source, url)
+                self.assertNotIn('name="robots"', source, url)
+                self.assertEqual(
+                    source.count(f'<link rel="canonical" href="{url}">'),
+                    1,
+                    url,
+                )
+                self.assertEqual(sitemap.count(f"<loc>{url}</loc>"), 1, url)
+
+    def test_locked_modules_printables_and_advice_stay_noindex_and_out_of_sitemap(self):
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for slug in GUIDE_SLUGS:
+            private = [f"guias/{slug}/modulo-{n}/index.html" for n in range(2, 7)]
+            private.append(f"guias/{slug}/imprimibles/index.html")
+            for name in private:
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertIn(
+                    '<meta name="robots" content="noindex, nofollow">',
+                    source,
+                    name,
+                )
+                url = "https://logopedavalencia.com/" + name[: -len("index.html")]
+                self.assertNotIn(url, sitemap, name)
+        advice = (ROOT / "guias/asesoria-personalizada/index.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex, nofollow">', advice)
+        for marker in ("/modulo-2/", "/modulo-3/", "/modulo-4/", "/modulo-5/", "/modulo-6/", "/imprimibles/"):
+            self.assertNotIn(marker, sitemap, marker)
+
 
 if __name__ == "__main__":
     unittest.main()

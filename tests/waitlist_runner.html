@@ -205,8 +205,8 @@
 
   async function testSelector() {
     var doc = await readyFrame("selector", "[data-guia-audience='nino']");
-    if ((doc.body.textContent || "").indexOf("Guías gratis de logopedia") === -1) {
-      fail("Selector: falta el mensaje de gratuidad");
+    if ((doc.body.textContent || "").indexOf("Guías de logopedia para casa") === -1) {
+      fail("Selector: falta el titular del hub");
     }
     var audience = doc.querySelector("[data-guia-audience='nino']");
     audience.click();
@@ -218,19 +218,22 @@
     }
     symptom.click();
     for (var i = 0; i < 40; i += 1) {
-      if (doc.querySelector("[data-guia-selector-result] a[href*='#desbloquear']")) break;
+      if (doc.querySelector(".guia-selector-card .guia-selector-actions a")) break;
       await wait(40);
     }
-    var link = doc.querySelector("[data-guia-selector-result] a[href*='#desbloquear']");
+    var link = doc.querySelector(".guia-selector-card .guia-selector-actions a");
     if (!link) {
-      fail("Selector: falta el enlace para desbloquear gratis");
+      fail("Selector: falta el botón hacia la guía");
       return;
     }
     if (String(link.getAttribute("href") || "").indexOf("/guias/rotacismo-sonidos-dificiles/") === -1) {
       fail("Selector: el enlace no abre la guía elegida");
     }
-    if (String(link.textContent || "").trim() !== "Desbloquear gratis con tu correo") {
+    if (String(link.textContent || "").trim() !== "Ir a la guía") {
       fail("Selector: texto inicial incorrecto: " + link.textContent);
+    }
+    if (doc.querySelectorAll("[data-guia-selector-result] a").length !== 1) {
+      fail("Selector: el resultado debe tener un único enlace");
     }
     if ((doc.body.textContent || "").indexOf("29 €") !== -1) {
       fail("Selector: sigue apareciendo el precio antiguo");

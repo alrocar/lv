@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>selector-single-cta-runner</title>
+</head>
+<body>
+<pre id="out">pending</pre>
+<iframe id="guias" src="/guias/" title="guias"></iframe>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var failures = [];
+  function fail(m) { failures.push(m); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  var CASES = [
+    ["bebe", "bebe-habla", "guia", "/guias/habla-18-48-meses/"],
+    ["bebe", "bebe-entiende", "consulta", "/contacto/"],
+    ["bebe", "bebe-tartamudez", null, "/guias/tartamudez/"],
+    ["bebe", "bebe-masticacion", null, "/guias/deglucion-atipica-respiracion-oral/"],
+    ["bebe", "bebe-lectura", null, "/guias/lenguaje-infantil-comprension-tdl/"],
+    ["bebe", "bebe-otro", null, "/guias/#catalogo"],
+    ["nino", "nino-pronunciacion", null, "/guias/rotacismo-sonidos-dificiles/"],
+    ["nino", "nino-lenguaje", null, "/guias/lenguaje-infantil-comprension-tdl/"],
+    ["nino", "nino-tartamudez", null, "/guias/tartamudez/"],
+    ["nino", "nino-lectura", null, "/guias/dislexia-lectoescritura/"],
+    ["nino", "nino-deglucion", null, "/guias/deglucion-atipica-respiracion-oral/"],
+    ["nino", "nino-voz", null, "/guias/voz-disfonia-fatiga-vocal/"],
+    ["nino", "nino-otro", null, "/guias/#catalogo"],
+    ["adulto", "adulto-tartamudez", null, "/guias/tartamudez/"],
+    ["adulto", "adulto-lenguaje", null, "/guias/familiares-ictus-afasia-disfagia/"],
+    ["adulto", "adulto-voz", null, "/guias/voz-disfonia-fatiga-vocal/"],
+    ["adulto", "adulto-pronunciacion", null, "/guias/rotacismo-sonidos-dificiles/"],
+    ["adulto", "adulto-deglucion", null, "/guias/deglucion-atipica-respiracion-oral/"],
+    ["adulto", "adulto-neuro", null, "/guias/familiares-ictus-afasia-disfagia/"],
+    ["adulto", "adulto-otro", null, "/guias/#catalogo"],
+    ["familiar", "familiar-afasia", null, "/guias/familiares-ictus-afasia-disfagia/"],
+    ["familiar", "familiar-disartria", null, "/guias/familiares-ictus-afasia-disfagia/"],
+    ["familiar", "familiar-disfagia", null, "/guias/familiares-ictus-afasia-disfagia/"],
+    ["familiar", "familiar-memoria", null, "/guias/familiares-ictus-afasia-disfagia/"],
+    ["familiar", "familiar-otro", null, "/guias/familiares-ictus-afasia-disfagia/"]
+  ];
+
+  async function run() {
+    var frame = document.getElementById("guias");
+    if (!frame.contentDocument || frame.contentDocument.readyState !== "complete") {
+      await new Promise(function (r) { frame.addEventListener("load", r, { once: true }); });
+    }
+    var doc = frame.contentDocument;
+    for (var i = 0; i < 100; i += 1) {
+      doc = frame.contentDocument;
+      if (doc && doc.querySelector("[data-guia-audience='nino']")) break;
+      await wait(50);
+    }
+
+    for (var c = 0; c < CASES.length; c += 1) {
+      var audience = CASES[c][0], symptom = CASES[c][1], ask = CASES[c][2], expected = CASES[c][3];
+      var label = audience + "/" + symptom + (ask ? "/" + ask : "");
+      var restart = doc.querySelector("[data-guia-selector-restart]");
+      if (restart) restart.click();
+      await wait(30);
+      doc.querySelector("[data-guia-audience='" + audience + "']").click();
+      await wait(30);
+      var sym = doc.querySelector("[data-guia-symptom='" + symptom + "']");
+      if (!sym) { fail(label + ": falta el síntoma"); continue; }
+      sym.click();
+      await wait(40);
+      if (ask) {
+        var choice = doc.querySelector("[data-guia-ask-choice='" + ask + "']");
+        if (!choice) { fail(label + ": falta la pregunta extra"); continue; }
+        choice.click();
+        await wait(40);
+      }
+      var host = doc.querySelector("[data-guia-selector-result]");
+      var card = host && host.querySelector(".guia-selector-card");
+      if (!card) { fail(label + ": no se pintó el resultado"); continue; }
+      var links = card.querySelectorAll("a");
+      if (links.length !== 1) fail(label + ": " + links.length + " enlaces en el resultado");
+      var buttons = card.querySelectorAll(".guia-button");
+      if (buttons.length !== 1) fail(label + ": " + buttons.length + " botones");
+      if (links.length === 1 && links[0].getAttribute("href") !== expected) {
+        fail(label + ": destino " + links[0].getAttribute("href") + " en vez de " + expected);
+      }
+      if (card.querySelector(".guia-selector-more")) fail(label + ": quedan enlaces laterales");
+      var text = (card.textContent || "").toLowerCase();
+      if (text.indexOf("gratis") !== -1) fail(label + ": repite «gratis»");
+      if (text.indexOf("desbloquear") !== -1) fail(label + ": queda el desbloqueo");
+      if (ask !== "consulta" && (card.querySelector('a[href^="/contacto/"]') || text.indexOf("whatsapp") !== -1)) fail(label + ": queda el contacto");
+      if (!card.querySelector("h2") || !(card.querySelector("h2").textContent || "").trim()) fail(label + ": falta el título");
+    }
+    out.textContent = failures.length ? "FAIL\n" + failures.join("\n") : "PASS";
+    document.title = failures.length ? "FAIL" : "PASS";
+  }
+  run().catch(function (err) {
+    out.textContent = "FAIL\n" + (err && err.stack ? err.stack : err);
+    document.title = "FAIL";
+  });
+})();
+</script>
+</body>
+</html>
