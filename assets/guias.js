@@ -2102,7 +2102,6 @@
       if (child.tagName !== "P") return;
       var text = (child.textContent || "").toLowerCase();
       if (
-        text.indexOf("no está en el repositorio público") !== -1 ||
         text.indexOf("se desbloquea con el acceso") !== -1 ||
         child.hasAttribute("data-guia-locked-intro")
       ) {

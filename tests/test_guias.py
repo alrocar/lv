@@ -78,6 +78,23 @@ class GuiasSliceTests(unittest.TestCase):
             for phrase in FORBIDDEN:
                 self.assertNotIn(phrase, lowered, f"{name}: {phrase}")
 
+    def test_guias_have_no_internal_technical_copy(self):
+        forbidden = [
+            "repositorio público",
+            "carcasa pública",
+            "el lector lo pide",
+            "acceso privado",
+            "se sirve desde",
+            "llega desde el acceso",
+        ]
+        files = sorted((ROOT / "guias").rglob("*.html")) + [ROOT / "assets/guias.js"]
+        self.assertTrue(files, "expected guide HTML files")
+        for path in files:
+            source = path.read_text(encoding="utf-8").lower()
+            rel = path.relative_to(ROOT).as_posix()
+            for phrase in forbidden:
+                self.assertNotIn(phrase, source, f"{rel}: {phrase}")
+
     def test_public_repo_keeps_paid_lesson_content_out(self):
         module2 = (ROOT / "guias/habla-18-48-meses/modulo-2/index.html").read_text(encoding="utf-8")
         self.assertIn("MUESTRA GRATUITA · RUTINA DEL BAÑO", module2)
