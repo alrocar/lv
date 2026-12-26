@@ -75,7 +75,7 @@
     if (!visible(doc.querySelector("[data-guia-step='1']"))) fail(label + ": Empezar de nuevo no vuelve al paso 1");
     click(doc, '[data-guia-audience="bebe"]');
     await wait(20);
-    click(doc, '[data-guia-symptom="bebe-entiende"]');
+    click(doc, '[data-guia-symptom="bebe-habla"]');
     await wait(20);
     click(doc, '[data-guia-ask-choice="consulta"]');
     await wait(20);
@@ -91,7 +91,7 @@
     await exerciseGuideLike(doc, "Portada");
     var contact = doc.querySelector('.guia-selector-card a[href^="/contacto/"]');
     if (!contact) fail("Portada: falta el enlace a contacto con el caso");
-    else if (contact.getAttribute("href").indexOf("para=bebe") === -1 || contact.getAttribute("href").indexOf("motivo=bebe-entiende") === -1) {
+    else if (contact.getAttribute("href").indexOf("para=bebe") === -1 || contact.getAttribute("href").indexOf("motivo=bebe-habla") === -1) {
       fail("Portada: el enlace a contacto no lleva el contexto: " + contact.getAttribute("href"));
     }
     var valorar = doc.querySelector('.guia-selector-card a[href="#contacto-form"]');
@@ -99,7 +99,7 @@
     var homeForm = doc.getElementById("contacto-form");
     if (!homeForm || !homeForm.querySelector("[data-lv-contact-triage]")) {
       fail("Portada: el formulario no tiene las mismas opciones que contacto");
-    } else if (homeForm.getAttribute("data-lv-triage-prefix") !== "[Bebé o peque · No se le entiende]") {
+    } else if (homeForm.getAttribute("data-lv-triage-prefix") !== "[Bebé o peque · Habla tardía]") {
       fail("Portada: el formulario no reflejó la selección superior: " + homeForm.getAttribute("data-lv-triage-prefix"));
     }
     if (doc.querySelectorAll('img[src*="/assets/mascot/"]').length !== 1) {

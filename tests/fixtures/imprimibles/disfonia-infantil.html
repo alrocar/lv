@@ -1,0 +1,199 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  border: 1px solid #e5e5e0;
+  background: #f8f8f6;
+}
+.lv-print-sheet {
+  background: #ffffff;
+  border: 1px solid #e5e5e0;
+  border-top: 4px solid #f2b705;
+  padding: 26px 28px;
+  margin: 0 0 28px;
+}
+.lv-print-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid #e5e5e0;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.lv-print-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8f6200;
+  margin: 0 0 4px;
+}
+.lv-print-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #111111;
+}
+.lv-print-meta {
+  font-size: 12px;
+  color: #52524e;
+  white-space: nowrap;
+}
+.lv-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0 14px;
+}
+.lv-print-table th,
+.lv-print-table td {
+  border: 1px solid #d8d8d2;
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.lv-print-table th {
+  background: #f8f8f6;
+  font-weight: 700;
+  color: #111111;
+}
+.lv-print-days {
+  text-align: center;
+  width: 48px;
+  font-family: monospace;
+}
+.lv-print-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+.lv-print-box {
+  border: 1px solid #e5e5e0;
+  padding: 11px 13px;
+}
+.lv-print-box-accent {
+  background: #fffcf0;
+  border-color: #f2b705;
+}
+.lv-print-box h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #111111;
+}
+.lv-print-box p,
+.lv-print-box li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0 0 4px;
+}
+.lv-print-box ul,
+.lv-print-box ol {
+  margin: 0;
+  padding-left: 17px;
+}
+.lv-print-notes {
+  border: 1px dashed #c8c8c0;
+  padding: 10px 14px;
+  margin-top: 10px;
+  min-height: 54px;
+  font-size: 12.5px;
+  color: #52524e;
+}
+.lv-print-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ecece6;
+  font-size: 11px;
+  color: #52524e;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .lv-print-grid { grid-template-columns: 1fr; }
+  .lv-print-sheet { padding: 18px 16px; }
+  .lv-print-head { flex-direction: column; gap: 4px; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 11mm; }
+  .guia-topbar, .guia-sidebar, .guia-rail, .guia-pager, .guia-footer, .lv-print-toolbar {
+    display: none !important;
+  }
+  body, .guia-reader-shell, .guia-reader {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .lv-print-sheet {
+    border: none;
+    border-top: 3px solid #f2b705;
+    padding: 0 0 6mm;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .lv-print-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+</style>
+<div class="lv-print-toolbar">
+<div>
+<p class="lv-print-eyebrow">Material imprimible · 4 fichas A4</p>
+<p style="margin:0;font-size:14px;color:#30302e;">4 fichas prácticas en formato A4 para cuidar la voz de vuestro hijo en casa y en el colegio.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+<article class="lv-print-sheet" id="ficha-1">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 01 · Semáforo del volumen</p>
+<h2>Cartel visual para la nevera o su habitación</h2>
+</div>
+<span class="lv-print-meta">Voz infantil · M2 y M4</span>
+</div>
+<div class="lv-print-grid"><div class="lv-print-box"><h3>Verde · Voz de cuento</h3><p>Suave y tranquila para el sofá, leer juntos o antes de dormir.</p></div><div class="lv-print-box lv-print-box-accent"><h3>Amarillo · Voz de mesa</h3><p>Clara y cómoda para hablar en la misma habitación sin ruido de fondo.</p></div></div><div class="lv-print-box"><h3>Rojo · Voz de patio abierto</h3><p>Solo para espacios abiertos y sin apretar la garganta. Dentro de casa nos acercamos antes de hablar.</p></div>
+<div class="lv-print-foot"><span>Ficha 01 · Semáforo del volumen</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article><article class="lv-print-sheet" id="ficha-2">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 02 · Registro de tardes</p>
+<h2>Observar 7 días antes de consultar</h2>
+</div>
+<span class="lv-print-meta">Voz infantil · M1 y M3</span>
+</div>
+<table class="lv-print-table"><thead><tr><th>Día</th><th>Voz mañana (1–5)</th><th>Voz tarde (1–5)</th><th>Actividad con más ruido</th></tr></thead><tbody><tr><td><strong>Lunes</strong></td><td></td><td></td><td></td></tr><tr><td><strong>Martes</strong></td><td></td><td></td><td></td></tr><tr><td><strong>Miércoles</strong></td><td></td><td></td><td></td></tr><tr><td><strong>Jueves</strong></td><td></td><td></td><td></td></tr><tr><td><strong>Viernes</strong></td><td></td><td></td><td></td></tr><tr><td><strong>Sábado</strong></td><td></td><td></td><td></td></tr><tr><td><strong>Domingo</strong></td><td></td><td></td><td></td></tr></tbody></table>
+<div class="lv-print-foot"><span>Ficha 02 · Registro de 7 días</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article><article class="lv-print-sheet" id="ficha-3">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 03 · Nota para el colegio</p>
+<h2>Pautas breves para tutores y entrenadores</h2>
+</div>
+<span class="lv-print-meta">Voz infantil · M5</span>
+</div>
+<div class="lv-print-box"><h3>Cómo ayudar a cuidar su voz esta temporada</h3><ul><li>Permitir botella de agua accesible durante la jornada y tras el patio.</li><li>Evitar que tenga que alzar la voz de punta a punta en el comedor.</li><li>Usar gestos visuales en deporte para pedir el balón en lugar de gritar seguido.</li><li>Evitar susurros tensos o ensayos largos forzando la voz los días que llegue ronco.</li></ul></div><div class="lv-print-notes">Observaciones de la familia:</div>
+<div class="lv-print-foot"><span>Ficha 03 · Nota para el colegio</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article><article class="lv-print-sheet" id="ficha-4">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 04 · Plan de 4 semanas</p>
+<h2>Seguimiento y regla de los 15 días</h2>
+</div>
+<span class="lv-print-meta">Voz infantil · M6</span>
+</div>
+<table class="lv-print-table"><thead><tr><th>Semana</th><th>Hábito familiar</th><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Misma habitación + sin tele en cenas</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><td><strong>2</strong></td><td>Agua a mano + 20 min modo tranquilo</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><td><strong>3</strong></td><td>Semáforo + 1 min burbujas en vaso</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><td><strong>4</strong></td><td>Revisión de evolución de la ronquera</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr></tbody></table><div class="lv-print-box lv-print-box-accent"><h3>Regla de los 15 días</h3><p>Si la ronquera dura más de 15 días sin catarro activo, pedid exploración por otorrinolaringología infantil. Dudas de logopedia: 670 713 243.</p></div>
+<div class="lv-print-foot"><span>Ficha 04 · Plan familiar</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article>
+</section>

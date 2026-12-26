@@ -1,0 +1,199 @@
+<section class="lv-print-pack" id="imprimibles">
+<style>
+.lv-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  border: 1px solid #e5e5e0;
+  background: #f8f8f6;
+}
+.lv-print-sheet {
+  background: #ffffff;
+  border: 1px solid #e5e5e0;
+  border-top: 4px solid #f2b705;
+  padding: 26px 28px;
+  margin: 0 0 28px;
+}
+.lv-print-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid #e5e5e0;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.lv-print-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8f6200;
+  margin: 0 0 4px;
+}
+.lv-print-head h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #111111;
+}
+.lv-print-meta {
+  font-size: 12px;
+  color: #52524e;
+  white-space: nowrap;
+}
+.lv-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0 14px;
+}
+.lv-print-table th,
+.lv-print-table td {
+  border: 1px solid #d8d8d2;
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.lv-print-table th {
+  background: #f8f8f6;
+  font-weight: 700;
+  color: #111111;
+}
+.lv-print-days {
+  text-align: center;
+  width: 48px;
+  font-family: monospace;
+}
+.lv-print-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+.lv-print-box {
+  border: 1px solid #e5e5e0;
+  padding: 11px 13px;
+}
+.lv-print-box-accent {
+  background: #fffcf0;
+  border-color: #f2b705;
+}
+.lv-print-box h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #111111;
+}
+.lv-print-box p,
+.lv-print-box li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0 0 4px;
+}
+.lv-print-box ul,
+.lv-print-box ol {
+  margin: 0;
+  padding-left: 17px;
+}
+.lv-print-notes {
+  border: 1px dashed #c8c8c0;
+  padding: 10px 14px;
+  margin-top: 10px;
+  min-height: 54px;
+  font-size: 12.5px;
+  color: #52524e;
+}
+.lv-print-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ecece6;
+  font-size: 11px;
+  color: #52524e;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .lv-print-grid { grid-template-columns: 1fr; }
+  .lv-print-sheet { padding: 18px 16px; }
+  .lv-print-head { flex-direction: column; gap: 4px; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 11mm; }
+  .guia-topbar, .guia-sidebar, .guia-rail, .guia-pager, .guia-footer, .lv-print-toolbar {
+    display: none !important;
+  }
+  body, .guia-reader-shell, .guia-reader {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .lv-print-sheet {
+    border: none;
+    border-top: 3px solid #f2b705;
+    padding: 0 0 6mm;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .lv-print-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+</style>
+<div class="lv-print-toolbar">
+<div>
+<p class="lv-print-eyebrow">Material imprimible · 4 fichas A4</p>
+<p style="margin:0;font-size:14px;color:#30302e;">4 fichas prácticas en formato A4 para tu práctica diaria de 10 minutos frente al espejo.</p>
+</div>
+<button type="button" class="guia-button" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+<article class="lv-print-sheet" id="ficha-1">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 01 · Punto alveolar</p>
+<h2>Mapa de control frente al espejo</h2>
+</div>
+<span class="lv-print-meta">Pronunciación en adultos · M1–M2</span>
+</div>
+<div class="lv-print-grid"><div class="lv-print-box"><h3>Comprobación previa</h3><ul><li>[ ] Boca abierta a media altura, mandíbula quieta.</li><li>[ ] Punta detrás de incisivos superiores (sin tocar dientes).</li><li>[ ] Laterales sellados en muelas superiores.</li><li>[ ] Garganta relajada, sin raspar atrás.</li></ul></div><div class="lv-print-box lv-print-box-accent"><h3>Secuencias base (3 min)</h3><p>t-d-t-d-t-d (ligero)<br>t-r-a · t-r-e · t-r-i · t-r-o · t-r-u<br>d-r-a · d-r-e · d-r-i · d-r-o · d-r-u</p></div></div><div class="lv-print-notes">Anotaciones de mi primera semana frente al espejo:</div>
+<div class="lv-print-foot"><span>Ficha 01 · Punto alveolar</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article><article class="lv-print-sheet" id="ficha-2">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 02 · Escalera de /r/</p>
+<h2>Lista graduada de palabras para automatizar</h2>
+</div>
+<span class="lv-print-meta">Pronunciación en adultos · M3</span>
+</div>
+<table class="lv-print-table"><thead><tr><th>Nivel</th><th>Palabras de práctica</th><th>8/10 limpio</th></tr></thead><tbody><tr><td><strong>1 · /r/ suave</strong></td><td>cara, oro, pera, muro, hora, arena, marino, barato</td><td class="lv-print-days">[ ]</td></tr><tr><td><strong>2 · Grupos</strong></td><td>trapo, tren, trigo, drama, prisa, brazo, frase, crema</td><td class="lv-print-days">[ ]</td></tr><tr><td><strong>3 · /rr/ media</strong></td><td>perro, carro, torre, correo, tierra, hierro, cerrar</td><td class="lv-print-days">[ ]</td></tr><tr><td><strong>4 · /r/ inicial</strong></td><td>rosa, radio, rápido, reunión, resumen, recorrer</td><td class="lv-print-days">[ ]</td></tr></tbody></table>
+<div class="lv-print-foot"><span>Ficha 02 · Escalera de palabras</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article><article class="lv-print-sheet" id="ficha-3">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 03 · Claridad y /s/</p>
+<h2>Rutina de dicción para reuniones y videollamadas</h2>
+</div>
+<span class="lv-print-meta">Pronunciación en adultos · M4–M5</span>
+</div>
+<div class="lv-print-box"><h3>Calentamiento de 2 minutos</h3><ol><li>10 s de vibración labial suave («brrr»).</li><li>15 s de toques rápidos «t-d-n-l» detrás de los dientes.</li><li>«t-t-t-tssss» con chorro de aire fino por el centro (sin escapar por los lados).</li><li>Leer 3 frases abriendo bien vocales y cerrando /s/, /d/ y /r/ finales.</li></ol></div><div class="lv-print-notes">Palabras de mi trabajo que quiero practicar grabándome:</div>
+<div class="lv-print-foot"><span>Ficha 03 · Dicción profesional</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article><article class="lv-print-sheet" id="ficha-4">
+<div class="lv-print-head">
+<div>
+<p class="lv-print-eyebrow">Ficha 04 · Plan de 4 semanas</p>
+<h2>Registro diario de 10 minutos</h2>
+</div>
+<span class="lv-print-meta">Pronunciación en adultos · M6</span>
+</div>
+<table class="lv-print-table"><thead><tr><th>Semana</th><th>Foco</th><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Punto alveolar y «t-d»</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><td><strong>2</strong></td><td>Vibración «t-r-a» y grupos</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><td><strong>3</strong></td><td>Palabras y grabaciones 45 s</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><td><strong>4</strong></td><td>Lectura y habla espontánea</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr></tbody></table>
+<div class="lv-print-foot"><span>Ficha 04 · Registro 4 semanas</span><span>Laura Vidal Pastor · Col. 46599 (COLCV) · logopedavalencia.com</span></div>
+</article>
+</section>

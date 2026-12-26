@@ -92,7 +92,7 @@ function dumpDom(chrome, url) {
 }
 
 test('las fichas A4 guardadas en D1 usan el botón real con onclick="window.print()"', () => {
-  assert.equal(slugs.length, 8);
+  assert.equal(slugs.length, 12);
   assert.ok(slugs.includes('tartamudez'));
   for (const slug of slugs) {
     const html = fs.readFileSync(path.join(fixtures, slug + '.html'), 'utf8');

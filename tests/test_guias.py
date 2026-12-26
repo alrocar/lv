@@ -262,22 +262,17 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("Niño, niña o adolescente (5–17 años)", hub)
         self.assertIn("Para mí u otro adulto", hub)
         self.assertIn("Familiar tras ictus, daño cerebral o enfermedad neurológica", hub)
-        self.assertIn("Habla tardía, dice pocas palabras o no junta frases", hub)
-        self.assertIn("No se le entiende bien al hablar", hub)
-        self.assertIn("Tartamudez o bloqueos", hub)
-        self.assertIn("Masticación, deglución o respiración oral", hub)
-        self.assertIn("Pronunciación (la /r/, /s/ u otros sonidos)", hub)
-        self.assertIn("Lenguaje: vocabulario, frases, comprensión o TDL/TEL", hub)
-        self.assertIn("Lectura, escritura o dislexia", hub)
-        self.assertIn("Deglución atípica, ortodoncia o respiración oral", hub)
-        self.assertIn("Voz (ronquera frecuente)", hub)
+        self.assertIn("Habla tardía, pocas palabras o no se le entiende bien", hub)
+        self.assertIn("Lenguaje: vocabulario, frases, comprensión o TDL", hub)
         self.assertIn("Tartamudez o bloqueos al hablar", hub)
-        self.assertIn("Lenguaje, expresión o encontrar palabras", hub)
-        self.assertIn("Pronunciación o dicción", hub)
-        self.assertIn("Deglución atípica (ortodoncia) o dificultad al tragar (disfagia)", hub)
-        self.assertIn("Afasia o pérdida del lenguaje", hub)
-        self.assertIn("Habla poco clara o lenta (disartria / apraxia)", hub)
-        self.assertIn("Dificultad para tragar alimentos o líquidos (disfagia)", hub)
+        self.assertIn("Pronunciación (la /r/, /s/ u otros sonidos)", hub)
+        self.assertIn("Deglución atípica, ortodoncia o respiración oral", hub)
+        self.assertIn("Lectura, escritura o dislexia", hub)
+        self.assertIn("Voz infantil (ronquera o afonía frecuente)", hub)
+        self.assertIn("Voz: disfonía, fatiga vocal, nódulos o uso profesional", hub)
+        self.assertIn("Pronunciación, la /r/ o dicción", hub)
+        self.assertIn("Deglución atípica u ortodoncia en adultos", hub)
+        self.assertIn("Afasia, habla poco clara o dificultad para tragar (disfagia)", hub)
         self.assertIn("Otro motivo", hub)
         self.assertIn("¿Qué os encaja mejor ahora?", hub)
         self.assertIn("data-guia-selector-progress", hub)
@@ -296,7 +291,7 @@ class GuiasSliceTests(unittest.TestCase):
         self.assertIn("/assets/guias-home.css", hub)
         self.assertFalse((ROOT / "guias/preview-home").exists())
         self.assertNotIn("/guias/preview-home/", sitemap)
-        self.assertIn('<h2 id="catalogo-title">Las 8 guías</h2>', hub)
+        self.assertIn('<h2 id="catalogo-title">Las 12 guías</h2>', hub)
         self.assertNotIn("todas gratis", hub)
         self.assertIn("Núm. Colegiada 46599", hub)
         self.assertIn("Colegio Oficial de Logopedas de la Comunitat Valenciana (COLCV)", hub)
@@ -790,10 +785,10 @@ class GuiaCardClickableTests(unittest.TestCase):
             "/guias/voz-disfonia-fatiga-vocal/",
             "/guias/lenguaje-infantil-comprension-tdl/",
         ]
-        self.assertEqual(hub.count('data-guide-card='), 8)
-        self.assertEqual(len(__import__("re").findall(r'class="guia-card(?:\s|")', hub)), 8)
-        self.assertEqual(hub.count('class="guia-card-primary"'), 8)
-        self.assertEqual(hub.count(">Leer guía</a>"), 8)
+        self.assertEqual(hub.count('data-guide-card='), 12)
+        self.assertEqual(len(__import__("re").findall(r'class="guia-card(?:\s|")', hub)), 12)
+        self.assertEqual(hub.count('class="guia-card-primary"'), 12)
+        self.assertEqual(hub.count(">Leer guía</a>"), 12)
         self.assertEqual(hub.count(">Gratis</span>"), 0)
         self.assertEqual(hub.count("guia-tag-accent"), 0)
         self.assertNotIn("Abrir guía gratis", hub)
@@ -862,8 +857,8 @@ class GuiaCardClickableTests(unittest.TestCase):
 
     def test_selector_result_has_one_direct_cta_and_no_gratis(self):
         selector = (ROOT / "assets/ayuda-selector.js").read_text(encoding="utf-8")
-        self.assertEqual(selector.count("ctaHref:"), 26)
-        self.assertEqual(selector.count("ctaLabel:"), 26)
+        self.assertEqual(selector.count("ctaHref:"), 17)
+        self.assertEqual(selector.count("ctaLabel:"), 17)
         self.assertIn("var SELECTOR_RESULTS =", selector)
         for slug in (
             "habla-18-48-meses",
@@ -886,13 +881,17 @@ class GuiaCardClickableTests(unittest.TestCase):
 
 GUIDE_SLUGS = [
     "habla-18-48-meses",
+    "lenguaje-infantil-comprension-tdl",
+    "tartamudez",
     "rotacismo-sonidos-dificiles",
     "deglucion-atipica-respiracion-oral",
-    "tartamudez",
     "dislexia-lectoescritura",
-    "familiares-ictus-afasia-disfagia",
+    "disfonia-infantil",
     "voz-disfonia-fatiga-vocal",
-    "lenguaje-infantil-comprension-tdl",
+    "tartamudez-adultos",
+    "pronunciacion-adultos",
+    "deglucion-adultos",
+    "familiares-ictus-afasia-disfagia",
 ]
 
 
@@ -903,7 +902,7 @@ class GuiasIndexingTests(unittest.TestCase):
         self.assertNotIn("noindex", hub)
         self.assertNotIn('name="robots"', hub)
         self.assertIn("<loc>https://logopedavalencia.com/guias/</loc>", sitemap)
-        self.assertEqual(len(GUIDE_SLUGS), 8)
+        self.assertEqual(len(GUIDE_SLUGS), 12)
         for slug in GUIDE_SLUGS:
             for rel, url in (
                 ("index.html", f"https://logopedavalencia.com/guias/{slug}/"),
@@ -942,7 +941,7 @@ class GuiasIndexingTests(unittest.TestCase):
 
 class GuiasMarkPerModuleTests(unittest.TestCase):
     def test_each_module_1_has_two_or_three_balanced_marks(self):
-        self.assertEqual(len(GUIDE_SLUGS), 8)
+        self.assertEqual(len(GUIDE_SLUGS), 12)
         for slug in GUIDE_SLUGS:
             name = f"guias/{slug}/modulo-1/index.html"
             source = (ROOT / name).read_text(encoding="utf-8")
@@ -1070,13 +1069,17 @@ if __name__ == "__main__":
 
 class ResumenImprimibleA4Tests(unittest.TestCase):
     GUIAS = [
-        "tartamudez",
-        "dislexia-lectoescritura",
-        "lenguaje-infantil-comprension-tdl",
         "habla-18-48-meses",
+        "lenguaje-infantil-comprension-tdl",
+        "tartamudez",
         "rotacismo-sonidos-dificiles",
-        "voz-disfonia-fatiga-vocal",
         "deglucion-atipica-respiracion-oral",
+        "dislexia-lectoescritura",
+        "disfonia-infantil",
+        "voz-disfonia-fatiga-vocal",
+        "tartamudez-adultos",
+        "pronunciacion-adultos",
+        "deglucion-adultos",
         "familiares-ictus-afasia-disfagia",
     ]
 

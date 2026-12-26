@@ -23,6 +23,14 @@ PUBLIC_GUIDE_URLS = [
     "https://logopedavalencia.com/guias/voz-disfonia-fatiga-vocal/modulo-1/",
     "https://logopedavalencia.com/guias/lenguaje-infantil-comprension-tdl/",
     "https://logopedavalencia.com/guias/lenguaje-infantil-comprension-tdl/modulo-1/",
+    "https://logopedavalencia.com/guias/disfonia-infantil/",
+    "https://logopedavalencia.com/guias/disfonia-infantil/modulo-1/",
+    "https://logopedavalencia.com/guias/deglucion-adultos/",
+    "https://logopedavalencia.com/guias/deglucion-adultos/modulo-1/",
+    "https://logopedavalencia.com/guias/pronunciacion-adultos/",
+    "https://logopedavalencia.com/guias/pronunciacion-adultos/modulo-1/",
+    "https://logopedavalencia.com/guias/tartamudez-adultos/",
+    "https://logopedavalencia.com/guias/tartamudez-adultos/modulo-1/",
 ]
 
 OVERVIEW_PAGES = [
@@ -34,6 +42,10 @@ OVERVIEW_PAGES = [
     "guias/familiares-ictus-afasia-disfagia/index.html",
     "guias/voz-disfonia-fatiga-vocal/index.html",
     "guias/lenguaje-infantil-comprension-tdl/index.html",
+    "guias/disfonia-infantil/index.html",
+    "guias/deglucion-adultos/index.html",
+    "guias/pronunciacion-adultos/index.html",
+    "guias/tartamudez-adultos/index.html",
 ]
 
 PRIORITY_PAGES = {
@@ -42,7 +54,7 @@ PRIORITY_PAGES = {
     "glosario/persona-mayor-se-atraganta/index.html": "/guias/familiares-ictus-afasia-disfagia/modulo-1/",
     "glosario/me-quedo-afonico-a-menudo/index.html": "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
     "glosario/habla-en-casa-pero-no-en-el-colegio/index.html": "/guias/habla-18-48-meses/modulo-1/",
-    "glosario/mi-hijo-tiene-la-voz-ronca/index.html": "/guias/voz-disfonia-fatiga-vocal/modulo-1/",
+    "glosario/mi-hijo-tiene-la-voz-ronca/index.html": "/guias/disfonia-infantil/modulo-1/",
     "glosario/mi-hijo-escribe-al-reves/index.html": "/guias/dislexia-lectoescritura/modulo-1/",
     "glosario/habla-muy-rapido-y-no-se-le-entiende/index.html": "/guias/tartamudez/modulo-1/",
     "glosario/mi-hijo-tiene-la-lengua-pegada/index.html": "/guias/rotacismo-sonidos-dificiles/modulo-1/",
@@ -102,7 +114,7 @@ def graph_types(payload):
 class GuiasFase1Tests(unittest.TestCase):
     def test_sitemap_lists_all_seventeen_public_guide_urls(self):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(len(PUBLIC_GUIDE_URLS), 17)
+        self.assertEqual(len(PUBLIC_GUIDE_URLS), 25)
         for url in PUBLIC_GUIDE_URLS:
             self.assertIn(f"<loc>{url}</loc>", sitemap, url)
 
